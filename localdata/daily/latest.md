@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-11-28 21:38 UTC
+# Breakwater daily print — 2026-11-28 22:04 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -51,17 +51,17 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 11 open, stop-risk **34.67 ZAR**
-  - PUMPUSDC SELL ntl=122 risk=4.74 bars=4 stop=0.0026374999999999996295 peak=0.002546
-  - HYPEUSDC SELL ntl=122 risk=4.71 bars=0 stop=64.7602500000000005 peak=62.358
-  - UNIUSDC SELL ntl=122 risk=4.68 bars=7 stop=4.837125000000000520 peak=4.6936
-  - ENAUSDC SELL ntl=122 risk=4.58 bars=12 stop=0.10584750000000000080 peak=0.10208
-  - NEARUSDC SELL ntl=122 risk=4.32 bars=11 stop=3.1098000000000001860 peak=3.0061
-  - AAVEUSDC SELL ntl=122 risk=3.68 bars=5 stop=95.58074999999999175 peak=93.007
-  - ADAUSDC SELL ntl=122 risk=3.01 bars=9 stop=0.14982250000000000180 peak=0.14671
-  - SOLUSDC SELL ntl=122 risk=2.82 bars=8 stop=72.49624999999999910 peak=70.947
-  - BNBUSDC SELL ntl=122 risk=2.14 bars=1 stop=559.665700 peak=550.36
-  - ETHUSDC SELL ntl=122 risk=0.00 bars=35 stop=1686.35000000000007750 peak=1731.2
-  - XRPUSDC SELL ntl=122 risk=0.00 bars=33 stop=0.95912250000000003350 peak=0.97708
+  - PUMPUSDC SELL ntl=122 risk=4.74 bars=5 stop=0.0026374999999999996295 peak=0.002546
+  - HYPEUSDC SELL ntl=122 risk=4.71 bars=1 stop=64.7602500000000005 peak=62.561
+  - UNIUSDC SELL ntl=122 risk=4.68 bars=8 stop=4.837125000000000520 peak=4.6936
+  - ENAUSDC SELL ntl=122 risk=4.58 bars=13 stop=0.10584750000000000080 peak=0.10208
+  - NEARUSDC SELL ntl=122 risk=4.32 bars=12 stop=3.1098000000000001860 peak=3.0061
+  - AAVEUSDC SELL ntl=122 risk=3.68 bars=6 stop=95.58074999999999175 peak=93.007
+  - ADAUSDC SELL ntl=122 risk=3.01 bars=10 stop=0.14982250000000000180 peak=0.14671
+  - SOLUSDC SELL ntl=122 risk=2.82 bars=9 stop=72.49624999999999910 peak=70.947
+  - BNBUSDC SELL ntl=122 risk=2.14 bars=2 stop=559.665700 peak=550.48
+  - ETHUSDC SELL ntl=122 risk=0.00 bars=36 stop=1686.35000000000007750 peak=1731.2
+  - XRPUSDC SELL ntl=122 risk=0.00 bars=34 stop=0.95912250000000003350 peak=0.97708
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR**
 
@@ -71,9 +71,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **34.67 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **34.67 / 171.17 ZAR | 22.2% | ok**
 - Remaining: 133.1495 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 12, "skipped": 12, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 15, "lane_gate_blocked": 0, "opened": 1, "pair_held": 18, "signals": 186, "skipped": 152, "slice_full": 0, "slot_full": 0}}
+- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 11, "skipped": 11, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 17, "signals": 205, "skipped": 188, "slice_full": 0, "slot_full": 0}}
 - Highest-risk: **PUMPUSDC** 4.7433 ZAR
-- positions without bars: 0 | replayed: 10 | invalid: 0
+- positions without bars: 0 | replayed: 11 | invalid: 0
 
 ## 6. Monitored books
 
@@ -129,13 +129,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **neutral** | breadth bear=0.3158 bull=0.0 neutral=0.6842 | symbols=19
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-11-28T21:35:25Z
+- as_of: 2026-11-28T22:01:14Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 916 | observations: 5621 | armable: **0**
+- candidates: 1120 | eligible: 916 | observations: 5519 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_oi_chg_24@oi_lo:1:SHORT:h24` edge=134.5b n=2578 breadth=14 validated=False prov=False armable=False (not_confirmed_bear)
   - `feat_oi_chg_24@oi_lo:1:SHORT:h20` edge=132.1b n=2189 breadth=12 validated=False prov=False armable=False (not_confirmed_bear)
@@ -244,12 +244,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-11-28T21:03:18: errors=0 signals=198 regime_blocked=312
-- this cycle: closed=0 new_signals=198 skipped=164 slot_full=0 slice_full=0 pair_held=18
-- Action funnel: regime_blocked=312 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=18 | cluster_cap=15 | family_vetoed=17 | slot_full=0 | skipped=164
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 15, "family_vetoed": 17, "lane_gate_blocked": 2, "pair_held": 18, "regime_blocked": 312, "skipped": 164, "slice_full": 0, "slot_full": 0})
+- Latest scan 2026-11-28T22:04:55: errors=0 signals=216 regime_blocked=271
+- this cycle: closed=0 new_signals=216 skipped=199 slot_full=0 slice_full=0 pair_held=17
+- Action funnel: regime_blocked=271 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=17 | cluster_cap=0 | family_vetoed=13 | slot_full=0 | skipped=199
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 13, "lane_gate_blocked": 2, "pair_held": 17, "regime_blocked": 271, "skipped": 199, "slice_full": 0, "slot_full": 0})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=31 blocks=55
-- aggregate_risk: ok open=29.9561 cap=171.1740 used=0.2221 remaining=133.1495 replayed=10 no_new_bars=0
+- aggregate_risk: ok open=34.6663 cap=171.1740 used=0.2221 remaining=133.1495 replayed=11 no_new_bars=0
 - pair_errors: []
 
 ---
