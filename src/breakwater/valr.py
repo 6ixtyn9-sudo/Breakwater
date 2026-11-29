@@ -123,11 +123,16 @@ class ValrClient:
                 raise ValrAuthenticationError(
                     f"VALR authentication rejected request with HTTP {response.status_code}"
                 )
-            if response.status_code == 429 and attempt + 1 < attempts:
+            text = str(getattr(response, "text", ""))[:500]
+            is_html_404 = response.status_code == 404 and text.lstrip().lower().startswith(
+                ("<!doctype html", "<html")
+            )
+            if (
+                response.status_code in {429, 500, 502, 503, 504} or is_html_404
+            ) and attempt + 1 < attempts:
                 time.sleep(0.5 * (2 ** attempt))
                 continue
             if response.status_code < 200 or response.status_code >= 300:
-                text = str(getattr(response, "text", ""))[:500]
                 raise ValrError(f"VALR HTTP {response.status_code}: {text}")
             if response.status_code == 204 or not getattr(response, "content", b""):
                 return None

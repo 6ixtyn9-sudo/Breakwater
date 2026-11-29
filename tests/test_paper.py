@@ -480,10 +480,35 @@ def test_max_bars_counts_as_a_real_close_for_the_lane_verdict(tmp_path):
     assert lane_gate._is_real_close({"outcome": "win", "exit_reason": "max_bars"})
 
 
-def test_slice_gap_does_not_close_a_banked_winner(tmp_path):
+def test_slice_gap_disabled_by_default(tmp_path):
+    """SLICE_GAP_BARS defaults to 0 so unbanked positions exit on stop/horizon."""
+    import breakwater.paper_trade as pt
+
+    assert pt.SLICE_GAP_BARS == 0
+    position = open_position(entry="100", stop="95", bars="5")
+    position[0]["horizon_bars"] = "24"
+    position[0]["initial_stop_price"] = "95"
+    position[0]["peak_price"] = "102"
+    position[0]["slice_gap_bars"] = "11"
+    position[0]["last_processed_bar_start"] = "2026-08-14T08:00:00+00:00"
+    result = cycle(
+        tmp_path,
+        signals=[],
+        frames={"BTCUSDC": frame_with_bar(close=101, high=102, low=100,
+                                          start="2026-08-14T09:00:00Z")},
+        positions=position,
+    )
+    assert result["closed"] == 0
+    assert result["open"] == 1
+
+
+def test_slice_gap_does_not_close_a_banked_winner(tmp_path, monkeypatch):
     """With target exits retired, the slice-gap timer would otherwise become
     the winner cap the counterfactual just priced out — and no shadow policy
     ever modelled a slice_gap exit."""
+    import breakwater.paper_trade as pt
+
+    monkeypatch.setattr(pt, "SLICE_GAP_BARS", 12)
     position = open_position(entry="100", stop="95", bars="5")
     position[0]["horizon_bars"] = "24"
     position[0]["initial_stop_price"] = "95"
@@ -501,8 +526,11 @@ def test_slice_gap_does_not_close_a_banked_winner(tmp_path):
     assert result["open"] == 1
 
 
-def test_slice_gap_still_closes_a_thesis_that_never_banked(tmp_path):
-    """The gap monitor is unchanged for everything that has not made +1R."""
+def test_slice_gap_still_closes_a_thesis_that_never_banked(tmp_path, monkeypatch):
+    """When explicitly enabled, the gap monitor still closes unbanked theses."""
+    import breakwater.paper_trade as pt
+
+    monkeypatch.setattr(pt, "SLICE_GAP_BARS", 12)
     position = open_position(entry="100", stop="95", bars="5")
     position[0]["horizon_bars"] = "24"
     position[0]["initial_stop_price"] = "95"

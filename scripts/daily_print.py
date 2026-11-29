@@ -514,12 +514,29 @@ def _claimed_vs_realised_section(
             real_txt = f"realised {st['n']} closes {st['mean']:+.2f} ZAR | claimed unknown"
         lines.append(f"- {lane}: {claim_txt} | {real_txt}")
 
-    lines.append(
-        f"- Ledger: {len(trade_rows)} decision rows; {n} real closes (outcome win/loss "
-        f"and exit_reason in lane_gate.ACTUAL_EXITS, {len(lane_gate.ACTUAL_EXITS)} exit "
-        f"reasons); the other {max(len(trade_rows) - n, 0)} rows are skipped/guard "
-        f"decisions and never count"
-    )
+    excluded_closes = [
+        r
+        for r in trade_rows
+        if str(r.get("outcome") or "").strip() in {"win", "loss"}
+        and str(r.get("exit_reason") or "").strip() not in lane_gate.ACTUAL_EXITS
+    ]
+    skipped_count = max(len(trade_rows) - n - len(excluded_closes), 0)
+    if excluded_closes:
+        ex_reasons = Counter(str(r.get("exit_reason") or "?") for r in excluded_closes)
+        ex_pnl = sum(_num(r.get("pnl_zar")) for r in excluded_closes)
+        ex_txt = ", ".join(f"{k}={v}" for k, v in sorted(ex_reasons.items()))
+        lines.append(
+            f"- Ledger: {len(trade_rows)} decision rows; {n} real closes (outcome win/loss "
+            f"and exit_reason in lane_gate.ACTUAL_EXITS, {len(lane_gate.ACTUAL_EXITS)} exit "
+            f"reasons); {len(excluded_closes)} excluded fills ({ex_txt}, {ex_pnl:+.2f} ZAR "
+            f"counted in sizing equity); {skipped_count} skipped/guard decisions"
+        )
+    else:
+        lines.append(
+            f"- Ledger: {len(trade_rows)} decision rows; {n} real closes (outcome win/loss "
+            f"and exit_reason in lane_gate.ACTUAL_EXITS, {len(lane_gate.ACTUAL_EXITS)} exit "
+            f"reasons); the other {skipped_count} rows are skipped/guard decisions and never count"
+        )
 
     # Reconcile against the sections 2/3 population: their lifetime ledger
     # counts this module's ACTUAL_EXITS (which includes stale_data); this
@@ -658,13 +675,26 @@ def _report_text() -> str:
 
     # ---- account / mode ----
     add("## 1. Posture\n")
-    mode_rows = [r for r in _read_csv(DATA / "status.csv") if r.get("stage") == "guardian_ok"]
+    mode_rows = [
+        r
+        for r in _read_csv(DATA / "status.csv")
+        if r.get("stage") in {"guardian_ok", "risk_halted"}
+    ]
     newest_mode = _newest(mode_rows)
     last = _parse_whole(newest_mode.get("detail")) if newest_mode is not None else None
     if last is not None:
+        stage = newest_mode.get("stage") or "guardian_ok"
+        ts = str(newest_mode.get("timestamp_utc") or "?")[:19]
         add(
-            f"- Mode: **{last.get('mode')}** | VALR equity: **{last.get('equity_zar')} ZAR** | "
-            f"high-water: **{last.get('high_water_zar')} ZAR**"
+            f"- Stage: **{stage}** ({ts}) | Mode: **{last.get('mode')}** | VALR equity: "
+            f"**{last.get('equity_zar')} ZAR** | high-water: **{last.get('high_water_zar')} ZAR**"
+        )
+        perms = list(last.get("key_permissions") or [])
+        ip_restricted = last.get("key_ip_restricted")
+        ip_note = (
+            " | **IP restriction: OFF**"
+            if ip_restricted is False and "trade" in perms
+            else ""
         )
         # VALR Perps are a retired venue (web-session-only; every authenticated
         # /simple-futures call answers 401). Printed as a decision, not a
@@ -672,7 +702,7 @@ def _report_text() -> str:
         # both the verdict and the evidence for it.
         if last.get("valr_perps_retired") or str(last.get("perps_api")) == "retired":
             add(
-                f"- Key perms: {', '.join(last.get('key_permissions') or [])} | "
+                f"- Key perms: {', '.join(perms)}{ip_note} | "
                 f"VALR perps: **retired** (venue choke, not used; Hyperliquid is the "
                 f"perp venue)"
             )
@@ -680,17 +710,18 @@ def _report_text() -> str:
                 add(f"  - last perps probe: {last.get('perp_state_error')}")
         else:
             add(
-                f"- Key perms: {', '.join(last.get('key_permissions') or [])} | perps API: "
+                f"- Key perms: {', '.join(perms)}{ip_note} | perps API: "
                 f"{last.get('perps_api')} {('(' + str(last.get('perp_state_error')) + ')') if last.get('perp_state_error') else ''}"
             )
         add(f"- risk_allowed: **{last.get('risk_allowed')}** reasons={last.get('risk_reasons')}\n")
     elif newest_mode is not None:
+        stage = newest_mode.get("stage") or "guardian_ok"
         add(
-            f"- Newest guardian_ok row {str(newest_mode.get('timestamp_utc') or '?')[:19]} "
+            f"- Newest {stage} row {str(newest_mode.get('timestamp_utc') or '?')[:19]} "
             "is unreadable; no current posture to report.\n"
         )
     else:
-        add("- No guardian_ok row found.\n")
+        add("- No guardian status row found.\n")
 
     paper_positions = _read_json(DATA / "research" / "paper_positions.json", [])
     trade_rows = _read_csv(DATA / "research" / "paper_trade_log.csv")
@@ -699,12 +730,26 @@ def _report_text() -> str:
     equity_seed = 2000.0
     lifetime = sum(p["pnl"] for p in per_lane.values())
     paper_equity = equity_seed + lifetime
+    excluded_fills = [
+        r
+        for r in trade_rows
+        if str(r.get("outcome") or "").strip() in {"win", "loss"}
+        and str(r.get("exit_reason") or "").strip() not in ACTUAL_EXITS
+    ]
 
     add("## 2. Paper account\n")
     add(
         f"- Equity: **{paper_equity:.2f} ZAR** (seed {equity_seed:.0f}) | lifetime: "
         f"**{lifetime:+.2f} ZAR** | closed: {sum(p['closed'] for p in per_lane.values())}"
     )
+    if excluded_fills:
+        ex_pnl = sum(_num(r.get("pnl_zar")) for r in excluded_fills)
+        ex_reasons = Counter(str(r.get("exit_reason") or "?") for r in excluded_fills)
+        ex_txt = ", ".join(f"{k}={v}" for k, v in sorted(ex_reasons.items()))
+        add(
+            f"- All-fills sizing equity: **{paper_equity + ex_pnl:.2f} ZAR** "
+            f"(incl. {len(excluded_fills)} excluded fills: {ex_txt}, {ex_pnl:+.2f} ZAR)"
+        )
     add(
         f"- Today: {recent['today']['native'][0] + recent['today']['hip3'][0]} closed, "
         f"**{recent['today']['native'][1] + recent['today']['hip3'][1]:+.2f} ZAR**"
@@ -882,10 +927,11 @@ def _report_text() -> str:
     add(
         f"- Gate verdict: {'**READY**' if len(hip3_actual) >= 50 and len(cf_rows) >= 50 and hip3_pnl > 0 else '**NOT READY**'}"
     )
-    hip3_gate = _read_json(DATA / "hip3" / "hip3_gate.json", {})
+    hip3_gate = _read_json(DATA / "hip3" / "gate.json", {})
     if hip3_gate:
         add(
-            f"- hip3_gate.json: paper_ready={hip3_gate.get('paper_ready')} live_ready={hip3_gate.get('live_ready')} "
+            f"- gate.json (as_of {str(hip3_gate.get('as_of') or '?')[:19]}): "
+            f"paper_ready={hip3_gate.get('paper_ready')} live_ready={hip3_gate.get('live_ready')} "
             f"book_frozen={hip3_gate.get('book_frozen')} book_rows={hip3_gate.get('book_rows')}"
         )
         add(f"- live unresolved: {', '.join(hip3_gate.get('live_unresolved') or [])}")
