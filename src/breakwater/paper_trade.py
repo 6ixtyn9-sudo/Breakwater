@@ -2115,7 +2115,12 @@ def run_paper_cycle(
         hip3_dormant = dormant - native_dormant
         ranked = sorted(
             native_dormant,
-            key=lambda sid: (-means.get(sid, 0.0), -paper_pnls.get(sid, 0.0), sid),
+            key=lambda sid: (
+                0 if sid in incumbents else 1,
+                -paper_pnls.get(sid, 0.0) if sid in incumbents else 0.0,
+                -means.get(sid, 0.0),
+                sid,
+            ),
         )
         allowed_slices = open_slice_ids | hip3_dormant | set(ranked[:MAX_BOOK_SLICES])
         trimmed: list = []
