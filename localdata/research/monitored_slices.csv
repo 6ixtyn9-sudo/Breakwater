@@ -36,7 +36,7 @@ feat_bb_squeeze_20:2:SHORT:h24,PERP,feat_bb_squeeze_20,2,SHORT,monitored,2026-11
 feat_hl_range:2:SHORT:h24,PERP,feat_hl_range,2,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.006521,11840,0.245390,24,3.500,validated_walk_forward,False,True,14,0.389
 feat_stoch_k_14:0:SHORT:h20,PERP,feat_stoch_k_14,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.006886,10639,0.163133,20,3.500,validated_walk_forward,False,True,16,0.421
 feat_range_pos_20:0:SHORT:h20,PERP,feat_range_pos_20,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.006590,10654,0.193017,20,3.500,validated_walk_forward,False,True,19,0.500
-feat_stoch_d_14:0:SHORT:h20,PERP,feat_stoch_d_14,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.006750,10694,0.152110,20,3.500,validated_walk_forward,False,True,19,0.487
+feat_stoch_d_14:0:SHORT:h20,PERP,feat_stoch_d_14,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,1795928400,1,1,0,2.4470,,0.006750,10694,0.152110,20,3.500,validated_walk_forward,False,True,19,0.487
 feat_range_pos_50:0:SHORT:h20,PERP,feat_range_pos_50,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.005422,9861,0.252786,20,3.500,validated_walk_forward,False,True,17,0.459
 feat_ret_5:0:SHORT:h20,PERP,feat_ret_5,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.005181,10943,0.249612,20,3.500,validated_walk_forward,False,True,15,0.395
 feat_price_roc_5:0:SHORT:h20,PERP,feat_price_roc_5,0,SHORT,monitored,2026-11-29T07:00:16.186848+00:00,,0,0,0,0,,0.005181,10943,0.249612,20,3.500,validated_walk_forward,False,True,15,0.395
