@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:CRWD",
-    "pnl_zar": "0.4206",
-    "reason": "slice_gap",
-    "signal_id": "e1eea4063abea730",
-    "slice_id": "hip3_para_equity_c0:feat_vol_regime:2:SHORT:h11",
-    "stopped_at": "2026-09-19T08:00:27+00:00"
-  },
-  {
     "pair": "PARA:TTWO",
     "pnl_zar": "0.7679",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "8697a119d43dbbd3",
     "slice_id": "feat_stoch_d_14:0:SHORT:h20",
     "stopped_at": "2026-11-29T14:01:17+00:00"
+  },
+  {
+    "pair": "HYPEUSDC",
+    "pnl_zar": "-5.0129",
+    "reason": "stop",
+    "signal_id": "e7616937fceeaf56",
+    "slice_id": "feat_vwap_upper_dist:0:SHORT:h20",
+    "stopped_at": "2026-11-29T16:01:08+00:00"
   }
 ]
