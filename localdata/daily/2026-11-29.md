@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-11-29 05:40 UTC
+# Breakwater daily print — 2026-11-29 06:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -6,11 +6,15 @@
 
 ## 1. Posture
 
-- No guardian_ok row found.
+- Stage: **risk_halted** (2026-11-29T05:35:37) | Mode: **readonly** | VALR equity: **349.26 ZAR** | high-water: **560.11 ZAR**
+- Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
+  - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
+- risk_allowed: **False** reasons=['high-water drawdown limit reached']
 
 ## 2. Paper account
 
 - Equity: **2394.25 ZAR** (seed 2000) | lifetime: **+394.25 ZAR** | closed: 647
+- All-fills sizing equity: **2445.34 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 0 closed, **+0.00 ZAR**
 - 7d: **-70.29 ZAR** | 30d: **+125.10 ZAR**
 
@@ -22,7 +26,7 @@
 - Gap: -0.14 ZAR/trade | t = -0.74 (one-sample t of realised mean vs the claimed constant) | verdict: NOT ESTABLISHED
 - native: claimed median +0.608% over 64/64 slices (pool 307) ~ +0.87 ZAR | realised 601 closes +0.73 ZAR sd 4.75 SE 0.19 | gap -0.14 t -0.73 | NOT ESTABLISHED
 - hip3: claimed median +0.062% over 20/20 slices (pool 160) ~ +0.10 ZAR | realised 46 closes -0.97 ZAR sd 4.81 SE 0.71 | gap -1.07 t -1.51 | NOT ESTABLISHED
-- Ledger: 779 decision rows; 647 real closes (outcome win/loss and exit_reason in lane_gate.ACTUAL_EXITS, 9 exit reasons); the other 132 rows are skipped/guard decisions and never count
+- Ledger: 779 decision rows; 647 real closes (outcome win/loss and exit_reason in lane_gate.ACTUAL_EXITS, 9 exit reasons); 132 excluded fills (slice_gap=132, +51.09 ZAR counted in sizing equity); 0 skipped/guard decisions
 
 _Read-only and advisory: this section feeds no gate, admission decision or promotion path._
 
@@ -101,6 +105,8 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Closed paper trades: **46/50** | ghost rows: **550/50** | PnL: **-44.50 ZAR**
 - Gate verdict: **NOT READY**
+- gate.json (as_of 2026-09-16T01:45:31): paper_ready=True live_ready=False book_frozen=False book_rows=18
+- live unresolved: market_calendars_not_enforced, historical_oracle_quality_not_available, no_hip3_paper_evidence
 
 ## 8. Research / honesty checks
 
@@ -127,15 +133,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.35 bull=0.0 neutral=0.65 | symbols=20
+- Label: **neutral** | breadth bear=0.4 bull=0.0 neutral=0.6 | symbols=20
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-11-29T05:35:38Z
+- as_of: 2026-11-29T06:01:21Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1041 | observations: 6785 | armable: **0**
+- candidates: 1120 | eligible: 1041 | observations: 6826 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_lo:2:SHORT:h24` edge=154.0b n=365 breadth=5 validated=False prov=False armable=False (not_confirmed_bear)
   - `feat_funding_cum_24@oi_lo:1:SHORT:h24` edge=139.5b n=2197 breadth=11 validated=True prov=False armable=False (not_confirmed_bear)
