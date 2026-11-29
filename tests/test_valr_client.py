@@ -108,3 +108,26 @@ def test_all_account_balances_refuses_scoped_client():
     client = ValrClient("key", "secret", subaccount_id="42", session=Session([]))
     with pytest.raises(ValrAuthenticationError, match="unscoped"):
         client.all_account_balances()
+
+
+def test_get_retries_transient_5xx_and_html_404(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda value: None)
+    session = Session([
+        Response(status=503, text="upstream down"),
+        Response(status=404, text="<!doctype html><title>404</title>404 Not Found"),
+        Response(payload={"status": "online"}),
+    ])
+    client = ValrClient(session=session)
+    assert client.exchange_status()["status"] == "online"
+    assert len(session.calls) == 3
+
+
+def test_get_does_not_retry_json_404(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda value: None)
+    session = Session([
+        Response(status=404, text='{"code":-1,"message":"not found"}'),
+    ])
+    client = ValrClient(session=session)
+    with pytest.raises(ValrError, match="HTTP 404"):
+        client.exchange_status()
+    assert len(session.calls) == 1

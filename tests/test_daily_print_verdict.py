@@ -576,3 +576,50 @@ def test_report_prints_unreadable_line_for_unparseable_guardian_row(tmp_path, mo
     assert "guardian_ok row 2026-09-24T12:00:00 is unreadable" in text
     assert "VALR equity" not in text
     assert "557.83" not in text
+
+
+def test_report_surfaces_risk_halted_posture_slice_gap_and_hip3_gate(tmp_path, monkeypatch):
+    data = tmp_path / "localdata"
+    _write_minimal_state(data)
+    with (data / "status.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["timestamp_utc", "stage", "mode", "detail"])
+        writer.writerow([
+            "2026-11-29T04:35:00+00:00",
+            "risk_halted",
+            "readonly",
+            json.dumps({
+                "mode": "readonly",
+                "equity_zar": "348.12",
+                "high_water_zar": "560.11",
+                "key_permissions": ["trade", "view access"],
+                "key_ip_restricted": False,
+                "valr_perps_retired": True,
+                "perps_api": "retired",
+                "risk_allowed": False,
+                "risk_reasons": ["high-water drawdown limit reached"],
+            }),
+        ])
+    with (data / "research" / "paper_trade_log.csv").open("a", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow([
+            "2026-11-28T12:00:00+00:00", "SOLUSDC", "PERP", NATIVE_ID, "SELL",
+            "71", "70", "73", "120", "1.6000", "win", "15", "slice_gap",
+            "passed", "neutral", "win",
+        ])
+    (data / "hip3" / "gate.json").write_text(json.dumps({
+        "as_of": "2026-09-16T01:45:31+00:00",
+        "paper_ready": True,
+        "live_ready": False,
+        "book_frozen": False,
+        "book_rows": 18,
+        "live_unresolved": ["no_hip3_paper_evidence"],
+    }))
+    monkeypatch.setattr(dp, "DATA", data)
+    text = dp._report_text()
+    assert "Stage: **risk_halted** (2026-11-29T04:35:00)" in text
+    assert "VALR equity: **348.12 ZAR**" in text
+    assert "IP restriction: OFF" in text
+    assert "All-fills sizing equity: **2001.60 ZAR**" in text
+    assert "1 excluded fills (slice_gap=1, +1.60 ZAR counted in sizing equity)" in text
+    assert "gate.json (as_of 2026-09-16T01:45:31): paper_ready=True live_ready=False" in text

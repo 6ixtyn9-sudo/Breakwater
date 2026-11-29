@@ -202,12 +202,10 @@ ONE_ENTRY_PER_SIGNAL_DEFAULT = "1"
 THROUGH_TARGET_GUARD_DEFAULT = "1"
 
 # Per-slice gap monitor: if an open position's slice has not produced a signal
-# in this many bars of price data, the thesis is dead and the position is
-# force-closed at the latest close.  This catches "silent death" where a
-# feature stops firing but the pair is still liquid — the position just sits
-# there bleeding while no new evidence arrives.  Set to 0 to disable.
-# Default 12 bars ≈ 12 hours of silence before closure.
-SLICE_GAP_BARS = int(os.getenv("BREAKWATER_PAPER_SLICE_GAP_BARS", "12"))
+# in this many bars of price data, force-close at the latest close.
+# Disabled by default (0): counterfactual control (no_target_trail_1r) measured
+# a -27.37 ZAR drag across 45 notarget_trail1r slice_gap exits (-11.00 post-11-16).
+SLICE_GAP_BARS = int(os.getenv("BREAKWATER_PAPER_SLICE_GAP_BARS", "0"))
 
 # Book cap: only the top N distinct slices (ranked by mean return, then P&L)
 # are eligible for new entries each cycle.  Slices already holding an open

@@ -113,7 +113,7 @@ def fetch_perp_candles(
             try:
                 delay = float(retry_after)
             except (TypeError, ValueError):
-                delay = 1.0 * (attempt + 1)
+                delay = 2.0 * (2 ** attempt)
             time.sleep(max(delay, 0.1))
             continue
         break
