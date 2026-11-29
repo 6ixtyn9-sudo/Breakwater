@@ -2158,3 +2158,52 @@ def test_a_legacy_position_closes_with_a_blank_stamp(tmp_path):
     assert result["closed"] == 1
     log = _decision_log(tmp_path)
     assert pd.isna(log.iloc[0]["exit_policy"]) or log.iloc[0]["exit_policy"] == ""
+
+
+def test_max_book_slices_prioritizes_profitable_incumbents(tmp_path, monkeypatch):
+    """Book trimming must not lock out a profitable incumbent behind higher-mean
+    zero-trade newcomers."""
+    from breakwater import paper_trade
+    from breakwater.research_lifecycle import _write_book
+
+    monkeypatch.setattr(paper_trade, "MAX_BOOK_SLICES", 2)
+    monkeypatch.setenv("BREAKWATER_PAPER_MAX_POSITIONS", "5")
+    monkeypatch.setenv("BREAKWATER_PAPER_MAX_POSITIONS_PER_KIND", "5")
+
+    def _row(sid, mean, trades="0", pnl="0"):
+        return {
+            "slice_id": sid, "kind": "PERP", "feature": sid.split(":")[0], "state": "2",
+            "side": "SHORT", "status": "monitored", "validated_at": "", "last_signal_bar": "",
+            "paper_trades": trades, "paper_wins": trades, "paper_losses": "0",
+            "paper_pnl_zar": pnl, "cooldown_until": "", "mean_ret_costadj": mean,
+            "n": "500", "p_value": "0.01", "horizon_bars": "20", "stop_atr_mult": "2.5",
+            "source": "validated_walk_forward", "hostile_unproven": "False",
+            "edge_is_directional_net": "True",
+        }
+
+    inc_id = "feat_inc:2:SHORT:h20"
+    new_a = "feat_new_a:2:SHORT:h20"
+    new_b = "feat_new_b:2:SHORT:h20"
+    _write_book(
+        tmp_path / "book.csv",
+        [
+            _row(inc_id, mean="0.0055", trades="4", pnl="25.00"),
+            _row(new_a, mean="0.0120"),
+            _row(new_b, mean="0.0110"),
+        ],
+    )
+    frames = {
+        p: frame_with_bar(close=1500) for p in ("BTCUSDC", "ETHUSDC", "SOLUSDC")
+    }
+    sigs = [
+        signal(pair="BTCUSDC", kind="PERP", slice_id=inc_id, side=Side.SELL, entry="1500", stop="1515", atr="3", edge=0.0055),
+        signal(pair="ETHUSDC", kind="PERP", slice_id=new_a, side=Side.SELL, entry="1500", stop="1515", atr="3", edge=0.012),
+        signal(pair="SOLUSDC", kind="PERP", slice_id=new_b, side=Side.SELL, entry="1500", stop="1515", atr="3", edge=0.011),
+    ]
+    result = cycle(tmp_path, signals=sigs, frames=frames, book={inc_id, new_a, new_b})
+    opened = {p["slice_id"] for p in read_positions(tmp_path / "positions.json")}
+    assert result["open"] == 2
+    assert inc_id in opened
+    assert new_a in opened
+    assert new_b not in opened
+

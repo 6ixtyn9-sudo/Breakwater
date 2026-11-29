@@ -1045,3 +1045,102 @@ def test_held_decayed_row_is_retested_not_reset_on_revalidation(tmp_path, monkey
     assert rows["feat_a:2:SHORT:h24"]["paper_trades"] == "3"
     assert rows["feat_b:2:SHORT:h24"]["status"] == MONITORED
     assert summary["decayed"] == 1 and summary["monitored"] == 1
+
+
+def test_per_asset_composition_is_keyed_by_kind(tmp_path, monkeypatch):
+    """SPOT rows sharing a slice_id must not pollute PERP green_edge_mean."""
+    from breakwater.validation import AssetEdge, write_asset_edges
+
+    monkeypatch.setenv("BREAKWATER_MIN_NET_EDGE", "0.006")
+    monkeypatch.setenv("BREAKWATER_PROMOTION_MULTI_HORIZON_MIN_PASSES", "1")
+    vp = tmp_path / "validated.csv"
+    bp = tmp_path / "book.csv"
+    ap = tmp_path / "asset_edges.csv"
+    sid = "feat_ret_autocorr:2:SHORT:h24"
+    write_validated(vp, [_perp_validated(sid, mean=0.009)])
+    edges = [
+        AssetEdge(
+            slice_id=sid, asset=f"P{i}USDC", kind="PERP", feature="feat_ret_autocorr",
+            state=2, side="SHORT", horizon_bars=24, n=200, mean_ret_costadj=0.009,
+            folds_positive=5, folds_with_rows=5, fold_positive_fraction=1.0,
+            asset_status="green", reason="",
+        )
+        for i in range(4)
+    ] + [
+        AssetEdge(
+            slice_id=sid, asset=f"S{i}ZAR", kind="SPOT", feature="feat_ret_autocorr",
+            state=2, side="SHORT", horizon_bars=24, n=200, mean_ret_costadj=0.001,
+            folds_positive=4, folds_with_rows=5, fold_positive_fraction=0.8,
+            asset_status="green", reason="",
+        )
+        for i in range(12)
+    ]
+    write_asset_edges(ap, edges)
+    summary = sync_book(validated_path=vp, book_path=bp)
+    assert summary["monitored"] == 1
+    rows = read_book(bp)
+    assert len(rows) == 1
+    assert rows[0]["n_green"] == "4"
+    assert rows[0]["green_frac"] == "1.000"
+
+
+def test_returning_slice_resets_stale_last_signal_bar(tmp_path, monkeypatch):
+    """A slice returning from memory must not inherit an ancient last_signal_bar
+    that insta-decays it on the very next research run."""
+    t0 = datetime(2026, 11, 20, tzinfo=timezone.utc)
+    ancient = str(int((t0 - timedelta(days=15)).timestamp()))
+    winner = _book_row("feat_b:0:SHORT:h24", trades="4", pnl="12.50")
+    winner["last_signal_bar"] = ancient
+    summaries, book_path = _rotate(
+        tmp_path, monkeypatch, book_rows=[winner], rejected_reasons="temporal_pass",
+    )
+    rows = {r["slice_id"]: r for r in read_book(book_path)}
+    assert rows["feat_b:0:SHORT:h24"]["status"] == MONITORED
+    assert rows["feat_b:0:SHORT:h24"]["last_signal_bar"] == ""
+    assert rows["feat_b:0:SHORT:h24"]["paper_trades"] == "4"
+    # Day 3 (next research run): stays monitored instead of insta-decaying.
+    validated_path = tmp_path / "validated.csv"
+    write_validated(validated_path, [_perp_validated("feat_b:0:SHORT:h24")])
+    next_summary = sync_book(
+        validated_path=validated_path,
+        book_path=book_path,
+        now=datetime(2026, 10, 21, tzinfo=timezone.utc),
+    )
+    assert next_summary["monitored"] == 1 and next_summary["decayed"] == 0
+
+
+def test_multi_horizon_keeps_profitable_incumbent_horizon(tmp_path, monkeypatch):
+    """Do not flip-flop a profitable live horizon to a 0-trade sibling on tiny
+    edge_per_bar differences, while still letting losing horizons rotate."""
+    from breakwater.research_lifecycle import _write_book
+
+    monkeypatch.setenv("BREAKWATER_MIN_NET_EDGE", "0.004")
+    monkeypatch.setenv("BREAKWATER_PROMOTION_MULTI_HORIZON_MIN_PASSES", "2")
+    monkeypatch.setenv("BREAKWATER_PROMOTION_MULTI_HORIZON_SELECT", "edge_per_bar")
+    vp = tmp_path / "validated.csv"
+    bp = tmp_path / "book.csv"
+    inc = _book_row("feat_adx_14:1:SHORT:h20", trades="4", pnl="53.91")
+    loser = _book_row("feat_bad:1:SHORT:h20", trades="2", pnl="-5.00")
+    _write_book(bp, [inc, loser])
+
+    def _vh(sid, h, mean):
+        base = _perp_validated(sid, mean=mean)
+        return ValidatedSlice(**{**base.__dict__, "horizon_bars": h})
+
+    write_validated(
+        vp,
+        [
+            # h15 has slightly higher edge_per_bar (3.80bp) than h20 (3.72bp)
+            _vh("feat_adx_14:1:SHORT:h15", 15, 0.00570),
+            _vh("feat_adx_14:1:SHORT:h20", 20, 0.00744),
+            # Losing family: h15 beats h20 and SHOULD replace the losing h20
+            _vh("feat_bad:1:SHORT:h15", 15, 0.00570),
+            _vh("feat_bad:1:SHORT:h20", 20, 0.00744),
+        ],
+    )
+    sync_book(validated_path=vp, book_path=bp)
+    ids = {r["slice_id"] for r in read_book(bp)}
+    assert "feat_adx_14:1:SHORT:h20" in ids
+    assert "feat_adx_14:1:SHORT:h15" not in ids
+    assert "feat_bad:1:SHORT:h15" in ids
+

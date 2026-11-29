@@ -197,7 +197,7 @@ def _coerce_int(value, default: int = 0) -> int:
         return default
 
 
-LIVE_DECAY_BARS = max(12, _coerce_int(os.getenv("BREAKWATER_LIVE_DECAY_BARS", "48"), 48))
+LIVE_DECAY_BARS = max(12, _coerce_int(os.getenv("BREAKWATER_LIVE_DECAY_BARS", "168"), 168))
 
 
 def _refresh_expired_cooldowns_inplace(rows: list[dict], *, now_epoch: int) -> int:
@@ -488,23 +488,23 @@ def _strip_horizon_suffix(slice_id: str) -> str:
 
 def _slice_asset_composition(
     asset_edges: list[AssetEdge],
-) -> dict[str, dict]:
-    """Per-slice composition stats over per-asset rows.
+) -> dict[tuple[str, str], dict]:
+    """Per-(kind, slice_id) composition stats over per-asset rows.
 
-    Tolerant to slice_id with or without :h suffix: we index both the raw
-    and the stripped form so validated rows with :h suffix can find their
-    asset_edges even if the edges file was written without suffix (sharded bug).
+    Keyed by ``(kind, slice_id)`` because SPOT and PERP share slice_ids; mixing
+    them averages fee-dragged VALR SPOT assets into Hyperliquid PERP promotion
+    decisions. Tolerant to slice_id with or without :h suffix within the same
+    kind.
     """
-    by_slice: dict[str, list[AssetEdge]] = defaultdict(list)
+    by_slice: dict[tuple[str, str], list[AssetEdge]] = defaultdict(list)
     for ae in asset_edges:
-        by_slice[ae.slice_id].append(ae)
-        # Also index stripped form for tolerant lookup
+        kind = str(ae.kind or "").strip().upper()
+        by_slice[(kind, ae.slice_id)].append(ae)
         stripped = _strip_horizon_suffix(ae.slice_id)
         if stripped != ae.slice_id:
-            by_slice[stripped].append(ae)
-    comp: dict[str, dict] = {}
-    for sid, rows in by_slice.items():
-        # Deduplicate by (asset) keeping best mean if both raw and stripped merged
+            by_slice[(kind, stripped)].append(ae)
+    comp: dict[tuple[str, str], dict] = {}
+    for (kind, sid), rows in by_slice.items():
         seen_asset: dict[str, AssetEdge] = {}
         for ae in rows:
             key = ae.asset.upper()
@@ -514,7 +514,7 @@ def _slice_asset_composition(
         deduped = list(seen_asset.values())
         green = [e for e in deduped if e.asset_status == _GREEN]
         tradable = [e for e in deduped if e.asset_status in _GREEN_OR_UNTESTED]
-        comp[sid] = {
+        entry = {
             "n_assets": len(deduped),
             "n_green": len(green),
             "n_untested": sum(1 for e in deduped if e.asset_status == _UNTESTED),
@@ -522,21 +522,32 @@ def _slice_asset_composition(
             "green_edge_mean": (sum(e.mean_ret_costadj for e in green) / len(green) if green else None),
             "tradable_edge_mean": (sum(e.mean_ret_costadj for e in tradable) / len(tradable) if tradable else None),
         }
-        # Also populate stripped and suffixed variants for bidirectional tolerance
+        comp[(kind, sid)] = entry
         stripped = _strip_horizon_suffix(sid)
-        if stripped != sid and stripped not in comp:
-            comp[stripped] = comp[sid]
-        # If sid has no suffix, also populate common horizons (12,15,20,24) for lookup
-        # from validated rows that have suffix — avoids 0 green when edges lack suffix.
+        if stripped != sid and (kind, stripped) not in comp:
+            comp[(kind, stripped)] = entry
         if stripped == sid:
             for h in (12, 15, 20, 24, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 19, 21, 22, 23):
-                suffixed = f"{sid}:h{h}"
+                suffixed = (kind, f"{sid}:h{h}")
                 if suffixed not in comp:
-                    comp[suffixed] = comp[sid]
+                    comp[suffixed] = entry
     return comp
 
 
-def _promo_edge(row: ValidatedSlice, comp: dict[str, dict] | None) -> float:
+def _comp_for(
+    comp: dict[tuple[str, str], dict] | None,
+    row: ValidatedSlice,
+) -> dict | None:
+    if comp is None:
+        return None
+    kind = str(row.kind or "").strip().upper()
+    c = comp.get((kind, row.slice_id))
+    if c is None:
+        c = comp.get((kind, _strip_horizon_suffix(row.slice_id)))
+    return c
+
+
+def _promo_edge(row: ValidatedSlice, comp: dict[tuple[str, str], dict] | None) -> float:
     """Effective promo edge for a slice (green-only mean, else pooled).
 
     The green-only mean is only used when the slice has enough green assets
@@ -544,16 +555,13 @@ def _promo_edge(row: ValidatedSlice, comp: dict[str, dict] | None) -> float:
     only 1-2 green assets out of 100+, the green-only mean is noisy and can
     be inflated by chance, which poisons the pool floor for everyone.
     """
-    if comp is not None:
-        c = comp.get(row.slice_id)
-        if c is None:
-            c = comp.get(_strip_horizon_suffix(row.slice_id))
-        if (
-            c
-            and c["green_edge_mean"] is not None
-            and int(c.get("n_green", 0)) >= _get_min_green_assets()
-        ):
-            return c["green_edge_mean"]
+    c = _comp_for(comp, row)
+    if (
+        c
+        and c["green_edge_mean"] is not None
+        and int(c.get("n_green", 0)) >= _get_min_green_assets()
+    ):
+        return c["green_edge_mean"]
     return row.mean_ret_costadj
 
 
@@ -610,9 +618,7 @@ def sync_book(
     def _green_breadth_ok(row: ValidatedSlice) -> bool:
         if comp is None:
             return True
-        c = comp.get(row.slice_id)
-        if c is None:
-            c = comp.get(_strip_horizon_suffix(row.slice_id))
+        c = _comp_for(comp, row)
         return bool(c and c["n_green"] >= _get_min_green_assets())
 
     def _row_promo_edge(row: ValidatedSlice) -> float:
@@ -643,6 +649,31 @@ def sync_book(
     families_considered = 0
     families_promoted = 0
 
+    def _incumbent_candidate(candidates: list[ValidatedSlice]) -> ValidatedSlice | None:
+        """Keep a passing horizon that is already profitable on paper instead of
+        flip-flopping to a 0-trade sibling horizon on tiny edge_per_bar noise."""
+        best: tuple[int, float, int, ValidatedSlice] | None = None
+        for cand in candidates:
+            live = existing.get(cand.slice_id)
+            if live is not None:
+                if str(live.get("status") or "") == DECAYED:
+                    continue
+                trades = _coerce_int(live.get("paper_trades"), 0)
+                pnl = float(live.get("paper_pnl_zar") or 0.0)
+                in_book = 1
+            else:
+                mem = memory.get((cand.slice_id, str(cand.kind).upper()))
+                if mem is None:
+                    continue
+                trades = _coerce_int(mem.get("paper_trades"), 0)
+                pnl = float(mem.get("paper_pnl_zar") or 0.0)
+                in_book = 0
+            if trades >= 1 and pnl > 0.0:
+                rank = (in_book, pnl, trades)
+                if best is None or rank > best[:3]:
+                    best = (*rank, cand)
+        return best[3] if best is not None else None
+
     if min_passes <= 1:
         to_promote = promotable
     else:
@@ -656,7 +687,9 @@ def sync_book(
             horizons = {int(r.horizon_bars) for r in candidates if int(r.horizon_bars) > 0}
             if len(horizons) < min_passes:
                 continue
-            chosen = _select_family_candidate(candidates, mode=select_mode)
+            chosen = _incumbent_candidate(candidates) or _select_family_candidate(
+                candidates, mode=select_mode
+            )
             to_promote.append(chosen)
 
         families_promoted = len(to_promote)
@@ -683,14 +716,18 @@ def sync_book(
         and _directional_edge(row, enter_pool_floors, edge=_row_promo_edge(row))
         and _hip3_session_edge_ok(row)
     ) if comp is not None else 0)
-    _promoted_gap = [r for r in to_promote if comp is not None and r.slice_id in comp]
+    _promoted_gap = [(r, c) for r in to_promote if (c := _comp_for(comp, r)) is not None]
     summary: dict = {
         "validated": len(validated_all),
         "concentrated": len(concentrated),
         "promotable": len(promotable),
         "per_asset_aware": comp is not None,
-        "green_assets_total": (sum(int(comp[r.slice_id]["n_green"]) for r in _promoted_gap) if comp else 0),
-        "promoted_green_fraction_mean": (round(sum(comp[r.slice_id]["n_green"] / comp[r.slice_id]["n_assets"] for r in _promoted_gap) / len(_promoted_gap), 4) if comp and _promoted_gap else None),
+        "green_assets_total": (sum(int(c["n_green"]) for _, c in _promoted_gap) if comp else 0),
+        "promoted_green_fraction_mean": (
+            round(sum(c["n_green"] / c["n_assets"] for _, c in _promoted_gap) / len(_promoted_gap), 4)
+            if comp and _promoted_gap
+            else None
+        ),
         "blocked_for_green_breadth": blocked_for_green_breadth,
         # HIP-3 slices that passed the quality bar but failed the
         # session-match rule (edge not present in the tradable session).
@@ -735,12 +772,15 @@ def sync_book(
             if remembered is not None:
                 summary["remembered"] += 1
                 # A returning slice inherits its record, not a clean slate.
+                # Clear last_signal_bar so a pre-drop timestamp cannot
+                # insta-decay the slice on the next research run before it has
+                # a chance to trade again.
                 prior = {
                     "paper_trades": remembered.get("paper_trades") or "0",
                     "paper_wins": remembered.get("paper_wins") or "0",
                     "paper_losses": remembered.get("paper_losses") or "0",
                     "paper_pnl_zar": remembered.get("paper_pnl_zar") or "0",
-                    "last_signal_bar": remembered.get("last_signal_bar") or "",
+                    "last_signal_bar": "",
                     "cooldown_until": remembered.get("cooldown_until") or "",
                 }
 
@@ -786,6 +826,7 @@ def sync_book(
             status = MONITORED
             summary["monitored"] += 1
 
+        row_comp = _comp_for(comp, row)
         rows.append(
             {
                 "slice_id": row.slice_id,
@@ -814,8 +855,12 @@ def sync_book(
                 "hostile_unproven": "True" if row.hostile_unproven else "False",
                 "edge_is_directional_net": "True",
                 # Per-asset composition (blank when per-asset-aware mode off).
-                "n_green": str(comp[row.slice_id]["n_green"]) if comp and row.slice_id in comp else "",
-                "green_frac": (f"{comp[row.slice_id]['n_green'] / comp[row.slice_id]['n_assets']:.3f}" if comp and row.slice_id in comp and comp[row.slice_id]["n_assets"] else ""),
+                "n_green": str(row_comp["n_green"]) if row_comp else "",
+                "green_frac": (
+                    f"{row_comp['n_green'] / row_comp['n_assets']:.3f}"
+                    if row_comp and row_comp["n_assets"]
+                    else ""
+                ),
             }
         )
 
