@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-11-29 00:40 UTC
+# Breakwater daily print — 2026-11-29 01:04 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -51,17 +51,17 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 11 open, stop-risk **34.67 ZAR**
-  - PUMPUSDC SELL ntl=122 risk=4.74 bars=7 stop=0.0026374999999999996295 peak=0.002567
-  - HYPEUSDC SELL ntl=122 risk=4.71 bars=3 stop=64.7602500000000005 peak=63.05
-  - UNIUSDC SELL ntl=122 risk=4.68 bars=10 stop=4.837125000000000520 peak=4.6936
-  - ENAUSDC SELL ntl=122 risk=4.58 bars=15 stop=0.10584750000000000080 peak=0.10208
-  - NEARUSDC SELL ntl=122 risk=4.32 bars=14 stop=3.1098000000000001860 peak=3.0061
-  - AAVEUSDC SELL ntl=122 risk=3.68 bars=8 stop=95.58074999999999175 peak=93.007
-  - ADAUSDC SELL ntl=122 risk=3.01 bars=12 stop=0.14982250000000000180 peak=0.14671
-  - SOLUSDC SELL ntl=122 risk=2.82 bars=11 stop=72.49624999999999910 peak=70.947
-  - BNBUSDC SELL ntl=122 risk=2.14 bars=4 stop=559.665700 peak=552.46
-  - ETHUSDC SELL ntl=122 risk=0.00 bars=38 stop=1686.35000000000007750 peak=1731.2
-  - XRPUSDC SELL ntl=122 risk=0.00 bars=36 stop=0.95912250000000003350 peak=0.97708
+  - PUMPUSDC SELL ntl=122 risk=4.74 bars=8 stop=0.0026374999999999996295 peak=0.002567
+  - HYPEUSDC SELL ntl=122 risk=4.71 bars=4 stop=64.7602500000000005 peak=63.05
+  - UNIUSDC SELL ntl=122 risk=4.68 bars=11 stop=4.837125000000000520 peak=4.6936
+  - ENAUSDC SELL ntl=122 risk=4.58 bars=16 stop=0.10584750000000000080 peak=0.10208
+  - NEARUSDC SELL ntl=122 risk=4.32 bars=15 stop=3.1098000000000001860 peak=3.0061
+  - AAVEUSDC SELL ntl=122 risk=3.68 bars=9 stop=95.58074999999999175 peak=93.007
+  - ADAUSDC SELL ntl=122 risk=3.01 bars=13 stop=0.14982250000000000180 peak=0.14671
+  - SOLUSDC SELL ntl=122 risk=2.82 bars=12 stop=72.49624999999999910 peak=70.947
+  - BNBUSDC SELL ntl=122 risk=2.14 bars=5 stop=559.665700 peak=552.46
+  - ETHUSDC SELL ntl=122 risk=0.00 bars=39 stop=1686.35000000000007750 peak=1731.2
+  - XRPUSDC SELL ntl=122 risk=0.00 bars=37 stop=0.95912250000000003350 peak=0.97708
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR**
 
@@ -71,7 +71,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **34.67 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **34.67 / 171.17 ZAR | 22.2% | ok**
 - Remaining: 133.1495 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 13, "skipped": 13, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 5, "signals": 79, "skipped": 74, "slice_full": 0, "slot_full": 0}}
+- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 12, "skipped": 12, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 3, "skipped": 0, "slice_full": 0, "slot_full": 3}}
 - Highest-risk: **PUMPUSDC** 4.7433 ZAR
 - positions without bars: 0 | replayed: 11 | invalid: 0
 
@@ -127,15 +127,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.25 bull=0.0 neutral=0.75 | symbols=20
+- Label: **neutral** | breadth bear=0.3 bull=0.0 neutral=0.7 | symbols=20
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-11-29T00:35:35Z
+- as_of: 2026-11-29T01:01:11Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1041 | observations: 6838 | armable: **0**
+- candidates: 1120 | eligible: 1041 | observations: 6751 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_lo:2:SHORT:h24` edge=154.0b n=365 breadth=5 validated=False prov=False armable=False (not_confirmed_bear)
   - `feat_funding_cum_24@oi_lo:1:SHORT:h24` edge=139.5b n=2197 breadth=11 validated=True prov=False armable=False (not_confirmed_bear)
@@ -244,13 +244,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-11-29T00:04:09: errors=0 signals=92 regime_blocked=150
-- this cycle: closed=0 new_signals=92 skipped=87 slot_full=0 slice_full=0 pair_held=5
-- Action funnel: regime_blocked=150 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=5 | cluster_cap=0 | family_vetoed=14 | slot_full=0 | skipped=87
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 14, "lane_gate_blocked": 2, "pair_held": 5, "regime_blocked": 150, "skipped": 87, "slice_full": 0, "slot_full": 0})
+- Latest scan 2026-11-29T01:04:14: errors=2 signals=15 regime_blocked=24
+- this cycle: closed=0 new_signals=15 skipped=12 slot_full=3 slice_full=0 pair_held=0
+- Action funnel: regime_blocked=24 | lane_gate_blocked=1 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=3 | skipped=12
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 1, "pair_held": 0, "regime_blocked": 24, "skipped": 12, "slice_full": 0, "slot_full": 3})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=31 blocks=55
 - aggregate_risk: ok open=34.6663 cap=171.1740 used=0.2221 remaining=133.1495 replayed=11 no_new_bars=0
-- pair_errors: []
+- pair_errors: [{"error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info", "pair": "XYZ:KIOXIA"}, {"error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info", "pair": "XYZ:TSM"}]
 
 ---
 _Generated by scripts/daily_print.py. Read-only. Trades are paper observation only._
