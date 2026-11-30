@@ -184,3 +184,4 @@ closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,no
 2026-11-30T00:01:15+00:00,,LINKUSDC,PERP,feat_oi_chg_24@oi_mid:2:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2026-11-30T00:01:15+00:00,,WLFIUSDC,PERP,feat_funding_rate@oi_lo:0:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bear,,,,,,,,,,,,,,,
 2026-11-30T00:01:15+00:00,,WLFIUSDC,PERP,feat_premium@oi_lo:0:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bear,,,,,,,,,,,,,,,
+2026-11-30T01:01:07+00:00,,ZECUSDC,PERP,feat_gap_fill_ratio:0:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
