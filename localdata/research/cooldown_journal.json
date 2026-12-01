@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:AVGO",
-    "pnl_zar": "1.4188",
-    "reason": "slice_gap",
-    "signal_id": "ede0534511bcbe27",
-    "slice_id": "hip3_para_equity_c0:feat_vol_trend:2:SHORT:h20",
-    "stopped_at": "2026-09-19T13:00:29+00:00"
-  },
-  {
     "pair": "PARA:COHR",
     "pnl_zar": "-3.0243",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "9475e4c3dccfc099",
     "slice_id": "feat_atr_ratio:2:SHORT:h24",
     "stopped_at": "2026-12-01T10:01:18+00:00"
+  },
+  {
+    "pair": "ETHUSDC",
+    "pnl_zar": "-4.8231",
+    "reason": "stop",
+    "signal_id": "d4cc3efcea78377c",
+    "slice_id": "feat_atr_percent:2:SHORT:h24",
+    "stopped_at": "2026-12-01T12:01:16+00:00"
   }
 ]
