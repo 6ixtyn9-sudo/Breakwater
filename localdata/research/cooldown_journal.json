@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:TTWO",
-    "pnl_zar": "0.7679",
-    "reason": "slice_gap",
-    "signal_id": "9ebe41375f6277b2",
-    "slice_id": "hip3_para_equity_c0:feat_vol_regime:2:SHORT:h11",
-    "stopped_at": "2026-09-19T08:00:27+00:00"
-  },
-  {
     "pair": "PARA:CIEN",
     "pnl_zar": "-0.2753",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "e7616937fceeaf56",
     "slice_id": "feat_vwap_upper_dist:0:SHORT:h20",
     "stopped_at": "2026-11-29T16:01:08+00:00"
+  },
+  {
+    "pair": "SOLUSDC",
+    "pnl_zar": "-4.4494",
+    "reason": "stop",
+    "signal_id": "e35fce6869d7be3c",
+    "slice_id": "feat_vol_contraction:2:SHORT:h24",
+    "stopped_at": "2026-12-01T03:01:12+00:00"
   }
 ]

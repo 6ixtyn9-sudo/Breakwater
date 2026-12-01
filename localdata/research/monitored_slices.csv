@@ -1,6 +1,6 @@
 slice_id,kind,feature,state,side,status,validated_at,last_signal_bar,paper_trades,paper_wins,paper_losses,paper_pnl_zar,cooldown_until,mean_ret_costadj,n,p_value,horizon_bars,stop_atr_mult,source,hostile_unproven,edge_is_directional_net,n_green,green_frac
 feat_vol_regime:2:SHORT:h24,PERP,feat_vol_regime,2,SHORT,decayed,2026-12-01T00:32:43.551639+00:00,1794823283,2,2,0,3.0173,,0.010816,9202,0.438420,24,3.500,validated_walk_forward,False,True,12,0.324
-feat_vol_contraction:2:SHORT:h24,PERP,feat_vol_contraction,2,SHORT,monitored,2026-12-01T00:32:43.551639+00:00,1795939200,2,2,0,4.9829,,0.010816,9202,0.438420,24,3.500,validated_walk_forward,False,True,12,0.324
+feat_vol_contraction:2:SHORT:h24,PERP,feat_vol_contraction,2,SHORT,monitored,2026-12-01T00:32:43.551639+00:00,1796090400,3,2,1,0.5335,,0.010816,9202,0.438420,24,3.500,validated_walk_forward,False,True,12,0.324
 feat_donchian_break:0:SHORT:h15,PERP,feat_donchian_break,0,SHORT,monitored,2026-12-01T00:32:43.551639+00:00,,0,0,0,0,,0.005947,9693,0.176016,15,3.500,validated_walk_forward,False,True,18,0.486
 feat_vol_of_vol:2:SHORT:h24,PERP,feat_vol_of_vol,2,SHORT,decayed,2026-12-01T00:32:43.551639+00:00,,3,1,2,-0.0815,,0.007150,12767,0.167852,24,3.500,validated_walk_forward,False,True,14,0.378
 feat_range_pos_50:0:SHORT:h15,PERP,feat_range_pos_50,0,SHORT,monitored,2026-12-01T00:32:43.551639+00:00,,0,0,0,0,,0.005501,8946,0.273014,15,3.500,validated_walk_forward,True,True,15,0.395
