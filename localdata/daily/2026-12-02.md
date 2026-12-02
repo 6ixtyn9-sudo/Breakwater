@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-02 04:37 UTC
+# Breakwater daily print — 2026-12-02 05:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -16,7 +16,7 @@
 - Equity: **2392.80 ZAR** (seed 2000) | lifetime: **+392.80 ZAR** | closed: 670
 - All-fills sizing equity: **2443.89 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 0 closed, **+0.00 ZAR**
-- 7d: **-24.65 ZAR** | 30d: **+135.29 ZAR**
+- 7d: **-24.65 ZAR** | 30d: **+137.53 ZAR**
 
 ## 2b. Claimed vs realised
 
@@ -34,7 +34,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ### NATIVE
 
-- Closed: 624 | wins: 316 | win%: 50.6 | P&L: **+437.30 ZAR** | today: +0.00 | 7d: -24.65 | 30d: +135.29
+- Closed: 624 | wins: 316 | win%: 50.6 | P&L: **+437.30 ZAR** | today: +0.00 | 7d: -24.65 | 30d: +137.53
 - By exit: target +516.3, trail_stop +366.3, horizon +90.2, max_bars +2.8, regime_shift -11.9, stop -526.3
 - By entry regime (n/pnl): neutral 264/+227.9, bull 126/+207.6, bear 234/+1.8
 - Top slices: feat_close_pos_ma:1:LONG:h24 37n/32w +283.35; feat_close_pos_ma:2:LONG:h12 29n/19w +121.93; feat_adx_14:1:SHORT:h20 4n/4w +53.91; feat_overnight_ret:1:SHORT:h24 2n/2w +26.35; feat_trend_neutral:0:SHORT:h24 5n/5w +24.80
@@ -55,10 +55,10 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 4 open, stop-risk **12.16 ZAR**
-  - ETHUSDC SELL ntl=122 risk=4.46 bars=12 stop=1760.974999999999975 peak=1703.3
-  - SOLUSDC SELL ntl=123 risk=4.03 bars=19 stop=75.69600000000000345 peak=74.227
-  - XRPUSDC SELL ntl=123 risk=3.67 bars=18 stop=0.9866600000000000190 peak=0.96339
-  - BTCUSDC SELL ntl=122 risk=0.00 bars=17 stop=61275.5000000000000400 peak=61495.0
+  - ETHUSDC SELL ntl=122 risk=4.46 bars=13 stop=1760.974999999999975 peak=1703.3
+  - SOLUSDC SELL ntl=123 risk=4.03 bars=20 stop=75.69600000000000345 peak=74.227
+  - XRPUSDC SELL ntl=123 risk=3.67 bars=19 stop=0.9866600000000000190 peak=0.96339
+  - BTCUSDC SELL ntl=122 risk=0.00 bars=18 stop=61275.5000000000000400 peak=61495.0
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR**
 
@@ -126,15 +126,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.2667 bull=0.2667 neutral=0.4667 | symbols=15
+- Label: **neutral** | breadth bear=0.1333 bull=0.4 neutral=0.4667 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-02T04:35:39Z
+- as_of: 2026-12-02T05:01:13Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 980 | observations: 5048 | armable: **0**
+- candidates: 1120 | eligible: 980 | observations: 4936 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_gap_fill_ratio:2:SHORT:h24` edge=207.3b n=161 breadth=1 validated=False prov=False armable=False (too_few_rows)
   - `feat_gap_fill_ratio:2:SHORT:h20` edge=187.9b n=164 breadth=1 validated=False prov=False armable=False (too_few_rows)
@@ -250,7 +250,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-02T04:02:59: errors=0 signals=3 regime_blocked=0
+- Latest scan 2026-12-02T05:02:17: errors=0 signals=3 regime_blocked=0
 - this cycle: closed=0 new_signals=3 skipped=0 slot_full=3 slice_full=0 pair_held=0
 - Action funnel: regime_blocked=0 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=3 | skipped=0
 - **NO ACTION:** dominant blocker = `slot_full` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 2, "pair_held": 0, "regime_blocked": 0, "skipped": 0, "slice_full": 0, "slot_full": 3})
