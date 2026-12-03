@@ -9,7 +9,7 @@
     "horizon_bars": 20,
     "initial_stop_price": "0.9650149999999999580",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-03T20:00:00+00:00",
+    "last_processed_bar_start": "2026-12-03T21:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.39116000",
     "pair": "XRPUSDC",
@@ -22,7 +22,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 33,
+        "bars_held": 34,
         "stop_price": "0.8811599999999999160"
       },
       "target_2r_trail_1r": {
