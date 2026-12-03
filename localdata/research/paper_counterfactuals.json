@@ -9,7 +9,7 @@
     "horizon_bars": 24,
     "initial_stop_price": "63077.500000000000040",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-03T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-03T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.43571000",
     "pair": "BTCUSDC",
@@ -22,7 +22,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 50,
+        "bars_held": 51,
         "stop_price": "54354.000000000000080"
       },
       "target_2r_trail_1r": {
@@ -57,20 +57,20 @@
     "horizon_bars": 20,
     "initial_stop_price": "74.43475000000000595",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-03T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-03T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.33298000",
     "pair": "SOLUSDC",
     "peak_price": "72.914",
     "policies": {
       "no_target_trail_1r": {
-        "active": true,
-        "bars_held": 27,
+        "active": false,
+        "bars_held": 28,
         "stop_price": "64.40975000000000595"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 27,
+        "bars_held": 28,
         "stop_price": "66.47650000000001190"
       },
       "target_2r_trail_1r": {
@@ -105,7 +105,7 @@
     "horizon_bars": 20,
     "initial_stop_price": "0.9650149999999999580",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-03T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-03T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.39116000",
     "pair": "XRPUSDC",
@@ -118,7 +118,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 25,
+        "bars_held": 26,
         "stop_price": "0.8965199999999999160"
       },
       "target_2r_trail_1r": {
@@ -144,29 +144,29 @@
     "trough_price": "0.85109"
   },
   {
-    "actual_exit_bar_start": "",
-    "actual_exit_price": "",
-    "actual_exit_reason": "",
-    "actual_pnl_zar": "",
+    "actual_exit_bar_start": "2026-12-03T13:00:00+00:00",
+    "actual_exit_price": "1525.660062500000123685250",
+    "actual_exit_reason": "trail_stop",
+    "actual_pnl_zar": "11.3569",
     "entry_price": "1683.3",
     "fee_bps": "9",
     "horizon_bars": 20,
     "initial_stop_price": "1726.4750000000001235",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-03T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-03T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.39116000",
     "pair": "ETHUSDC",
     "peak_price": "1685.5",
     "policies": {
       "no_target_trail_1r": {
-        "active": true,
-        "bars_held": 24,
+        "active": false,
+        "bars_held": 25,
         "stop_price": "1523.3750000000001235"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 24,
+        "bars_held": 25,
         "stop_price": "1566.5500000000002470"
       },
       "target_2r_trail_1r": {
