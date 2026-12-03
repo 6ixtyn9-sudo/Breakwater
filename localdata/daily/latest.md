@@ -1,10 +1,10 @@
-# Breakwater daily print — 2026-12-03 11:02 UTC
+# Breakwater daily print — 2026-12-03 11:37 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-03T10:35:32) | Mode: **readonly** | VALR equity: **316.12 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-03T11:35:37) | Mode: **readonly** | VALR equity: **315.11 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -121,15 +121,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.4 bull=0.0667 neutral=0.5333 | symbols=15
+- Label: **neutral** | breadth bear=0.3333 bull=0.0667 neutral=0.6 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-03T11:01:19Z
+- as_of: 2026-12-03T11:35:37Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1031 | observations: 5316 | armable: **0**
+- candidates: 1120 | eligible: 1031 | observations: 5315 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_gap_fill_ratio:2:SHORT:h24` edge=210.6b n=465 breadth=3 validated=False prov=False armable=False (too_few_symbols)
   - `feat_gap_fill_ratio:2:SHORT:h20` edge=208.8b n=469 breadth=3 validated=False prov=False armable=False (too_few_symbols)
