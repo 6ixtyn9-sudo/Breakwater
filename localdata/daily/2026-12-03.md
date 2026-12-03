@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-03 14:37 UTC
+# Breakwater daily print — 2026-12-03 15:03 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -62,8 +62,8 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **0.00 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **0.00 / 174.17 ZAR | 0.0% | ok**
 - Remaining: 174.1656 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 129, "skipped": 129, "slice_full": 0, "slot_full": 0}}
-- positions without bars: 0 | replayed: 1 | invalid: 0
+- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 117, "skipped": 117, "slice_full": 0, "slot_full": 0}}
+- positions without bars: 0 | replayed: 0 | invalid: 0
 
 ## 6. Monitored books
 
@@ -119,15 +119,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.4 bull=0.0667 neutral=0.5333 | symbols=15
+- Label: **neutral** | breadth bear=0.4667 bull=0.2 neutral=0.3333 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-03T14:35:35Z
+- as_of: 2026-12-03T15:01:21Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1031 | observations: 5276 | armable: **0**
+- candidates: 1120 | eligible: 1031 | observations: 5225 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_gap_fill_ratio:2:SHORT:h24` edge=210.6b n=465 breadth=3 validated=False prov=False armable=False (too_few_symbols)
   - `feat_gap_fill_ratio:2:SHORT:h20` edge=208.8b n=469 breadth=3 validated=False prov=False armable=False (too_few_symbols)
@@ -212,12 +212,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-03T14:02:35: errors=0 signals=129 regime_blocked=149
-- this cycle: closed=1 new_signals=129 skipped=129 slot_full=0 slice_full=0 pair_held=0
-- Action funnel: regime_blocked=149 | lane_gate_blocked=1 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=5 | slot_full=0 | skipped=129
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 5, "lane_gate_blocked": 1, "pair_held": 0, "regime_blocked": 149, "skipped": 129, "slice_full": 0, "slot_full": 0})
+- Latest scan 2026-12-03T15:03:10: errors=0 signals=117 regime_blocked=135
+- this cycle: closed=0 new_signals=117 skipped=117 slot_full=0 slice_full=0 pair_held=0
+- Action funnel: regime_blocked=135 | lane_gate_blocked=1 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=4 | slot_full=0 | skipped=117
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 4, "lane_gate_blocked": 1, "pair_held": 0, "regime_blocked": 135, "skipped": 117, "slice_full": 0, "slot_full": 0})
 - green_gate: native_green=True hip3_green=False frozen=hip3 islands=2 blocks=60
-- aggregate_risk: ok open=0.0000 cap=174.1656 used=0.0000 remaining=174.1656 replayed=1 no_new_bars=0
+- aggregate_risk: ok open=0.0000 cap=174.1656 used=0.0000 remaining=174.1656 replayed=0 no_new_bars=0
 - pair_errors: []
 
 ---
