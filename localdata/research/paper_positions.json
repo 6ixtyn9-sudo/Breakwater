@@ -2,19 +2,19 @@
   {
     "asset_status": "green",
     "atr": "27.72142857142855",
-    "bars_held": "0",
+    "bars_held": "1",
     "entry_guard": "passed",
     "entry_price": "1503.1",
     "exit_policy": "notarget_trail1r",
     "horizon_bars": "24",
     "initial_stop_price": "1600.124999999999925",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-04T21:00:00+00:00",
+    "last_processed_bar_start": "2026-12-04T22:00:00+00:00",
     "missing_bars": "0",
     "notional_zar": "96.36259460061847180824112390",
     "opened_at": "2026-12-04T22:01:18+00:00",
     "pair": "ETHUSDC",
-    "peak_price": "1503.1",
+    "peak_price": "1515.4",
     "regime": "bear",
     "risk_fraction": "0.06454993",
     "side": "SELL",
@@ -24,6 +24,6 @@
     "stop_atr_mult": "3.500000",
     "stop_price": "1600.124999999999925",
     "trail_active": "0",
-    "trough_price": "1503.1"
+    "trough_price": "1347.3"
   }
 ]
