@@ -10,7 +10,7 @@ feat_squeeze:2:SHORT:h24,PERP,feat_squeeze,2,SHORT,monitored,2026-12-04T00:33:37
 feat_bb_width_20:2:SHORT:h24,PERP,feat_bb_width_20,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,1,1,0,1.2359,,0.009708,11970,0.069775,24,3.500,validated_walk_forward,False,True,16,0.457
 feat_kc_width:2:SHORT:h24,PERP,feat_kc_width,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,2,2,0,4.7794,,0.009703,12253,0.204357,24,3.500,validated_walk_forward,False,True,16,0.457
 feat_atr_percent:2:SHORT:h24,PERP,feat_atr_percent,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,1,0,1,-4.8231,,0.010241,12261,0.105151,24,3.500,validated_walk_forward,False,True,17,0.486
-feat_donchian_width_20:2:SHORT:h24,PERP,feat_donchian_width_20,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,4,4,0,13.1388,,0.008783,10264,0.177148,24,3.500,validated_walk_forward,False,True,12,0.343
+feat_donchian_width_20:2:SHORT:h24,PERP,feat_donchian_width_20,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,5,5,0,13.6604,,0.008783,10264,0.177148,24,3.500,validated_walk_forward,False,True,12,0.343
 feat_gap:1:SHORT:h20,PERP,feat_gap,1,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,0,0,0,0,,0.007329,8838,0.241359,20,3.500,validated_walk_forward,False,True,14,0.389
 feat_atr_ratio:2:SHORT:h24,PERP,feat_atr_ratio,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,4,3,1,0.8442,,0.008634,8495,0.211448,24,3.500,validated_walk_forward,False,True,16,0.457
 feat_vol_of_vol:2:SHORT:h20,PERP,feat_vol_of_vol,2,SHORT,monitored,2026-12-04T00:33:37.310788+00:00,,0,0,0,0,,0.006074,11414,0.131434,20,3.500,validated_walk_forward,False,True,15,0.417
