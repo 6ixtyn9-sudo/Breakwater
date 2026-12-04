@@ -74,9 +74,16 @@ jobs:
           BREAKWATER_PAPER_R_GATE: ${{ vars.BREAKWATER_PAPER_R_GATE || '1' }}
           BREAKWATER_PAPER_SESSIONS: ${{ vars.BREAKWATER_PAPER_SESSIONS || 'eu,us' }}
           BREAKWATER_FILTER_NONPOSITIVE_BOOK: "1"
-          BREAKWATER_PAPER_MAX_RISK_FRACTION: ${{ vars.BREAKWATER_PAPER_MAX_RISK_FRACTION || '0.06' }}
-          BREAKWATER_PAPER_HARD_RISK_CEILING: "0.08"
+          # Stop-distance caps: effective = min(MAX_RISK_FRACTION, HARD_RISK_CEILING).
+          # Sep 14 audit forced hard ceiling 0.04; crash vol (Dec 2026) made 3.5×ATR
+          # stops 5–14% wide and vetoed every green short (913/915 risk_cap denies).
+          # Both default0.08 so wide-stop regimes can still fill at smaller notional.
+          # Override via repo vars without editing this file.
+          BREAKWATER_PAPER_MAX_RISK_FRACTION: ${{ vars.BREAKWATER_PAPER_MAX_RISK_FRACTION || '0.08' }}
+          BREAKWATER_PAPER_HARD_RISK_CEILING: ${{ vars.BREAKWATER_PAPER_HARD_RISK_CEILING || '0.08' }}
           BREAKWATER_REGIME_GATE_BLOCK_NEUTRAL: "1"
+          # edge_cap: risk_fraction > K × mean_edge. Leave at 8 for one cycle after
+          # ceiling raise; if denies flip risk_cap → edge_cap, raise K deliberately.
           BREAKWATER_PAPER_RISK_TO_MEAN_K: ${{ vars.BREAKWATER_PAPER_RISK_TO_MEAN_K || '8' }}
           BREAKWATER_PAPER_SIZE_FROM_EQUITY: ${{ vars.BREAKWATER_PAPER_SIZE_FROM_EQUITY || '1' }}
           BREAKWATER_PAPER_RISK_OF_EQUITY: ${{ vars.BREAKWATER_PAPER_RISK_OF_EQUITY || '0.01' }}
