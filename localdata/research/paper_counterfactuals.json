@@ -9,7 +9,7 @@
     "horizon_bars": 24,
     "initial_stop_price": "1600.124999999999925",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-05T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-05T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "96.36259460061847180824112390",
     "pair": "ETHUSDC",
@@ -22,8 +22,8 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 15,
-        "stop_price": "1459.349999999999850"
+        "bars_held": 16,
+        "stop_price": "1437.349999999999850"
       },
       "target_2r_trail_1r": {
         "active": false,
@@ -45,6 +45,6 @@
     "signal_id": "6a383cac56ab3439",
     "slice_id": "feat_atr_percent:2:SHORT:h24",
     "tracked_at": "2026-12-04T22:01:18+00:00",
-    "trough_price": "1265.3"
+    "trough_price": "1243.3"
   }
 ]
