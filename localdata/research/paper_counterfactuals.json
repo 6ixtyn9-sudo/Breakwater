@@ -9,7 +9,7 @@
     "horizon_bars": 24,
     "initial_stop_price": "1600.124999999999925",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-06T05:00:00+00:00",
+    "last_processed_bar_start": "2026-12-06T06:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "96.36259460061847180824112390",
     "pair": "ETHUSDC",
@@ -22,7 +22,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 32,
+        "bars_held": 33,
         "stop_price": "1437.349999999999850"
       },
       "target_2r_trail_1r": {
