@@ -56,6 +56,9 @@ jobs:
           BREAKWATER_PAPER_FAT_SEATS: "3"
           BREAKWATER_PAPER_MAX_POSITIONS_PER_KIND: ${{ vars.BREAKWATER_PAPER_MAX_POSITIONS_PER_KIND || '30' }}
           BREAKWATER_PAPER_MAX_POSITIONS_PER_SLICE: ${{ vars.BREAKWATER_PAPER_MAX_POSITIONS_PER_SLICE || '5' }}
+          # Cluster cap: max entries per cycle per side (was 1). 3 lets legal
+          # signals in the same cycle all fill; every other gate still applies.
+          BREAKWATER_PAPER_MAX_ENTRIES_PER_CYCLE_PER_SIDE: "3"
           BREAKWATER_TRAIL_ENABLE: "1"
           BREAKWATER_TRAIL_ACTIVATE_R: "0.75"
           BREAKWATER_TRAIL_DISTANCE_R: "1.0"
@@ -77,7 +80,7 @@ jobs:
           # Stop-distance caps: effective = min(MAX_RISK_FRACTION, HARD_RISK_CEILING).
           # Sep 14 audit forced hard ceiling 0.04; crash vol (Dec 2026) made 3.5×ATR
           # stops 5–14% wide and vetoed every green short (913/915 risk_cap denies).
-          # Both default0.08 so wide-stop regimes can still fill at smaller notional.
+          # Both default 0.08 so wide-stop regimes can still fill at smaller notional.
           # Override via repo vars without editing this file.
           BREAKWATER_PAPER_MAX_RISK_FRACTION: ${{ vars.BREAKWATER_PAPER_MAX_RISK_FRACTION || '0.08' }}
           BREAKWATER_PAPER_HARD_RISK_CEILING: ${{ vars.BREAKWATER_PAPER_HARD_RISK_CEILING || '0.08' }}
