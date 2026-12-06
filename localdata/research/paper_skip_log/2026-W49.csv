@@ -13516,3 +13516,7 @@ closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,no
 2026-12-06T13:01:17+00:00,,HYPEUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2026-12-06T13:01:17+00:00,,NEARUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2026-12-06T13:01:17+00:00,,LITUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2026-12-06T14:01:09+00:00,,ZECUSDC,PERP,feat_ext_vs_ma_50:0:SHORT:h24,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2026-12-06T14:01:09+00:00,,BTCUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2026-12-06T14:01:09+00:00,,NEARUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2026-12-06T14:01:09+00:00,,LITUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
