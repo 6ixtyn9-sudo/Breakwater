@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-06 02:02 UTC
+# Breakwater daily print — 2026-12-06 02:37 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -6,7 +6,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-06T01:35:33) | Mode: **readonly** | VALR equity: **259.23 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-06T02:35:39) | Mode: **readonly** | VALR equity: **259.23 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -116,8 +116,8 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 10. Regime shift
 
 - Label: **bear** | breadth bear=0.7333 bull=0.1333 neutral=0.1333 | symbols=15
-- confirmed_bear: **True** | confirmed_bull: **False** | flip: **True** | flipped_from: bear | consecutive_bear: 50 / bull 0
-- as_of: 2026-12-06T02:01:14Z
+- confirmed_bear: **True** | confirmed_bull: **False** | flip: **True** | flipped_from: bear | consecutive_bear: 51 / bull 0
+- as_of: 2026-12-06T02:35:39Z
 - Defensive gate: ON (wrong-direction entries blocked & opposite exits armed)
 
 ## 11. Short inventory
