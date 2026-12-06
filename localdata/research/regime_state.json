@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-06T11:01:20Z",
-  "bear": 6,
+  "as_of": "2026-12-06T12:01:11Z",
+  "bear": 5,
   "breadth": {
-    "bear": 0.4,
+    "bear": 0.3333,
     "bull": 0.1333,
-    "neutral": 0.4667
+    "neutral": 0.5333
   },
   "bull": 2,
   "confirmed_bear": false,
@@ -14,6 +14,6 @@
   "flip": false,
   "flipped_from": "bear",
   "label": "neutral",
-  "neutral": 7,
+  "neutral": 8,
   "schema": "breakwater.regime_shift.v1"
 }
