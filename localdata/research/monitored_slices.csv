@@ -1,5 +1,9 @@
 slice_id,kind,feature,state,side,status,validated_at,last_signal_bar,paper_trades,paper_wins,paper_losses,paper_pnl_zar,cooldown_until,mean_ret_costadj,n,p_value,horizon_bars,stop_atr_mult,source,hostile_unproven,edge_is_directional_net,n_green,green_frac
-feat_ext_vs_ma_50:0:SHORT:h24,PERP,feat_ext_vs_ma_50,0,SHORT,monitored,2026-12-06T12:32:46.807093+00:00,,0,0,0,0,,0.011445,10555,0.476485,24,3.500,validated_walk_forward,True,True,12,0.343
-feat_oi_ret_div@oi_lo:2:SHORT:h24,PERP,feat_oi_ret_div,2,SHORT,monitored,2026-12-06T12:32:46.807093+00:00,,0,0,0,0,,0.014362,3336,0.615260,24,3.500,validated_walk_forward,False,True,5,0.357
-feat_range_pos_50:0:SHORT:h20,PERP,feat_range_pos_50,0,SHORT,monitored,2026-12-06T12:32:46.807093+00:00,,0,0,0,0,,0.010735,9956,0.199914,20,3.500,validated_walk_forward,True,True,16,0.471
+feat_oi_ret_div@oi_lo:2:SHORT:h12,PERP,feat_oi_ret_div,2,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.006133,3358,0.392786,12,3.500,validated_walk_forward,False,True,5,0.357
+feat_vol_roc_20:2:SHORT:h24,PERP,feat_vol_roc_20,2,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.007178,9509,0.330872,24,3.500,validated_walk_forward,False,True,15,0.429
+feat_range_pos_50:0:SHORT:h20,PERP,feat_range_pos_50,0,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.009928,9875,0.418027,20,3.500,validated_walk_forward,True,True,14,0.400
+feat_rsi_21:0:SHORT:h20,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.008830,10398,0.312796,20,3.500,validated_walk_forward,False,True,14,0.400
+feat_ext_vs_ma_50:0:SHORT:h24,PERP,feat_ext_vs_ma_50,0,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.009666,9997,0.401471,24,3.500,validated_walk_forward,True,True,13,0.382
+feat_macd_12_26:0:SHORT:h24,PERP,feat_macd_12_26,0,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.008865,10444,0.260349,24,3.500,validated_walk_forward,False,True,15,0.429
+feat_adx_14:2:SHORT:h24,PERP,feat_adx_14,2,SHORT,monitored,2026-12-07T00:30:19.705941+00:00,,0,0,0,0,,0.004529,10478,0.383370,24,3.500,validated_walk_forward,False,True,9,0.265
 feat_premium@oi_hi:1:SHORT:h20,PERP,feat_premium,1,SHORT,monitored,2026-12-02T00:32:07.212993+00:00,,0,0,0,0,,0.005445,3048,0.212545,20,3.500,validated_walk_forward,False,True,4,0.308
