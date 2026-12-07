@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-07 02:37 UTC
+# Breakwater daily print — 2026-12-07 03:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -119,15 +119,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.1333 bull=0.0667 neutral=0.8 | symbols=15
+- Label: **neutral** | breadth bear=0.1333 bull=0.0 neutral=0.8667 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-07T02:35:27Z
+- as_of: 2026-12-07T03:01:16Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1090 | observations: 5447 | armable: **0**
+- candidates: 1120 | eligible: 1090 | observations: 5429 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=268.7b n=169 breadth=3 validated=False prov=False armable=False (too_few_rows)
   - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=264.0b n=216 breadth=3 validated=False prov=False armable=False (too_few_symbols)
@@ -212,7 +212,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-07T02:03:09: errors=0 signals=3 regime_blocked=0
+- Latest scan 2026-12-07T03:02:40: errors=0 signals=3 regime_blocked=0
 - this cycle: closed=0 new_signals=3 skipped=3 slot_full=0 slice_full=0 pair_held=0
 - Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=0 | skipped=3
 - **NO ACTION:** dominant blocker = `skipped` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 0, "skipped": 3, "slice_full": 0, "slot_full": 0})
