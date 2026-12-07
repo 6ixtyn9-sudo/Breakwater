@@ -1,0 +1,10 @@
+closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,notional_zar,pnl_zar,outcome,bars_held,exit_reason,entry_guard,regime,pnl_outcome,atr,stop_atr_mult,risk_fraction,initial_stop_price,peak_price,trough_price,mfe_r,mae_r,gross_r,fee_zar,net_r,excursion_ordering,exit_bar_start,exit_policy
+2026-12-07T00:01:20+00:00,35575af93dcd9f32,XPLUSDC,PERP,feat_range_pos_50:0:SHORT:h20,SELL,0.02336,,0.0267395000000000015,0,0,skipped,0,below_perp_min_notional,below_perp_min_notional,bear,,0.000965571428571429,3.5,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,a2fe240aa78e6d5e,XMRUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,299.62,,326.3625000000000360,0,0,skipped,0,risk_cap,risk_cap,neutral,,7.640714285714296,3.500000,0.08925472,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,07342cd5e9f33936,STRKUSDC,PERP,engine_simple_trend:ext_vs_ma_20_pullback:2:BUY:h20:STRKUSDC,BUY,0.0583,,0.048840357142857144,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.00630642857142857,1.5,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,f0f3b9b4a144c161,XPLUSDC,PERP,engine_mean_reversion:ext_vs_ma_20:2:BUY:h20:XPLUSDC,BUY,0.02336,,0.021911642857142855,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.000965571428571429,1.5,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,42c09a679f4a95f4,LITUSDC,PERP,engine_simple_trend:ext_vs_ma_20_pullback:2:BUY:h20:LITUSDC,BUY,2.0623,,1.9931285714285714,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.04611428571428574,1.5,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,,XPLUSDC,PERP,feat_ext_vs_ma_50:0:SHORT:h24,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bear,,,,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,,ETHUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,,XRPUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2026-12-07T00:01:20+00:00,,NEARUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
