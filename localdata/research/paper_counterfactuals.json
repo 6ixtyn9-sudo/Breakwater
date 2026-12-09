@@ -9,7 +9,7 @@
     "horizon_bars": 20,
     "initial_stop_price": "2.151949999999999865",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-09T06:00:00+00:00",
+    "last_processed_bar_start": "2026-12-09T07:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "93.75373405516222628963173648",
     "pair": "LITUSDC",
@@ -17,27 +17,27 @@
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 45,
+        "bars_held": 46,
         "stop_price": "1.906149999999999865"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 45,
+        "bars_held": 46,
         "stop_price": "2.040299999999999730"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 45,
+        "bars_held": 46,
         "stop_price": "1.906149999999999865"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 45,
+        "bars_held": 46,
         "stop_price": "1.906149999999999865"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 45,
+        "bars_held": 46,
         "stop_price": "1.906149999999999865"
       }
     },
@@ -57,7 +57,7 @@
     "horizon_bars": 20,
     "initial_stop_price": "0.002574000000000000345",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-09T06:00:00+00:00",
+    "last_processed_bar_start": "2026-12-09T07:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "124.37364000",
     "pair": "PUMPUSDC",
@@ -70,7 +70,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 19,
+        "bars_held": 20,
         "stop_price": "0.002549000000000000690"
       },
       "target_2r_trail_1r": {
@@ -105,35 +105,35 @@
     "horizon_bars": 24,
     "initial_stop_price": "49601.99999999999985",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-09T06:00:00+00:00",
+    "last_processed_bar_start": "2026-12-09T07:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "124.42185500",
     "pair": "BTCUSDC",
-    "peak_price": "47860.0",
+    "peak_price": "48562.0",
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 12,
+        "bars_held": 13,
         "stop_price": "49601.99999999999985"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 12,
+        "bars_held": 13,
         "stop_price": "49601.99999999999985"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 12,
+        "bars_held": 13,
         "stop_price": "49601.99999999999985"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 12,
+        "bars_held": 13,
         "stop_price": "49601.99999999999985"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 12,
+        "bars_held": 13,
         "stop_price": "49601.99999999999985"
       }
     },
