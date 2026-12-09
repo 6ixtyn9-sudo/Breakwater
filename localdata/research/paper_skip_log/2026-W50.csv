@@ -600,3 +600,6 @@ closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,no
 2026-12-09T00:01:29+00:00,,SOLUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bear,,,,,,,,,,,,,,,
 2026-12-09T00:01:29+00:00,,NEARUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2026-12-09T00:01:29+00:00,,LITUSDC,PERP,feat_premium@oi_hi:1:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bear,,,,,,,,,,,,,,,
+2026-12-09T02:01:05+00:00,7665b39e4ea7d627,SHIBZAR,SPOT,engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:SHIBZAR,BUY,0.0000579,,0.00005746575,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,2.895E-7,1.5,,,,,,,,,,,,
+2026-12-09T02:01:05+00:00,7ae0d23444052c80,NEARUSDC,PERP,engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:NEARUSDC,BUY,2.9155,,2.8515678571428573,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.04262142857142855,1.5,,,,,,,,,,,,
+2026-12-09T02:01:05+00:00,1a63b5e9635c911d,STRKUSDC,PERP,engine_mean_reversion:ext_vs_ma_20:2:BUY:h20:STRKUSDC,BUY,0.04642,,0.043864642857142866,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.001703571428571427,1.5,,,,,,,,,,,,
