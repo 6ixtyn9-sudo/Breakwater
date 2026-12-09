@@ -1,21 +1,5 @@
 [
   {
-    "pair": "SOLZAR",
-    "pnl_zar": "-5.9524",
-    "reason": "stop",
-    "signal_id": "25bd5958de0ce525",
-    "slice_id": "feat_close_pos_ma:1:LONG:h24",
-    "stopped_at": "2026-09-20T03:00:22+00:00"
-  },
-  {
-    "pair": "LINKUSDC",
-    "pnl_zar": "-3.9565",
-    "reason": "stop",
-    "signal_id": "afbc842838dccd99",
-    "slice_id": "feat_vol_breakout:2:LONG:h15",
-    "stopped_at": "2026-09-20T03:00:22+00:00"
-  },
-  {
     "pair": "DOGEUSDC",
     "pnl_zar": "-3.7188",
     "reason": "stop",
@@ -1598,5 +1582,21 @@
     "signal_id": "a3bfb06b4bfc7e43",
     "slice_id": "feat_donchian_width_20:0:SHORT:h24",
     "stopped_at": "2026-12-09T13:01:15+00:00"
+  },
+  {
+    "pair": "PUMPUSDC",
+    "pnl_zar": "-5.3004",
+    "reason": "stop",
+    "signal_id": "af6d5fd39d37b0c3",
+    "slice_id": "feat_oi_chg_24@oi_hi:1:SHORT:h15",
+    "stopped_at": "2026-12-09T14:01:11+00:00"
+  },
+  {
+    "pair": "HYPEUSDC",
+    "pnl_zar": "-6.0904",
+    "reason": "stop",
+    "signal_id": "92f755ede45e06db",
+    "slice_id": "feat_premium@oi_hi:1:SHORT:h20",
+    "stopped_at": "2026-12-09T14:01:11+00:00"
   }
 ]
