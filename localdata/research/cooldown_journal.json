@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:CRDO",
-    "pnl_zar": "1.0012",
-    "reason": "slice_gap",
-    "signal_id": "6f592cb65c430047",
-    "slice_id": "hip3_para_equity_c0:feat_vol_trend:2:SHORT:h20",
-    "stopped_at": "2026-09-19T13:00:29+00:00"
-  },
-  {
     "pair": "SOLZAR",
     "pnl_zar": "-5.9524",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "513821c1900e8b23",
     "slice_id": "feat_premium@oi_hi:1:SHORT:h20",
     "stopped_at": "2026-12-08T12:01:21+00:00"
+  },
+  {
+    "pair": "BTCUSDC",
+    "pnl_zar": "-5.5147",
+    "reason": "stop",
+    "signal_id": "a3bfb06b4bfc7e43",
+    "slice_id": "feat_donchian_width_20:0:SHORT:h24",
+    "stopped_at": "2026-12-09T13:01:15+00:00"
   }
 ]
