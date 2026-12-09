@@ -1,13 +1,5 @@
 [
   {
-    "pair": "DOGEUSDC",
-    "pnl_zar": "-3.7188",
-    "reason": "stop",
-    "signal_id": "02db46e665e66b5d",
-    "slice_id": "feat_close_pos_ma:2:LONG:h20",
-    "stopped_at": "2026-09-20T03:00:22+00:00"
-  },
-  {
     "pair": "BNBUSDC",
     "pnl_zar": "-2.3328",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "92f755ede45e06db",
     "slice_id": "feat_premium@oi_hi:1:SHORT:h20",
     "stopped_at": "2026-12-09T14:01:11+00:00"
+  },
+  {
+    "pair": "AAVEUSDC",
+    "pnl_zar": "-4.5638",
+    "reason": "stop",
+    "signal_id": "6cd9243eb07dcdf3",
+    "slice_id": "feat_oi_chg_24@oi_hi:1:SHORT:h15",
+    "stopped_at": "2026-12-09T15:01:21+00:00"
   }
 ]
