@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-09 10:37 UTC
+# Breakwater daily print — 2026-12-09 11:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -53,24 +53,25 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 4. Open positions & risk
 
-- **NATIVE**: 5 open, stop-risk **22.20 ZAR**
-  - ZECUSDC SELL ntl=105 risk=6.22 bars=1 stop=811.260000000000035 peak=766.19
-  - HYPEUSDC SELL ntl=124 risk=5.78 bars=0 stop=63.31274999999999740 peak=60.5
-  - BTCUSDC SELL ntl=124 risk=5.21 bars=15 stop=49601.99999999999985 peak=48610.0
-  - PUMPUSDC SELL ntl=124 risk=4.99 bars=1 stop=0.0024870000000000001660 peak=0.002395
-  - LITUSDC SELL ntl=94 risk=0.00 bars=48 stop=1.9061499999999998650 peak=2.0441
+- **NATIVE**: 6 open, stop-risk **26.45 ZAR**
+  - ZECUSDC SELL ntl=105 risk=6.22 bars=2 stop=811.260000000000035 peak=772.33
+  - HYPEUSDC SELL ntl=124 risk=5.78 bars=1 stop=63.31274999999999740 peak=61.464
+  - BTCUSDC SELL ntl=124 risk=5.21 bars=16 stop=49601.99999999999985 peak=49227.0
+  - PUMPUSDC SELL ntl=124 risk=4.99 bars=2 stop=0.0024870000000000001660 peak=0.002412
+  - AAVEUSDC SELL ntl=124 risk=4.26 bars=0 stop=91.79999999999999445 peak=88.761
+  - LITUSDC SELL ntl=94 risk=0.00 bars=49 stop=1.9061499999999998650 peak=2.0441
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR**
 
 ## 5. Aggregate risk leash
 
 - Aggregate: **NOT WIRED FOR LIVE TRADING** - no cap is applied to any live position (there is no live executor); the computed open stop-risk is informational only.
-- Computed open stop-risk (section 4): **22.20 ZAR** (informational only, no cap applied)
-- Paper shadow ledger (gates paper entries only, nothing live): **22.20 / 174.07 ZAR | 13.6% | ok**
-- Remaining: 150.4451 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 1, "pair_held": 1, "signals": 11, "skipped": 2, "slice_full": 0, "slot_full": 7}}
+- Computed open stop-risk (section 4): **26.45 ZAR** (informational only, no cap applied)
+- Paper shadow ledger (gates paper entries only, nothing live): **26.45 / 174.07 ZAR | 16.2% | ok**
+- Remaining: 145.8772 | cap skips: 0 | unknown skips: 0
+- booked stats: {"hip3": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "lane_gate_blocked": 0, "opened": 1, "pair_held": 1, "signals": 12, "skipped": 0, "slice_full": 0, "slot_full": 10}}
 - Highest-risk: **ZECUSDC** 6.2168 ZAR
-- positions without bars: 0 | replayed: 4 | invalid: 0
+- positions without bars: 0 | replayed: 5 | invalid: 0
 
 ## 6. Monitored books
 
@@ -126,15 +127,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.4 bull=0.0 neutral=0.6 | symbols=15
+- Label: **neutral** | breadth bear=0.2 bull=0.1333 neutral=0.6667 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-09T10:35:37Z
+- as_of: 2026-12-09T11:01:11Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1002 | observations: 4997 | armable: **0**
+- candidates: 1120 | eligible: 1002 | observations: 4897 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=232.1b n=248 breadth=4 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=187.1b n=278 breadth=4 validated=True prov=False armable=False (not_confirmed_bear)
@@ -219,12 +220,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-09T10:03:03: errors=0 signals=11 regime_blocked=21
-- this cycle: closed=0 new_signals=11 skipped=2 slot_full=7 slice_full=0 pair_held=1
-- Action funnel: regime_blocked=21 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=1 | cluster_cap=0 | family_vetoed=0 | slot_full=7 | skipped=2
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 1, "regime_blocked": 21, "skipped": 2, "slice_full": 0, "slot_full": 7})
+- Latest scan 2026-12-09T11:02:14: errors=0 signals=12 regime_blocked=18
+- this cycle: closed=0 new_signals=12 skipped=0 slot_full=10 slice_full=0 pair_held=1
+- Action funnel: regime_blocked=18 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=1 | cluster_cap=0 | family_vetoed=0 | slot_full=10 | skipped=0
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 1, "regime_blocked": 18, "skipped": 0, "slice_full": 0, "slot_full": 10})
 - green_gate: native_green=True hip3_green=False frozen=hip3 islands=2 blocks=60
-- aggregate_risk: ok open=16.4148 cap=174.0714 used=0.1357 remaining=150.4451 replayed=4 no_new_bars=0
+- aggregate_risk: ok open=22.1955 cap=174.0714 used=0.1620 remaining=145.8772 replayed=5 no_new_bars=0
 - pair_errors: []
 
 ---
