@@ -964,3 +964,6 @@ closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,no
 2026-12-10T00:01:09+00:00,,KPEPEUSDC,PERP,feat_funding_rate@oi_lo:0:SHORT:h24,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2026-12-10T00:01:09+00:00,,ENAUSDC,PERP,feat_premium@oi_mid:1:SHORT:h24,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bull,,,,,,,,,,,,,,,
 2026-12-10T00:01:09+00:00,,,,feat_atr_ratio:2:SHORT:h24,,,,,0,0,skipped,0,slice_pnl=-0.40,slice_not_green,,,,,,,,,,,,,,,,
+2026-12-10T04:01:17+00:00,a661846d6021d7b0,DOGEZAR,SPOT,engine_mean_reversion:range_pos_neutral:2:BUY:h20:DOGEZAR,BUY,0.8567,,0.8456321428571428,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.0073785714285714244,1.5,,,,,,,,,,,,
+2026-12-10T04:01:17+00:00,5dec7325ca89c03e,SHIBZAR,SPOT,engine_mean_reversion:range_pos_neutral:2:BUY:h20:SHIBZAR,BUY,0.0000581,,0.00005740357142857143,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,4.6428571428571443E-7,1.5,,,,,,,,,,,,
+2026-12-10T04:01:17+00:00,10a6cb20001692f6,AVAXZAR,SPOT,engine_mean_reversion:range_pos_neutral:2:BUY:h20:AVAXZAR,BUY,101.0,,100.08928571428572,0,0,skipped,0,regime_blocked_neutral,regime_blocked(hostile_unproven=True),neutral,,0.6071428571428561,1.5,,,,,,,,,,,,
