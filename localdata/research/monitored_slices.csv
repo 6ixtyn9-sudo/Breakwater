@@ -1,7 +1,8 @@
 slice_id,kind,feature,state,side,status,validated_at,last_signal_bar,paper_trades,paper_wins,paper_losses,paper_pnl_zar,cooldown_until,mean_ret_costadj,n,p_value,horizon_bars,stop_atr_mult,source,hostile_unproven,edge_is_directional_net,n_green,green_frac
-feat_premium@oi_mid:2:SHORT:h20,PERP,feat_premium,2,SHORT,monitored,2026-12-12T00:32:35.710086+00:00,,0,0,0,0,,0.011569,1497,0.291729,20,3.500,validated_walk_forward,False,True,8,0.571
-feat_funding_cum_24@oi_lo:2:SHORT:h12,PERP,feat_funding_cum_24,2,SHORT,monitored,2026-12-12T00:32:35.710086+00:00,,0,0,0,0,,0.009870,1305,0.198158,12,3.500,validated_walk_forward,False,True,8,0.615
-feat_premium@oi_mid:1:SHORT:h24,PERP,feat_premium,1,SHORT,monitored,2026-12-12T00:32:35.710086+00:00,1796990400,3,3,0,3.0821,,0.014101,3276,0.257637,24,3.500,validated_walk_forward,False,True,8,0.571
+feat_rsi_21:0:SHORT:h15,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,3,3,0,5.3797,,0.007059,8852,0.160232,15,3.500,validated_walk_forward,False,True,18,0.500
+feat_funding_cum_24@oi_lo:2:SHORT:h12,PERP,feat_funding_cum_24,2,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,0,0,0,0,,0.009443,1774,0.461128,12,3.500,validated_walk_forward,False,True,9,0.750
+feat_premium@oi_mid:2:SHORT:h20,PERP,feat_premium,2,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,0,0,0,0,,0.015751,1378,0.105364,20,3.500,validated_walk_forward,False,True,8,0.615
+feat_funding_cum_24:1:SHORT:h20,PERP,feat_funding_cum_24,1,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,0,0,0,0,,0.009481,9003,0.193936,20,3.500,validated_walk_forward,False,True,18,0.562
+feat_rsi_14:0:SHORT:h20,PERP,feat_rsi_14,0,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,0,0,0,0,,0.008373,9562,0.190714,20,3.500,validated_walk_forward,False,True,16,0.457
+feat_keltner_pos:0:SHORT:h20,PERP,feat_keltner_pos,0,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,0,0,0,0,,0.008103,9679,0.222295,20,3.500,validated_walk_forward,False,True,15,0.429
 feat_premium:1:SHORT:h24,PERP,feat_premium,1,SHORT,cooldown,2026-12-11T12:32:11.824440+00:00,1797044400,2,1,1,-6.0425,1797130800,0.009853,9762,0.322387,24,3.500,validated_walk_forward,False,True,15,0.429
-feat_funding_rate@oi_hi:0:SHORT:h20,PERP,feat_funding_rate,0,SHORT,monitored,2026-12-11T00:31:43.006306+00:00,,0,0,0,0,,0.005089,7354,0.628983,20,3.500,validated_walk_forward,False,True,5,0.385
-feat_premium@oi_mid:2:SHORT:h24,PERP,feat_premium,2,SHORT,monitored,2026-12-11T00:31:43.006306+00:00,,0,0,0,0,,0.014820,1331,0.550814,24,3.500,validated_walk_forward,False,True,6,0.429
