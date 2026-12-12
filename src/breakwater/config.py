@@ -256,6 +256,12 @@ class Settings:
         return self.hip3_data_dir / "gate.json"
 
     @property
+    def hip3_breaker_path(self) -> Path:
+        # Operational kill switch for the HIP-3 lane; deliberately separate
+        # from gate.json so a trip can never mutate the readiness contract.
+        return self.hip3_data_dir / "breaker.json"
+
+    @property
     def hip3_discovered_path(self) -> Path:
         return self.hip3_research_dir / "discovered_slices.csv"
 

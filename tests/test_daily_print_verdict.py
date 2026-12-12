@@ -623,3 +623,62 @@ def test_report_surfaces_risk_halted_posture_slice_gap_and_hip3_gate(tmp_path, m
     assert "All-fills sizing equity: **2001.60 ZAR**" in text
     assert "1 excluded fills (slice_gap=1, +1.60 ZAR counted in sizing equity)" in text
     assert "gate.json (as_of 2026-09-16T01:45:31): paper_ready=True live_ready=False" in text
+
+
+def test_section4_shows_hip3_breaker_state_and_side_split(tmp_path, monkeypatch):
+    """Section 4 carries the HIP-3 breaker state and a long/short split.
+
+    The breaker line is how the operator sees a trip (or its absence)
+    without opening breaker.json; the L/S split answers September's
+    96-SELL/7-BUY blind spot directly.
+    """
+    data = tmp_path / "localdata"
+    _write_minimal_state(data)
+    positions = [
+        {
+            "slice_id": "hip3_xyz_commodity_c0:feat:0:LONG:h11",
+            "pair": "XYZ:GC", "side": "BUY",
+            "entry_price": "100", "stop_price": "97",
+            "notional_zar": "200", "bars_held": "3",
+            "peak_price": "101",
+        },
+        {
+            "slice_id": "hip3_xyz_commodity_c0:feat:0:SHORT:h11",
+            "pair": "XYZ:CL", "side": "SELL",
+            "entry_price": "100", "stop_price": "103",
+            "notional_zar": "200", "bars_held": "1",
+            "peak_price": "100",
+        },
+    ]
+    (data / "research" / "paper_positions.json").write_text(json.dumps(positions))
+    (data / "hip3" / "breaker.json").write_text(json.dumps({
+        "tripped": True,
+        "reason": "consec_losses",
+        "tripped_at_utc": "2026-12-12T04:00:00+00:00",
+        "peak_cum_r": 1.0,
+        "last_cum_r": -4.0,
+        "since_key": "2026-12-10T00:00:00+00:00",
+        "reset_at_utc": None,
+        "reset_by": None,
+    }))
+    monkeypatch.setattr(dp, "DATA", data)
+    text = dp._report_text()
+    assert "HIP3 breaker: **TRIPPED** (consec_losses @ 2026-12-12T04:00:00)" in text
+    assert "| L1/S1" in text
+
+
+def test_section4_breaker_line_when_not_initialized(tmp_path, monkeypatch):
+    data = tmp_path / "localdata"
+    _write_minimal_state(data)
+    monkeypatch.setattr(dp, "DATA", data)
+    text = dp._report_text()
+    assert "HIP3 breaker: not initialized" in text
+    # Healthy state renders the OK line with cum/peak.
+    (data / "hip3" / "breaker.json").write_text(json.dumps({
+        "tripped": False, "reason": None, "tripped_at_utc": None,
+        "peak_cum_r": 2.5, "last_cum_r": 1.25,
+        "since_key": "2026-12-10T00:00:00+00:00",
+        "reset_at_utc": None, "reset_by": None,
+    }))
+    text = dp._report_text()
+    assert "HIP3 breaker: OK (cum +1.25R / peak +2.50R since 2026-12-10T00:00:00)" in text
