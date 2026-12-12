@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-12 02:37 UTC
+# Breakwater daily print — 2026-12-12 03:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -14,7 +14,7 @@
 - Equity: **2437.28 ZAR** (seed 2000) | lifetime: **+437.28 ZAR** | closed: 700
 - All-fills sizing equity: **2488.38 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 1 closed, **-0.96 ZAR**
-- 7d: **-4.85 ZAR** | 30d: **+86.83 ZAR**
+- 7d: **-4.85 ZAR** | 30d: **+86.80 ZAR**
 
 ## 2b. Claimed vs realised
 
@@ -32,7 +32,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ### NATIVE
 
-- Closed: 654 | wins: 336 | win%: 51.4 | P&L: **+481.79 ZAR** | today: -0.96 | 7d: -4.85 | 30d: +86.83
+- Closed: 654 | wins: 336 | win%: 51.4 | P&L: **+481.79 ZAR** | today: -0.96 | 7d: -4.85 | 30d: +86.80
 - By exit: target +516.3, trail_stop +410.8, horizon +118.1, max_bars +2.8, regime_shift -11.9, stop -554.3
 - By entry regime (n/pnl): neutral 284/+240.0, bull 129/+217.8, bear 241/+24.0
 - Top slices: feat_close_pos_ma:1:LONG:h24 37n/32w +283.35; feat_close_pos_ma:2:LONG:h12 29n/19w +121.93; feat_adx_14:1:SHORT:h20 4n/4w +53.91; feat_ret_autocorr:2:SHORT:h20 5n/4w +26.89; feat_overnight_ret:1:SHORT:h24 2n/2w +26.35
@@ -53,12 +53,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 6 open, stop-risk **33.81 ZAR**
-  - XMRUSDC SELL ntl=94 risk=6.20 bars=14 stop=350.2399999999999980 peak=338.82
-  - ZECUSDC SELL ntl=89 risk=6.19 bars=16 stop=769.7849999999999580 peak=727.54
-  - ENAUSDC SELL ntl=124 risk=5.78 bars=13 stop=0.10102374999999999265 peak=0.098238
-  - AAVEUSDC SELL ntl=124 risk=5.43 bars=11 stop=92.12350000000000225 peak=90.216
-  - SOLUSDC SELL ntl=124 risk=5.26 bars=17 stop=59.19299999999999835 peak=57.829
-  - ETHUSDC SELL ntl=124 risk=4.95 bars=17 stop=1495.6000000000000575 peak=1466.8
+  - XMRUSDC SELL ntl=94 risk=6.20 bars=15 stop=350.2399999999999980 peak=338.82
+  - ZECUSDC SELL ntl=89 risk=6.19 bars=17 stop=769.7849999999999580 peak=727.66
+  - ENAUSDC SELL ntl=124 risk=5.78 bars=14 stop=0.10102374999999999265 peak=0.099156
+  - AAVEUSDC SELL ntl=124 risk=5.43 bars=12 stop=92.12350000000000225 peak=90.216
+  - SOLUSDC SELL ntl=124 risk=5.26 bars=18 stop=59.19299999999999835 peak=57.829
+  - ETHUSDC SELL ntl=124 risk=4.95 bars=18 stop=1495.6000000000000575 peak=1466.8
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR**
 
@@ -126,13 +126,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **neutral** | breadth bear=0.4 bull=0.1333 neutral=0.4667 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-12T02:35:29Z
+- as_of: 2026-12-12T03:01:08Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 1056 | observations: 5250 | armable: **0**
+- candidates: 1120 | eligible: 1056 | observations: 5260 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_time_since_high_20:2:SHORT:h15` edge=209.8b n=105 breadth=1 validated=False prov=False armable=False (too_few_rows)
   - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=193.8b n=1063 breadth=12 validated=False prov=False armable=False (not_confirmed_bear)
@@ -219,7 +219,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-12T02:02:18: errors=0 signals=2 regime_blocked=0
+- Latest scan 2026-12-12T03:02:38: errors=0 signals=2 regime_blocked=0
 - this cycle: closed=0 new_signals=2 skipped=0 slot_full=2 slice_full=0 pair_held=0
 - Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=2 | skipped=0
 - **NO ACTION:** dominant blocker = `slot_full` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 0, "skipped": 0, "slice_full": 0, "slot_full": 2})
