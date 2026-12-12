@@ -1497,7 +1497,7 @@ HIP3_HEADERS = [
 ]
 
 
-def write_book_row(path, slice_id, *, horizon="5", kind="PERP", side="LONG"):
+def write_book_row(path, slice_id, *, horizon="5", kind="PERP", side="LONG", trades="0", pnl="0.0000"):
     row = {header: "" for header in HIP3_HEADERS}
     row.update(
         {
@@ -1508,10 +1508,10 @@ def write_book_row(path, slice_id, *, horizon="5", kind="PERP", side="LONG"):
             "side": side,
             "status": "monitored",
             "validated_at": "2026-08-14T00:00:00+00:00",
-            "paper_trades": "0",
+            "paper_trades": trades,
             "paper_wins": "0",
             "paper_losses": "0",
-            "paper_pnl_zar": "0.0000",
+            "paper_pnl_zar": pnl,
             "mean_ret_costadj": "0.0021",
             "n": "100",
             "p_value": "0.010000",
@@ -1560,6 +1560,7 @@ def hip3_cycle(tmp_path, signals, frames, positions=None, hip3_book=None, book=B
         book_slice_ids=book,
         server_time=server_time or datetime.now(timezone.utc),
         hip3_book_path=hip3_book,
+        hip3_breaker_path=tmp_path / "breaker.json",
     )
 
 
@@ -1606,6 +1607,10 @@ def test_hip3_subpool_caps_positions_per_slice(tmp_path, monkeypatch):
     from breakwater import paper_trade
 
     monkeypatch.setattr(paper_trade, "MAX_PAPER_POSITIONS_PER_KIND", 6)
+    # The lane seat cap now equals the per-slice cap (both 3 after the
+    # default 6->3 change); raise seats for this test so the PER-SLICE cap
+    # is the guard under test, not the seat ring-fence.
+    monkeypatch.setenv("BREAKWATER_HIP3_MAX_POSITIONS", "6")
     hip3_book = write_book_row(tmp_path / "hip3_book.csv", "hip3_xyz_index_c0:feat:0:LONG:h5")
     positions = []
     for i in range(3):
@@ -1755,6 +1760,8 @@ def test_hip3_positions_respect_dedicated_seat_cap(tmp_path, monkeypatch):
         signals=[hip3_a, hip3_b, native],
         frames=frames,
         book=book,
+        # In-session Tuesday 11:00 ET: the entry session gate is time-based.
+        server_time=datetime(2026, 8, 25, 15, 0, tzinfo=timezone.utc),
     )
     # One HIP-3 seat: exactly one HIP-3 position opens, the second is
     # slot-full, and the native book is unaffected by the HIP-3 cap.
@@ -1792,6 +1799,8 @@ def test_hip3_signal_opens_position_with_hip3_book_horizon(tmp_path):
         frames={"XYZ:NVDA": frame_with_bar(close=100)},
         hip3_book=hip3_book,
         book={"hip3_xyz_index_c0:feat:0:LONG:h5"},
+        # In-session Tuesday 11:00 ET: the entry session gate is time-based.
+        server_time=datetime(2026, 8, 25, 15, 0, tzinfo=timezone.utc),
     )
     assert result["open"] == 1
     positions = read_positions(tmp_path / "positions.json")
@@ -2207,3 +2216,252 @@ def test_max_book_slices_prioritizes_profitable_incumbents(tmp_path, monkeypatch
     assert new_a in opened
     assert new_b not in opened
 
+
+
+# ── HIP-3 lane guards: circuit breaker / session / sizing / cluster / family ──
+
+
+def test_sizing_invalid_zero_stop_is_named_and_journaled(tmp_path):
+    """A signal whose stop equals its entry cannot be risk-sized.
+
+    It must fail closed with the named sizing_invalid deny (book counter +
+    skip-sidecar row) instead of folding into below_perp_min_notional.
+    """
+    sig = signal(
+        pair="BTCZAR", slice_id="feat:0:LONG", kind="SPOT",
+        entry="100", stop="100", atr="1",
+    )
+    result = cycle(
+        tmp_path, signals=[sig], frames={"BTCZAR": frame_with_bar(close=100)}
+    )
+    assert result["open"] == 0
+    assert result["book_stats"]["native"]["sizing_invalid"] == 1
+    log = _decision_log(tmp_path)
+    assert log.iloc[0]["entry_guard"] == "sizing_invalid"
+    assert log.iloc[0]["exit_reason"] == "sizing_invalid"
+
+
+def test_hip3_cluster_cap_counts_per_book(tmp_path, monkeypatch):
+    """HIP-3 candidates count against their own bucket under the SAME cap.
+
+    Regression for the September cluster lesson: hip3 was exempt from the
+    per-cycle cap entirely. Lanes get separate buckets so they cannot starve
+    each other, and neither lane can open more than B per cycle per side.
+    """
+    from breakwater import paper_trade as pt
+
+    monkeypatch.setattr(pt, "MAX_ENTRIES_PER_CYCLE_PER_SIDE", 3)
+    # Raise the lane seat cap so the CLUSTER cap (not seats) is under test.
+    monkeypatch.setenv("BREAKWATER_HIP3_MAX_POSITIONS", "6")
+    # The native-era PER-KIND cap (3 PERP seats) is shared across books;
+    # raise it (same trick as the subpool test) so the native companion is
+    # not denied by kind seats before the per-book cluster is exercised.
+    monkeypatch.setattr(pt, "MAX_PAPER_POSITIONS_PER_KIND", 6)
+    slices = [
+        "hip3_xyz_commodity_c0:feat:0:LONG:h5",
+        "hip3_xyz_commodity_c0:feat1:0:LONG:h5",
+        "hip3_xyz_commodity_c0:feat2:0:LONG:h5",
+        "hip3_xyz_commodity_c0:feat3:0:LONG:h5",
+    ]
+    hip3_book = write_book_row(tmp_path / "hip3_book.csv", slices[0])
+    sigs = [
+        signal(pair=f"XYZ:C{i}", kind="PERP", slice_id=sid,
+               entry="100", stop="99", atr="0.5")
+        for i, sid in enumerate(slices)
+    ]
+    # One native same-side signal: its bucket is separate and must not be
+    # capped by the hip3 entries (lanes do not starve each other). Tight
+    # stop keeps its aggregate-risk contribution inside the cycle budget.
+    native_sig = signal(
+        pair="BTCZAR", slice_id="feat:0:LONG", kind="PERP",
+        entry="100", stop="99.9", atr="0.5",
+    )
+    frames = {f"XYZ:C{i}": frame_with_bar(close=100) for i in range(4)}
+    frames["BTCZAR"] = frame_with_bar(close=100)
+    result = hip3_cycle(
+        tmp_path,
+        signals=sigs + [native_sig],
+        frames=frames,
+        hip3_book=hip3_book,
+        book=set(slices) | {"feat:0:LONG"},
+    )
+    assert result["open"] == 4  # 3 hip3 (cluster cap) + 1 native
+    assert result["cluster_cap"] == 1
+    assert result["book_stats"]["hip3"]["cluster_cap"] == 1
+    assert result["book_stats"]["hip3"]["opened"] == 3
+    assert result["book_stats"]["native"]["opened"] == 1
+    assert result["book_stats"]["native"]["cluster_cap"] == 0
+    log = _decision_log(tmp_path)
+    capped = log[log["exit_reason"] == "cluster_cap"]
+    assert len(capped) == 1
+    assert str(capped.iloc[0]["slice_id"]).startswith("hip3_")
+
+
+def test_hip3_family_veto_is_class_scoped_and_lane_local(tmp_path, monkeypatch):
+    """The family veto sees HIP-3 history under a lane-local namespace.
+
+    A losing HIP-3 class (aggregated from the hip3 book) vetoes further
+    candidates of that class - but HIP-3 families can never veto native
+    candidates (namespace separation keeps native behaviour unchanged).
+    """
+    from breakwater import paper_trade as pt
+
+    monkeypatch.setattr(pt, "FAMILY_VETO", True)
+    hip3_book = write_book_row(
+        tmp_path / "hip3_book.csv",
+        "hip3_xyz_commodity_c0:feat_other:0:LONG:h5",
+        trades="3",
+        pnl="-10.0000",
+    )
+    hip3_sig = signal(
+        pair="XYZ:NEW", kind="PERP",
+        slice_id="hip3_xyz_commodity_c0:feat:0:LONG:h5",
+        entry="100", stop="99", atr="0.5",
+    )
+    native_sig = signal(
+        pair="BTCZAR", slice_id="feat:0:LONG", kind="PERP",
+        entry="100", stop="99", atr="0.5",
+    )
+    frames = {"XYZ:NEW": frame_with_bar(close=100), "BTCZAR": frame_with_bar(close=100)}
+    result = hip3_cycle(
+        tmp_path,
+        signals=[hip3_sig, native_sig],
+        frames=frames,
+        hip3_book=hip3_book,
+        book={
+            "hip3_xyz_commodity_c0:feat:0:LONG:h5",
+            "hip3_xyz_commodity_c0:feat_other:0:LONG:h5",
+            "feat:0:LONG",
+        },
+    )
+    assert result["family_vetoed"] == 1
+    assert result["book_stats"]["hip3"]["opened"] == 0
+    assert result["book_stats"]["native"]["opened"] == 1
+    log = _decision_log(tmp_path)
+    veto_rows = log[log["entry_guard"] == "family_veto"]
+    assert len(veto_rows) == 1
+    assert str(veto_rows.iloc[0]["slice_id"]).startswith("hip3_")
+
+
+def test_hip3_breaker_tripped_blocks_new_entries_lane_scoped(tmp_path):
+    """A tripped breaker blocks HIP-3 entries only; native is untouched."""
+    import json as _json
+
+    (tmp_path / "breaker.json").write_text(
+        _json.dumps({
+            "tripped": True,
+            "reason": "dd_from_peak",
+            "tripped_at_utc": "2026-12-12T00:00:00+00:00",
+            "peak_cum_r": 20.0,
+            "last_cum_r": 4.0,
+            "since_key": "2026-12-10T00:00:00+00:00",
+            "reset_at_utc": None,
+            "reset_by": None,
+        }),
+        encoding="utf-8",
+    )
+    hip3_book = write_book_row(
+        tmp_path / "hip3_book.csv", "hip3_xyz_commodity_c0:feat:0:LONG:h5"
+    )
+    hip3_sig = signal(
+        pair="XYZ:BRK", kind="PERP",
+        slice_id="hip3_xyz_commodity_c0:feat:0:LONG:h5",
+        entry="100", stop="99", atr="0.5",
+    )
+    native_sig = signal(
+        pair="BTCZAR", slice_id="feat:0:LONG", kind="PERP",
+        entry="100", stop="99", atr="0.5",
+    )
+    frames = {"XYZ:BRK": frame_with_bar(close=100), "BTCZAR": frame_with_bar(close=100)}
+    result = hip3_cycle(
+        tmp_path,
+        signals=[hip3_sig, native_sig],
+        frames=frames,
+        hip3_book=hip3_book,
+        book={"hip3_xyz_commodity_c0:feat:0:LONG:h5", "feat:0:LONG"},
+    )
+    assert result["open"] == 1  # native only
+    assert result["book_stats"]["hip3"]["hip3_breaker"] == 1
+    assert result["book_stats"]["native"]["opened"] == 1
+    assert result["book_stats"]["hip3"]["opened"] == 0
+    log = _decision_log(tmp_path)
+    brk_rows = log[log["entry_guard"] == "hip3_breaker"]
+    assert len(brk_rows) == 1
+    assert str(brk_rows.iloc[0]["slice_id"]).startswith("hip3_")
+
+
+def test_hip3_session_gates_calendar_classes_only(tmp_path):
+    """Equity entries: fill-time session check + 30-minute close buffer.
+
+    24/7 classes (commodity) pass at any hour - covered implicitly by the
+    cluster/cap tests above, which run on wall-clock server_time.
+    """
+    equity_slice = "hip3_xyz_equity_c0:feat:0:LONG:h5"
+    equity_book = write_book_row(tmp_path / "eq_book.csv", equity_slice)
+    frames = {"XYZ:EQ": frame_with_bar(close=100)}
+
+    def _equity_sig():
+        return signal(
+            pair="XYZ:EQ", kind="PERP", slice_id=equity_slice,
+            entry="100", stop="99", atr="0.5",
+        )
+
+    # 19:45Z = 15:45 ET: in session, but the close buffer (16:15 > 16:00)
+    # denies - a position opened here cannot be managed across the close.
+    late = tmp_path / "late"
+    late.mkdir()
+    r = hip3_cycle(
+        late, signals=[_equity_sig()], frames=frames, hip3_book=equity_book,
+        book={equity_slice},
+        server_time=datetime(2026, 8, 25, 19, 45, tzinfo=timezone.utc),
+    )
+    assert r["open"] == 0
+    assert r["book_stats"]["hip3"]["hip3_session_close_window"] == 1
+
+    # 12:00Z = 08:00 ET: pre-open -> out of session.
+    pre = tmp_path / "pre"
+    pre.mkdir()
+    r = hip3_cycle(
+        pre, signals=[_equity_sig()], frames=frames, hip3_book=equity_book,
+        book={equity_slice},
+        server_time=datetime(2026, 8, 25, 12, 0, tzinfo=timezone.utc),
+    )
+    assert r["open"] == 0
+    assert r["book_stats"]["hip3"]["hip3_out_of_session"] == 1
+
+    # 14:00Z = 10:00 ET: mid-session, buffer satisfied -> opens.
+    mid = tmp_path / "mid"
+    mid.mkdir()
+    r = hip3_cycle(
+        mid, signals=[_equity_sig()], frames=frames, hip3_book=equity_book,
+        book={equity_slice},
+        server_time=datetime(2026, 8, 25, 14, 0, tzinfo=timezone.utc),
+    )
+    assert r["open"] == 1
+    assert r["book_stats"]["hip3"]["opened"] == 1
+
+
+def test_hip3_max_positions_default_is_three(tmp_path, monkeypatch):
+    """The lane seat cap default is 3 (was 6): half the September exposure."""
+    monkeypatch.delenv("BREAKWATER_HIP3_MAX_POSITIONS", raising=False)
+    slices = [
+        "hip3_xyz_commodity_c0:feat:0:LONG:h5",
+        "hip3_xyz_commodity_c0:feat1:0:LONG:h5",
+        "hip3_xyz_commodity_c0:feat2:0:LONG:h5",
+        "hip3_xyz_commodity_c0:feat3:0:LONG:h5",
+    ]
+    hip3_book = write_book_row(tmp_path / "hip3_book.csv", slices[0])
+    sigs = [
+        signal(pair=f"XYZ:D{i}", kind="PERP", slice_id=sid,
+               entry="100", stop="99", atr="0.5")
+        for i, sid in enumerate(slices)
+    ]
+    frames = {f"XYZ:D{i}": frame_with_bar(close=100) for i in range(4)}
+    result = hip3_cycle(
+        tmp_path, signals=sigs, frames=frames,
+        hip3_book=hip3_book, book=set(slices),
+    )
+    assert result["open"] == 3
+    assert result["hip3_open"] == 3
+    assert result["slot_full"] == 1
+    assert result["book_stats"]["hip3"]["slot_full"] == 1

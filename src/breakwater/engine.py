@@ -33,6 +33,7 @@ from breakwater.discovery import prepare_pooled
 from breakwater.execution import TradeExecutor
 from breakwater.features import FEATURE_COLUMNS, candle_frame, compute_price_features
 from breakwater.hip3 import read_hip3_universe
+from breakwater.hip3_breaker import entries_allowed
 from breakwater.hip3_research import classify_market
 from breakwater.hyperliquid import HyperliquidReadOnlyVenue
 from breakwater.lane_gate import (
@@ -905,20 +906,25 @@ class BreakwaterEngine:
                     for row in hip3_book_rows
                 }
                 if hip3_universe is not None:
-                    for row in hip3_universe.rows:
-                        if not row.active:
-                            continue
-                        market_class = classify_market(
-                            row.coin, native_crypto,
-                            annotation_category=row.annotation_category,
-                        )
-                        group = f"{row.dex}_{market_class}_c{row.collateral_token}"
-                        if group not in groups_in_book:
-                            continue
-                        key = (row.coin.upper(), "PERP")
-                        if key not in seen:
-                            targets.append((row.coin, "PERP"))
-                            seen.add(key)
+                    # Circuit breaker: while tripped (or its state file is
+                    # unreadable) no NEW HIP-3 scan targets are appended, so
+                    # no HIP-3 signals can form. Open positions are appended
+                    # below unconditionally and still exit normally.
+                    if entries_allowed(self.settings.hip3_breaker_path):
+                        for row in hip3_universe.rows:
+                            if not row.active:
+                                continue
+                            market_class = classify_market(
+                                row.coin, native_crypto,
+                                annotation_category=row.annotation_category,
+                            )
+                            group = f"{row.dex}_{market_class}_c{row.collateral_token}"
+                            if group not in groups_in_book:
+                                continue
+                            key = (row.coin.upper(), "PERP")
+                            if key not in seen:
+                                targets.append((row.coin, "PERP"))
+                                seen.add(key)
                     hip3_active = True
 
         for position in read_positions(
@@ -1095,6 +1101,9 @@ class BreakwaterEngine:
                 book_slice_ids=book_slice_ids,
                 server_time=server_time,
                 hip3_book_path=self.settings.hip3_book_path if hip3_active else None,
+                hip3_breaker_path=(
+                    self.settings.hip3_breaker_path if hip3_active else None
+                ),
                 regime_shift=regime_shift,
                 green_gate=green_gate,
             )

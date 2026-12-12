@@ -82,6 +82,7 @@ from pathlib import Path
 
 from breakwater.costs import perp_round_trip_bps, spot_round_trip_decimal
 from breakwater.hip3 import hip3_in_market_session, hip3_slice_market_class
+from breakwater.hip3_breaker import update_breaker_state
 from breakwater.monitor import SliceSignal, regime_of
 from breakwater.paper_counterfactual import (
     advance_counterfactuals,
@@ -156,6 +157,10 @@ MAX_PAPER_POSITIONS_PER_SLICE = int(os.getenv("BREAKWATER_PAPER_MAX_POSITIONS_PE
 # edge cannot occupy half the pool: five correlated positions on one slice
 # is one bet in six costumes. 0 disables new HIP-3 entries (kill switch).
 HIP3_MAX_POSITIONS_PER_SLICE = int(os.getenv("BREAKWATER_HIP3_MAX_POSITIONS_PER_SLICE", "3"))
+# Entry close-buffer for session-restricted HIP-3 classes: deny new entries
+# with less than this many minutes left before the session closes. Module
+# constant on purpose - not an env knob (this project rejects config bloat).
+HIP3_ENTRY_CLOSE_BUFFER_MIN = 30
 OLD_PAPER_SEATS = max(0, int(os.getenv("BREAKWATER_PAPER_OLD_SEATS", "5")))
 FAT_PAPER_SEATS = max(0, int(os.getenv("BREAKWATER_PAPER_FAT_SEATS", "10")))
 
@@ -1595,6 +1600,7 @@ def run_paper_cycle(
     server_time: datetime,
     missing_bars_exit: int = MISSING_BARS_EXIT,
     hip3_book_path: Path | None = None,
+    hip3_breaker_path: Path | None = None,
     regime_shift: object | None = None,
     green_gate: object | None = None,
 ) -> dict:
@@ -1608,6 +1614,17 @@ def run_paper_cycle(
     reconcile_paper_stats_from_log(book_path, log_path)
     if hip3_book_path is not None:
         reconcile_paper_stats_from_log(hip3_book_path, log_path)
+    hip3_breaker_state: dict | None = None
+    if hip3_book_path is not None:
+        # HIP-3 circuit breaker: rescan this lane's closes every cycle
+        # (idempotent - paper and guardian both reconcile). A corrupt state
+        # file returns None and fails closed at the entry gate below.
+        breaker_path = (
+            hip3_breaker_path
+            if hip3_breaker_path is not None
+            else hip3_book_path.parent / "breaker.json"
+        )
+        hip3_breaker_state = update_breaker_state(breaker_path, log_path, server_time)
 
     def _apply_feedback(slice_id: str, **kwargs) -> None:
         # HIP-3 slices carry their feedback in the HIP-3 book; the shared
@@ -1638,7 +1655,7 @@ def run_paper_cycle(
     # the immature lane can neither starve the native book nor flood it.
     # Read per cycle so it is testable and hot-adjustable via env.
     hip3_max_positions = max(
-        0, min(50, _coerce_int(os.getenv("BREAKWATER_HIP3_MAX_POSITIONS", "6"), 6))
+        0, min(50, _coerce_int(os.getenv("BREAKWATER_HIP3_MAX_POSITIONS", "3"), 3))
     )
     if open_positions:
         _migrate_legacy_positions(open_positions, horizon_map=book_horizon_map, frames=frames)
@@ -1998,7 +2015,7 @@ def run_paper_cycle(
     slice_full = 0
     pair_held = 0
     cluster_capped = 0
-    opened_this_cycle: dict[tuple[str, str], int] = {}
+    opened_this_cycle: dict[tuple[str, str, str], int] = {}
     reentry_blocked = 0
     through_target_blocked = 0
     aggregate_risk_cap_skips = 0
@@ -2052,6 +2069,14 @@ def run_paper_cycle(
         trade_counts.update(_slice_trade_counts(hip3_book_path))
         paper_pnls.update(_slice_paper_pnl(hip3_book_path))
         means.update(_slice_means(hip3_book_path))
+        if FAMILY_VETO:
+            # Class-scoped HIP-3 families under a lane-local namespace so the
+            # family veto can see HIP-3 history without touching native keys.
+            for _fam, (_ft, _fp) in _family_paper_stats(hip3_book_path).items():
+                _fcls = hip3_slice_market_class(_fam)
+                _fkey = f"hip3:{_fcls}" if _fcls else _fam
+                _pt, _pp = family_stats.get(_fkey, (0, 0.0))
+                family_stats[_fkey] = (_pt + _ft, _pp + _fp)
     size_from_equity = _env_bool("BREAKWATER_PAPER_SIZE_FROM_EQUITY", "1")
     risk_zar: Decimal | None = None
     notional_cap_zar: Decimal | None = None
@@ -2090,14 +2115,46 @@ def run_paper_cycle(
     # "how many HIP-3 trades couldn't get a seat?" a number instead of an
     # inference. Shared counters above stay the source of truth.
     book_stats = {
-        "native": {"signals": 0, "opened": 0, "slot_full": 0, "slice_full": 0, "pair_held": 0, "cluster_cap": 0, "skipped": 0, "lane_gate_blocked": 0},
-        "hip3": {"signals": 0, "opened": 0, "slot_full": 0, "slice_full": 0, "pair_held": 0, "cluster_cap": 0, "skipped": 0, "lane_gate_blocked": 0},
+        "native": {"signals": 0, "opened": 0, "slot_full": 0, "slice_full": 0, "pair_held": 0, "cluster_cap": 0, "skipped": 0, "lane_gate_blocked": 0, "sizing_invalid": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0},
+        "hip3": {"signals": 0, "opened": 0, "slot_full": 0, "slice_full": 0, "pair_held": 0, "cluster_cap": 0, "skipped": 0, "lane_gate_blocked": 0, "sizing_invalid": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0},
     }
     for sig in signals:
         book_stats[_bkey_book(sig)]["signals"] += 1
 
     def _deny(signal, key: str) -> None:
         book_stats[_bkey_book(signal)][key] += 1
+
+    def _journal_entry_deny(signal, reason: str) -> None:
+        """Skip-sidecar row so every new guard denial stays auditable.
+
+        The visibility contract of this module: denied entries are written
+        down with their reason (ledger rows are trades only).
+        """
+        append_log(
+            log_path,
+            {
+                "closed_at": server_time.isoformat(),
+                "signal_id": signal.signal_id,
+                "pair": signal.pair,
+                "kind": signal.kind,
+                "slice_id": signal.slice_id,
+                "side": signal.side.value,
+                "entry_price": str(signal.entry_price),
+                "exit_price": "",
+                "stop_price": str(signal.stop_price),
+                "notional_zar": "0",
+                "pnl_zar": "0",
+                "outcome": "skipped",
+                "bars_held": "0",
+                "exit_reason": reason,
+                "entry_guard": reason,
+                "regime": str(getattr(signal, "regime", "") or ""),
+                "pnl_outcome": "",
+                "atr": str(getattr(signal, "atr", "") or ""),
+                "stop_atr_mult": str(getattr(signal, "stop_atr_mult", "") or ""),
+                "risk_fraction": "",
+            },
+        )
 
     # ── Book trimming ──────────────────────────────────────────────────
     # Only the top MAX_BOOK_SLICES distinct NATIVE slices (ranked by mean
@@ -2183,8 +2240,52 @@ def run_paper_cycle(
             skipped += 1
             _deny(signal, "skipped")
             continue
-        if FAMILY_VETO and not str(signal.slice_id or "").startswith("hip3_"):
-            fam_trades, fam_pnl = family_stats.get(_strip_horizon_suffix(str(signal.slice_id)), (0, 0.0))
+        if str(signal.slice_id or "").startswith("hip3_"):
+            # HIP-3 circuit breaker (operator abort line, hip3_breaker.py):
+            # tripped or unreadable state blocks NEW entries only - open
+            # positions exit on their own stops/horizons as always. Only
+            # enforced while the lane is active (book loaded); with no HIP-3
+            # book there is no lane to protect and no production path can
+            # deliver HIP-3 signals anyway.
+            if hip3_book_path is not None and (
+                hip3_breaker_state is None or hip3_breaker_state.get("tripped")
+            ):
+                skipped += 1
+                _deny(signal, "hip3_breaker")
+                _journal_entry_deny(signal, "hip3_breaker")
+                continue
+            # Session gate for calendar classes (equity/index/...): fill-time
+            # check plus a close buffer so a position cannot be opened with
+            # less than HIP3_ENTRY_CLOSE_BUFFER_MIN left before the close.
+            # 24/7 classes (incl. commodity) always pass; unknown classes
+            # fail closed inside hip3_in_market_session.
+            _mkt_cls = hip3_slice_market_class(str(signal.slice_id))
+            if not hip3_in_market_session(_mkt_cls, server_time):
+                skipped += 1
+                _deny(signal, "hip3_out_of_session")
+                _journal_entry_deny(signal, "hip3_out_of_session")
+                continue
+            if not hip3_in_market_session(
+                _mkt_cls,
+                server_time + timedelta(minutes=HIP3_ENTRY_CLOSE_BUFFER_MIN),
+            ):
+                skipped += 1
+                _deny(signal, "hip3_session_close_window")
+                _journal_entry_deny(signal, "hip3_session_close_window")
+                continue
+        if FAMILY_VETO:
+            _fam_sid = str(signal.slice_id or "")
+            if _fam_sid.startswith("hip3_"):
+                # Lane-local namespace: an HIP-3 class family can only veto
+                # HIP-3 candidates, never native ones - zero native behaviour
+                # change while the lane is re-enabled.
+                _fam_cls = hip3_slice_market_class(_fam_sid)
+                _fam_key = (
+                    f"hip3:{_fam_cls}" if _fam_cls else _strip_horizon_suffix(_fam_sid)
+                )
+            else:
+                _fam_key = _strip_horizon_suffix(_fam_sid)
+            fam_trades, fam_pnl = family_stats.get(_fam_key, (0, 0.0))
             if fam_trades >= 3 and fam_pnl < 0:
                 skipped += 1
                 family_vetoed += 1
@@ -2259,10 +2360,16 @@ def run_paper_cycle(
             _deny(signal, "pair_held")
             continue
 
-        cluster_key = (str(signal.kind).upper(), str(signal.side.value))
+        # Per-book lane-scoped counting: HIP-3 gets its own bucket under the
+        # SAME cap, so the lanes cannot starve each other and HIP-3 can no
+        # longer bypass the cycle cap (September 2026 cluster lesson).
+        cluster_key = (
+            str(signal.kind).upper(),
+            str(signal.side.value),
+            _bkey_book(signal),
+        )
         if (
             MAX_ENTRIES_PER_CYCLE_PER_SIDE > 0
-            and not str(signal.slice_id or "").startswith("hip3_")
             and opened_this_cycle.get(cluster_key, 0) >= MAX_ENTRIES_PER_CYCLE_PER_SIDE
         ):
             cluster_capped += 1
@@ -2474,6 +2581,19 @@ def run_paper_cycle(
             _deny(signal, "skipped")
             continue
 
+        # Sizing choke point (shared by both lanes): a signal with a
+        # missing/zero stop or entry cannot be risk-sized. Fail closed with
+        # a named deny instead of folding into below_perp_min_notional.
+        if (
+            signal.entry_price <= 0
+            or signal.stop_price <= 0
+            or signal.entry_price == signal.stop_price
+        ):
+            skipped += 1
+            _deny(signal, "sizing_invalid")
+            _journal_entry_deny(signal, "sizing_invalid")
+            continue
+
         notional_zar = _paper_size(
             signal, policy, usdc_zar, risk_zar=risk_zar, notional_cap_zar=notional_cap_zar
         )
@@ -2673,8 +2793,7 @@ def run_paper_cycle(
             signal_horizon = book_horizon_map.get(signal.slice_id, 0)
 
         book_stats[_bkey_book(signal)]["opened"] += 1
-        if not str(signal.slice_id or "").startswith("hip3_"):
-            opened_this_cycle[cluster_key] = opened_this_cycle.get(cluster_key, 0) + 1
+        opened_this_cycle[cluster_key] = opened_this_cycle.get(cluster_key, 0) + 1
         surviving.append(
             {
                 "signal_id": signal.signal_id,

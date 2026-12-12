@@ -819,7 +819,11 @@ def _report_text() -> str:
         rows = open_by_lane.get(lane, [])
         risk = sum(x["risk_zar"] for x in rows)
         total_open_risk += risk
-        add(f"- **{lane.upper()}**: {len(rows)} open, stop-risk **{risk:.2f} ZAR**")
+        header = f"- **{lane.upper()}**: {len(rows)} open, stop-risk **{risk:.2f} ZAR**"
+        if lane == "hip3":
+            _longs = sum(1 for x in rows if str(x.get("side") or "").upper() == "BUY")
+            header += f" | L{_longs}/S{len(rows) - _longs}"
+        add(header)
         for x in sorted(rows, key=lambda v: v["risk_zar"], reverse=True):
             add(
                 f"  - {x.get('pair')} {x.get('side')} ntl={_num(x.get('notional_zar')):.0f} "
@@ -827,6 +831,25 @@ def _report_text() -> str:
                 f"stop={x.get('stop_price')} peak={x.get('peak_price')}"
             )
         add("")
+
+    _brk = _read_json(DATA / "hip3" / "breaker.json", default=None)
+    if not isinstance(_brk, dict):
+        add(
+            "- HIP3 breaker: not initialized (state file is created on the "
+            "first HIP-3 paper cycle)"
+        )
+    elif _brk.get("tripped"):
+        add(
+            f"- HIP3 breaker: **TRIPPED** ({_brk.get('reason')} @ "
+            f"{str(_brk.get('tripped_at_utc') or '?')[:19]}) - new HIP-3 "
+            "entries blocked; manual reset = tripped:false + reset_at_utc"
+        )
+    else:
+        add(
+            f"- HIP3 breaker: OK (cum {float(_brk.get('last_cum_r') or 0):+.2f}R / "
+            f"peak {float(_brk.get('peak_cum_r') or 0):+.2f}R since "
+            f"{str(_brk.get('since_key') or '?')[:19]})"
+        )
 
     # ---- aggregate risk ----
     add("## 5. Aggregate risk leash\n")
