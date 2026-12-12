@@ -1,13 +1,5 @@
 [
   {
-    "pair": "BNBUSDC",
-    "pnl_zar": "-2.3328",
-    "reason": "stop",
-    "signal_id": "0a1cdacfbc58c60c",
-    "slice_id": "feat_ext_strength:2:LONG:h12",
-    "stopped_at": "2026-09-20T03:00:22+00:00"
-  },
-  {
     "pair": "SOLUSDC",
     "pnl_zar": "-2.6732",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "6cd9243eb07dcdf3",
     "slice_id": "feat_oi_chg_24@oi_hi:1:SHORT:h15",
     "stopped_at": "2026-12-09T15:01:21+00:00"
+  },
+  {
+    "pair": "ENAUSDC",
+    "pnl_zar": "-6.0924",
+    "reason": "stop",
+    "signal_id": "bda1d4b166168c0e",
+    "slice_id": "feat_premium:1:SHORT:h24",
+    "stopped_at": "2026-12-12T04:01:20+00:00"
   }
 ]
