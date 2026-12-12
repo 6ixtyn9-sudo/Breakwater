@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-12 23:02 UTC
+# Breakwater daily print — 2026-12-12 23:37 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -6,7 +6,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-12T22:35:29) | Mode: **readonly** | VALR equity: **319.77 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-12T23:35:28) | Mode: **readonly** | VALR equity: **322.05 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -60,8 +60,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - SOLUSDC SELL ntl=124 risk=3.14 bars=13 stop=59.25725000000000090 peak=58.351
   - BTCUSDC SELL ntl=124 risk=2.64 bars=13 stop=48641.75000000000005 peak=48264.0
 
-- **HIP3**: 0 open, stop-risk **0.00 ZAR**
+- **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
+- HIP3 breaker: not initialized (state file is created on the first HIP-3 paper cycle)
 ## 5. Aggregate risk leash
 
 - Aggregate: **NOT WIRED FOR LIVE TRADING** - no cap is applied to any live position (there is no live executor); the computed open stop-risk is informational only.
@@ -126,13 +127,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **neutral** | breadth bear=0.2 bull=0.4 neutral=0.4 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-12T23:01:16Z
+- as_of: 2026-12-12T23:35:29Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 995 | observations: 4763 | armable: **0**
+- candidates: 1124 | eligible: 995 | observations: 4754 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=219.7b n=911 breadth=11 validated=False prov=False armable=False (not_confirmed_bear)
   - `feat_premium@oi_mid:2:SHORT:h24` edge=176.8b n=1534 breadth=13 validated=False prov=False armable=False (not_confirmed_bear)
