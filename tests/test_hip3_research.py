@@ -98,6 +98,23 @@ def test_methodology_parity_reports_drift(monkeypatch):
     assert "promotion_multi_horizon_min_passes" in drifted["mismatches"]
 
 
+def test_promotion_enabled_is_wired_to_the_paper_gate():
+    """The result field must reflect the real paper-stage gate (T3).
+
+    It was hardcoded False through runs that admitted 13,824 rows and
+    runs that admitted none, so the shard logs could never answer
+    "deliberate admissions freeze vs regression". The wiring mirrors the
+    paper_ready condition that actually arms sync_book.
+    """
+    import inspect
+
+    from breakwater.hip3_research import run_hip3_research
+
+    source = inspect.getsource(run_hip3_research)
+    assert '"promotion_enabled": promotion_gate["paper_ready"]' in source
+    assert '"promotion_enabled": False' not in source
+
+
 def test_hip3_paths_honor_research_shard_suffix(monkeypatch, tmp_path):
     """Shards write _hN files; every other consumer sees shared names.
 

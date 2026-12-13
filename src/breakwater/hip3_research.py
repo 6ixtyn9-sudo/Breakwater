@@ -927,7 +927,11 @@ def run_hip3_research(
             "untested": sum(1 for row in asset_edges if row.asset_status == "untested"),
         },
         "fail_top": fail_tokens.most_common(8),
-        "promotion_enabled": False,
+        # T3: reflect the real paper-stage gate - the same paper_ready that
+        # arms sync_book below. Hardcoded False made the deliberate-freeze
+        # question unanswerable from the shard logs (it printed false during
+        # the 13,824-row admissions AND during the zero-admission run).
+        "promotion_enabled": promotion_gate["paper_ready"],
         "paper_enabled": False,
         "classification_status": (
             "authoritative"
