@@ -11,5 +11,5 @@ feat_rsi_21:0:SHORT:h20,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-13T00:33:26.5
 feat_range_pos_50:0:SHORT:h20,PERP,feat_range_pos_50,0,SHORT,monitored,2026-12-13T00:33:26.555166+00:00,,0,0,0,0,,0.006411,9512,0.586565,20,3.500,validated_walk_forward,True,True,15,0.395
 feat_rsi_7:0:SHORT:h20,PERP,feat_rsi_7,0,SHORT,monitored,2026-12-13T00:33:26.555166+00:00,,0,0,0,0,,0.007869,9668,0.353391,20,3.500,validated_walk_forward,False,True,15,0.429
 feat_adx_14:2:SHORT:h24,PERP,feat_adx_14,2,SHORT,monitored,2026-12-13T00:33:26.555166+00:00,,0,0,0,0,,0.002793,10064,0.404567,24,3.500,validated_walk_forward,False,True,16,0.444
-feat_rsi_21:0:SHORT:h15,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,4,3,1,4.4196,,0.007059,8852,0.160232,15,3.500,validated_walk_forward,False,True,18,0.500
+feat_rsi_21:0:SHORT:h15,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,1797152400,5,3,2,3.3536,,0.007059,8852,0.160232,15,3.500,validated_walk_forward,False,True,18,0.500
 feat_keltner_pos:0:SHORT:h20,PERP,feat_keltner_pos,0,SHORT,monitored,2026-12-12T12:32:08.527508+00:00,,0,0,0,0,,0.008103,9679,0.222295,20,3.500,validated_walk_forward,False,True,15,0.429
