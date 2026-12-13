@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-13 03:37 UTC
+# Breakwater daily print — 2026-12-13 04:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -55,10 +55,10 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 4 open, stop-risk **15.03 ZAR**
-  - ZECUSDC SELL ntl=124 risk=4.86 bars=8 stop=751.9075 peak=728.14
-  - PUMPUSDC SELL ntl=124 risk=4.39 bars=18 stop=0.0024022499999999999720 peak=0.002399
-  - SOLUSDC SELL ntl=124 risk=3.14 bars=17 stop=59.25725000000000090 peak=58.351
-  - BTCUSDC SELL ntl=124 risk=2.64 bars=17 stop=48641.75000000000005 peak=48264.0
+  - ZECUSDC SELL ntl=124 risk=4.86 bars=9 stop=751.9075 peak=728.14
+  - PUMPUSDC SELL ntl=124 risk=4.39 bars=19 stop=0.0024022499999999999720 peak=0.002399
+  - SOLUSDC SELL ntl=124 risk=3.14 bars=18 stop=59.25725000000000090 peak=58.351
+  - BTCUSDC SELL ntl=124 risk=2.64 bars=18 stop=48641.75000000000005 peak=48264.0
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -129,13 +129,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **neutral** | breadth bear=0.2 bull=0.4 neutral=0.4 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-13T03:35:29Z
+- as_of: 2026-12-13T04:01:18Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 967 | observations: 4439 | armable: **0**
+- candidates: 1120 | eligible: 967 | observations: 4552 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_premium@oi_mid:2:SHORT:h24` edge=185.8b n=1612 breadth=13 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=166.4b n=1048 breadth=12 validated=False prov=False armable=False (not_confirmed_bear)
@@ -257,7 +257,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-13T03:02:32: errors=0 signals=3 regime_blocked=0
+- Latest scan 2026-12-13T04:02:56: errors=0 signals=3 regime_blocked=0
 - this cycle: closed=0 new_signals=3 skipped=0 slot_full=3 slice_full=0 pair_held=0
 - Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=3 | skipped=0
 - **NO ACTION:** dominant blocker = `slot_full` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 0, "skipped": 0, "slice_full": 0, "slot_full": 3})
