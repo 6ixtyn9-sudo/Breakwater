@@ -262,16 +262,29 @@ class Settings:
         return self.hip3_data_dir / "breaker.json"
 
     @property
+    def _hip3_shard_suffix(self) -> str:
+        # Set only by the sharded hip3-research workflow (h1..h4). Every
+        # other consumer (engine, merge job, paper, guardian) leaves it
+        # unset and gets the stable shared names.
+        return os.getenv("BREAKWATER_HIP3_RESEARCH_SHARD", "").strip()
+
+    @property
     def hip3_discovered_path(self) -> Path:
-        return self.hip3_research_dir / "discovered_slices.csv"
+        suffix = self._hip3_shard_suffix
+        name = f"discovered_slices_{suffix}.csv" if suffix else "discovered_slices.csv"
+        return self.hip3_research_dir / name
 
     @property
     def hip3_validated_path(self) -> Path:
-        return self.hip3_research_dir / "validated_slices.csv"
+        suffix = self._hip3_shard_suffix
+        name = f"validated_slices_{suffix}.csv" if suffix else "validated_slices.csv"
+        return self.hip3_research_dir / name
 
     @property
     def hip3_asset_edges_path(self) -> Path:
-        return self.hip3_research_dir / "asset_edges.csv"
+        suffix = self._hip3_shard_suffix
+        name = f"asset_edges_{suffix}.csv" if suffix else "asset_edges.csv"
+        return self.hip3_research_dir / name
 
 
 def get_settings() -> Settings:

@@ -57,7 +57,7 @@ def test_methodology_parity_reports_drift(monkeypatch):
         "BREAKWATER_VALIDATION_STRICT_PASS_FLOOR": "3",
         "BREAKWATER_BREADTH_MIN_SYMBOLS": "6",
         "BREAKWATER_BREADTH_MIN_ROWS_PER_SYMBOL": "10",
-        "BREAKWATER_BREADTH_MIN_POSITIVE_FRACTION": "0.40",
+        "BREAKWATER_BREADTH_MIN_POSITIVE_FRACTION": "0.35",
         "BREAKWATER_MIN_NET_EDGE": "0.002",
         "BREAKWATER_PROMOTION_MULTI_HORIZON_MIN_PASSES": "2",
         "BREAKWATER_PROMOTION_MULTI_HORIZON_SELECT": "edge_per_bar",
@@ -65,23 +65,63 @@ def test_methodology_parity_reports_drift(monkeypatch):
     for name, value in expected_env.items():
         monkeypatch.setenv(name, value)
     parity = _methodology_parity(
-        max_pairs=60, candle_count=1000, horizons=list(range(1, 25))
+        max_pairs=40, candle_count=1000, horizons=list(range(1, 25))
     )
     assert parity["status"] == "parity"
+    # A sharded run: one contiguous 6-horizon slice of the plan is parity.
+    shard = _methodology_parity(
+        max_pairs=40, candle_count=1000, horizons=[7, 8, 9, 10, 11, 12]
+    )
+    assert shard["status"] == "parity"
+    # Horizons outside the planned 1..24 range are real drift.
+    outside = _methodology_parity(
+        max_pairs=40, candle_count=1000, horizons=[0, 25]
+    )
+    assert outside["mismatches"] == ["horizons"]
+    # The pre-shard single-job reference (60 pairs) must now flag.
+    legacy = _methodology_parity(
+        max_pairs=60, candle_count=1000, horizons=[1, 2, 3]
+    )
+    assert "max_pairs" in legacy["mismatches"]
     monkeypatch.setenv("BREAKWATER_BREADTH_MIN_SYMBOLS", "5")
     drifted = _methodology_parity(
-        max_pairs=60, candle_count=1000, horizons=list(range(1, 25))
+        max_pairs=40, candle_count=1000, horizons=list(range(1, 25))
     )
-    assert drifted["status"] == "mismatch"
     assert drifted["mismatches"] == ["breadth_min_symbols"]
     # The book-shape canary: without the promotion env the code default
     # (min_passes=1, no consolidation) must flag a parity mismatch.
     monkeypatch.delenv("BREAKWATER_PROMOTION_MULTI_HORIZON_MIN_PASSES")
     monkeypatch.setenv("BREAKWATER_BREADTH_MIN_SYMBOLS", "6")
     drifted = _methodology_parity(
-        max_pairs=60, candle_count=1000, horizons=list(range(1, 25))
+        max_pairs=40, candle_count=1000, horizons=list(range(1, 25))
     )
     assert "promotion_multi_horizon_min_passes" in drifted["mismatches"]
+
+
+def test_hip3_paths_honor_research_shard_suffix(monkeypatch, tmp_path):
+    """Shards write _hN files; every other consumer sees shared names.
+
+    BREAKWATER_HIP3_RESEARCH_SHARD was written by hip3-research.yml and
+    read by no code: shard outputs died on the runner and the merge job
+    found nothing to merge (run 49039654602, Dec 2026).
+    """
+    from breakwater.config import get_settings
+
+    monkeypatch.setenv("BREAKWATER_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("VALR_API_KEY", raising=False)
+    monkeypatch.delenv("VALR_API_SECRET", raising=False)
+    monkeypatch.delenv("BREAKWATER_HIP3_RESEARCH_SHARD", raising=False)
+    settings = get_settings()
+    assert settings.hip3_discovered_path.name == "discovered_slices.csv"
+    assert settings.hip3_validated_path.name == "validated_slices.csv"
+    assert settings.hip3_asset_edges_path.name == "asset_edges.csv"
+
+    monkeypatch.setenv("BREAKWATER_HIP3_RESEARCH_SHARD", "h3")
+    settings = get_settings()
+    assert settings.hip3_discovered_path.name == "discovered_slices_h3.csv"
+    assert settings.hip3_validated_path.name == "validated_slices_h3.csv"
+    assert settings.hip3_asset_edges_path.name == "asset_edges_h3.csv"
+    assert settings.hip3_validated_path.parent == settings.hip3_research_dir
 
 
 def test_market_classes_keep_builder_crypto_out_of_equity_pool():
