@@ -104,7 +104,11 @@ def _horizons() -> list[int]:
 
 def _methodology_parity(*, max_pairs: int, candle_count: int, horizons: list[int]) -> dict:
     expected = {
-        "max_pairs": 60,
+        # Sharded methodology reference = the workflow's declared values
+        # (hip3-research.yml shard env). max_pairs/breadth used to be the
+        # pre-shard single-job numbers (60 / 0.40), which flagged every
+        # sharded run permanently and trained everyone to ignore parity.
+        "max_pairs": 40,
         "candle_count": 1000,
         "horizons": list(range(1, 25)),
         "rolling_min_periods": "200",
@@ -114,7 +118,7 @@ def _methodology_parity(*, max_pairs: int, candle_count: int, horizons: list[int
         "strict_pass_floor": "3",
         "breadth_min_symbols": "6",
         "breadth_min_rows_per_symbol": "10",
-        "breadth_min_positive_fraction": "0.40",
+        "breadth_min_positive_fraction": "0.35",
         "min_net_edge": "0.002",
         "promotion_multi_horizon_min_passes": "2",
         "promotion_multi_horizon_select": "edge_per_bar",
@@ -150,7 +154,18 @@ def _methodology_parity(*, max_pairs: int, candle_count: int, horizons: list[int
             "BREAKWATER_PROMOTION_MULTI_HORIZON_SELECT", "edge_per_bar"
         ),
     }
-    mismatches = [key for key, expected_value in expected.items() if actual[key] != expected_value]
+    # horizons: a shard runs a contiguous slice of the 1..24 plan (the yml
+    # case statement tiles it across 4 shards); full-range coverage is the
+    # merge-side contract, so a shard only has to prove it stayed inside
+    # the planned range with at least one horizon.
+    horizon_ok = bool(horizons) and set(horizons) <= set(range(1, 25))
+    mismatches = [
+        key
+        for key, expected_value in expected.items()
+        if key != "horizons" and actual[key] != expected_value
+    ]
+    if not horizon_ok:
+        mismatches.append("horizons")
     return {
         "status": "parity" if not mismatches else "mismatch",
         "mismatches": mismatches,
@@ -818,7 +833,10 @@ def run_hip3_research(
         raise RuntimeError("no HIP-3 instruments passed candle coverage audit")
     write_discovered(discovered_path, discovered)
     write_validated(validated_path, validated)
-    asset_edges_path = validated_path.parent / "asset_edges.csv"
+    # Mirror the validated shard name so _hN uploads/merges stay aligned.
+    asset_edges_path = validated_path.parent / validated_path.name.replace(
+        "validated_slices", "asset_edges", 1
+    )
     write_asset_edges(asset_edges_path, asset_edges)
     fail_tokens = Counter()
     for row in validated:
