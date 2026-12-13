@@ -2,7 +2,7 @@ slice_id,kind,feature,state,side,status,validated_at,last_signal_bar,paper_trade
 feat_rsi_21:0:SHORT:h20,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,1,1,0,5.7920,,,0.007682,8783,0.328100,20,3.500,validated_walk_forward,False,True,11,0.306
 feat_keltner_pos:0:SHORT:h15,PERP,feat_keltner_pos,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,0,0,0,0,,,0.006309,9527,0.284659,15,3.500,validated_walk_forward,False,True,16,0.444
 feat_rsi_14:0:SHORT:h15,PERP,feat_rsi_14,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,0,0,0,0,,,0.006603,9297,0.265519,15,3.500,validated_walk_forward,False,True,16,0.444
-feat_range_pos_50:0:SHORT:h12,PERP,feat_range_pos_50,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,0,0,0,0,,,0.005060,9160,0.316026,12,3.500,validated_walk_forward,True,True,16,0.444
+feat_range_pos_50:0:SHORT:h12,PERP,feat_range_pos_50,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,1,1,0,4.8684,,,0.005060,9160,0.316026,12,3.500,validated_walk_forward,True,True,16,0.444
 feat_premium@oi_mid:2:SHORT:h20,PERP,feat_premium,2,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,0,0,0,0,,,0.016033,1705,0.068696,20,3.500,validated_walk_forward,False,True,8,0.571
 feat_macd_12_26:0:SHORT:h12,PERP,feat_macd_12_26,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,0,0,0,0,,,0.004759,9433,0.259879,12,3.500,validated_walk_forward,True,True,16,0.457
 feat_rsi_7:0:SHORT:h20,PERP,feat_rsi_7,0,SHORT,monitored,2026-12-13T12:33:10.314918+00:00,,0,0,0,0,,,0.007955,9623,0.309430,20,3.500,validated_walk_forward,False,True,18,0.514
