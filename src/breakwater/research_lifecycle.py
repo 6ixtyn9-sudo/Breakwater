@@ -52,6 +52,9 @@ BOOK_HEADERS = [
     "paper_losses",
     "paper_pnl_zar",
     "cooldown_until",
+    # T8a: consecutive failed re-validations while under demotion tenure
+    # (HIP-3 lane only; blank/0 for native and for freshly promoted rows).
+    "fail_streak",
     "mean_ret_costadj",
     "n",
     "p_value",
@@ -571,9 +574,25 @@ def sync_book(
     book_path: Path,
     now: datetime | None = None,
     memory_path: Path | None = None,
+    tenure: int | None = None,
 ) -> dict:
     now = now or datetime.now(timezone.utc)
     now_epoch = int(now.timestamp())
+
+    # T8a demotion tenure: the HIP-3 lane drops a book row only after N
+    # consecutive failed re-validations (default 2, env-overridable via
+    # BREAKWATER_HIP3_SYNC_TENURE), so a single-run wobble - a regime
+    # flicker or a boundary edge - cannot rotate the book mid-evidence-
+    # window. Native stays at 1 (immediate drop): its ~12h cadence keeps
+    # window deltas small enough that hysteresis already absorbs noise.
+    if tenure is None:
+        if "hip3" in Path(book_path).parts:
+            try:
+                tenure = max(1, int(os.getenv("BREAKWATER_HIP3_SYNC_TENURE", "2")))
+            except ValueError:
+                tenure = 2
+        else:
+            tenure = 1
 
     validated_rows = read_validated(validated_path)
     validated_all = [row for row in validated_rows if row.validated]
@@ -755,6 +774,7 @@ def sync_book(
         "paper_protected": 0,
         "research_rejected_dropped": 0,
         "cohort_unsearched_dropped": 0,
+        "tenure_deferred": 0,
         "remembered": 0,
         "remembered_cooldown": 0,
         "remembered_decayed": 0,
@@ -903,15 +923,33 @@ def sync_book(
         return not _is_concentrated_candidate(current, enter_pool_floors)
 
     _rejected_seen: set[str] = set()
+    _streak_bumped: set[str] = set()
 
     def _carry_eligible(row: dict) -> bool:
         sid = str(row.get("slice_id") or "")
         if _research_rejected(sid):
+            # T8a: under tenure, a rejected incumbent keeps its slot while
+            # its consecutive-fail streak is still below the bar. The bump
+            # is idempotent per run (_streak_bumped) because this predicate
+            # is consulted from both the carry and the paper-veto loops.
+            if tenure > 1 and sid not in _streak_bumped:
+                _streak_bumped.add(sid)
+                streak = _coerce_int(row.get("fail_streak"), 0) + 1
+                row["fail_streak"] = str(streak)
+                if streak < tenure:
+                    summary["tenure_deferred"] += 1
+                    # Grace bypasses the keep-floor checks: the row is
+                    # bridging a re-validation wobble, not re-competing.
+                    return True
             if sid not in _rejected_seen:
                 _rejected_seen.add(sid)
                 key = "research_rejected_dropped" if sid in _current_rows else "cohort_unsearched_dropped"
                 summary[key] += 1
             return False
+        # Passed this run's research: clear any tenure streak so a later
+        # single failure starts a fresh count instead of inheriting stale ones.
+        if row.get("fail_streak") not in (None, "", "0"):
+            row["fail_streak"] = "0"
         # Use current research edge if available; fall back to stored value
         # only for slices not in this run's validated set (e.g. HIP-3 slices
         # from a separate research cycle).
@@ -1022,6 +1060,19 @@ def sync_book(
     if paper_protected:
         rows.extend(paper_protected)
     summary["paper_protected"] = len(paper_protected)
+
+    # T8a churn telemetry: membership delta vs the pre-sync book, surfaced
+    # through the callers' existing "book sync: {summary}" log line so every
+    # dispatch reports kept/dropped/added/survival without yml changes.
+    _pre_ids = {str(r.get("slice_id") or "") for r in existing_rows}
+    _post_ids = {str(r.get("slice_id") or "") for r in rows}
+    _kept_n = len(_pre_ids & _post_ids)
+    summary["book_churn"] = {
+        "kept": _kept_n,
+        "dropped": len(_pre_ids - _post_ids),
+        "added": len(_post_ids - _pre_ids),
+        "survival": round(_kept_n / len(_pre_ids), 4) if _pre_ids else None,
+    }
 
     summary["rows_total_after_sync"] = len(rows)
     _write_book(book_path, rows)

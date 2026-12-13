@@ -1144,3 +1144,110 @@ def test_multi_horizon_keeps_profitable_incumbent_horizon(tmp_path, monkeypatch)
     assert "feat_adx_14:1:SHORT:h15" not in ids
     assert "feat_bad:1:SHORT:h15" in ids
 
+
+
+# --- T8a: demotion tenure + churn telemetry -------------------------------
+
+
+def _promote_then_fail(tmp_path, *, hip3_dir=False, tenure=None, env_tenure=None, monkeypatch=None):
+    """Promote one slice, then return a sync where it fails re-validation.
+
+    Returns (summary, book_rows) of the failing sync.
+    """
+    if env_tenure is not None:
+        monkeypatch.setenv("BREAKWATER_HIP3_SYNC_TENURE", env_tenure)
+    validated_path = tmp_path / "validated.csv"
+    if hip3_dir:
+        (tmp_path / "hip3").mkdir(exist_ok=True)
+        book_path = tmp_path / "hip3" / "book.csv"
+    else:
+        book_path = tmp_path / "book.csv"
+    write_validated(validated_path, [validated_row()])
+    sync_book(validated_path=validated_path, book_path=book_path)
+    assert {r["slice_id"] for r in read_book(book_path)} == {"feat:0:LONG"}
+
+    write_validated(validated_path, [validated_row(validated=False)])
+    kwargs = {} if tenure is None else {"tenure": tenure}
+    summary = sync_book(validated_path=validated_path, book_path=book_path, **kwargs)
+    return summary, read_book(book_path)
+
+
+def test_tenure_hip3_lane_defers_then_drops(tmp_path):
+    """Default hip3 tenure (2): first failed re-validation is deferred with
+    a streak bump; the second consecutive failure demotes the row."""
+    summary, rows = _promote_then_fail(tmp_path, hip3_dir=True)
+    assert [r["slice_id"] for r in rows] == ["feat:0:LONG"]
+    assert rows[0]["fail_streak"] == "1"
+    assert summary["tenure_deferred"] == 1
+    assert summary["research_rejected_dropped"] == 0
+
+    # Second consecutive failure (same book, same failing pool).
+    validated_path = tmp_path / "validated.csv"
+    write_validated(validated_path, [validated_row(validated=False)])
+    summary2 = sync_book(validated_path=validated_path, book_path=tmp_path / "hip3" / "book.csv")
+    assert read_book(tmp_path / "hip3" / "book.csv") == []
+    assert summary2["research_rejected_dropped"] == 1
+    assert summary2["tenure_deferred"] == 0
+
+
+def test_tenure_native_lane_drops_immediately(tmp_path):
+    """Native lane (no hip3 path part): tenure is 1 - the proven behaviour,
+    a single failed re-validation demotes."""
+    summary, rows = _promote_then_fail(tmp_path, hip3_dir=False)
+    assert rows == []
+    assert summary["research_rejected_dropped"] == 1
+    assert summary["tenure_deferred"] == 0
+
+
+def test_tenure_env_override_forces_immediate_drop_on_hip3(tmp_path, monkeypatch):
+    """BREAKWATER_HIP3_SYNC_TENURE=1 restores the pre-T8a behaviour on the
+    hip3 lane without a code change."""
+    summary, rows = _promote_then_fail(
+        tmp_path, hip3_dir=True, env_tenure="1", monkeypatch=monkeypatch
+    )
+    assert rows == []
+    assert summary["research_rejected_dropped"] == 1
+
+
+def test_tenure_streak_resets_when_slice_revalidates(tmp_path):
+    """A slice that fails once (deferred, streak=1) and then re-validates is
+    kept with its streak cleared - the next failure starts a fresh count."""
+    summary, rows = _promote_then_fail(tmp_path, hip3_dir=True)
+    assert rows[0]["fail_streak"] == "1"
+
+    validated_path = tmp_path / "validated.csv"
+    book_path = tmp_path / "hip3" / "book.csv"
+    write_validated(validated_path, [validated_row()])
+    sync_book(validated_path=validated_path, book_path=book_path)
+    rows_after = read_book(book_path)
+    assert [r["slice_id"] for r in rows_after] == ["feat:0:LONG"]
+    assert rows_after[0].get("fail_streak", "") in ("", "0")
+
+
+def test_sync_book_reports_book_churn(tmp_path):
+    """Membership delta is reported as book_churn in the sync summary."""
+    validated_path = tmp_path / "validated.csv"
+    book_path = tmp_path / "book.csv"
+    write_validated(
+        validated_path,
+        [validated_row(slice_id="feat:0:LONG"), validated_row(slice_id="feat:1:SHORT", side="SHORT")],
+    )
+    sync_book(validated_path=validated_path, book_path=book_path)
+    assert {r["slice_id"] for r in read_book(book_path)} == {"feat:0:LONG", "feat:1:SHORT"}
+
+    # feat:1 fails re-validation (native -> immediate drop); feat:2 is new.
+    write_validated(
+        validated_path,
+        [
+            validated_row(slice_id="feat:0:LONG"),
+            validated_row(slice_id="feat:1:SHORT", side="SHORT", validated=False),
+            validated_row(slice_id="feat:2:SHORT", side="SHORT"),
+        ],
+    )
+    summary = sync_book(validated_path=validated_path, book_path=book_path)
+    assert summary["book_churn"] == {
+        "kept": 1,
+        "dropped": 1,
+        "added": 1,
+        "survival": 0.5,
+    }
