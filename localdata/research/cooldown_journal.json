@@ -1,13 +1,5 @@
 [
   {
-    "pair": "SOLUSDC",
-    "pnl_zar": "-2.6732",
-    "reason": "stop",
-    "signal_id": "6b4fcc071edd518c",
-    "slice_id": "feat_ext_vs_ma_50:2:LONG:h12",
-    "stopped_at": "2026-09-20T03:00:22+00:00"
-  },
-  {
     "pair": "ETHUSDC",
     "pnl_zar": "-2.1354",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "bda1d4b166168c0e",
     "slice_id": "feat_premium:1:SHORT:h24",
     "stopped_at": "2026-12-12T04:01:20+00:00"
+  },
+  {
+    "pair": "BTCUSDC",
+    "pnl_zar": "-2.9078",
+    "reason": "stop",
+    "signal_id": "71a28100e9381f14",
+    "slice_id": "feat_funding_rate@oi_hi:0:SHORT:h20",
+    "stopped_at": "2026-12-13T06:01:13+00:00"
   }
 ]
