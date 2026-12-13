@@ -66,6 +66,10 @@ research_files=(
 )
 
 paper_files=(
+  # HIP-3 breaker state is created and updated by the paper engine's entry
+  # path (entries_allowed); if no role stages it, every cycle recreates the
+  # baseline from scratch and the dd/streak guards never see prior closes.
+  localdata/hip3/breaker.json
   localdata/research/paper_trade_log.csv
   # Skip/guard journal, ISO-weekly, older weeks gzipped (see paper_trade.append_log).
   localdata/research/paper_skip_log/*.csv
@@ -84,6 +88,9 @@ paper_files=(
 )
 
 guardian_files=(
+  # The guardian's shadow scan also evaluates the breaker, so it can create
+  # or update the state file; staged here too so no writer leaves it behind.
+  localdata/hip3/breaker.json
   localdata/promotion_registry.json
   localdata/risk_state.json
   # Proof the live order path works. Must survive the ephemeral runner, or
