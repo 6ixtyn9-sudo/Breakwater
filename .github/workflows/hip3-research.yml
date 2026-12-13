@@ -45,6 +45,7 @@ jobs:
           esac
           echo "Shard ${{ matrix.shard }} horizons: $(cat $GITHUB_OUTPUT)"
       - name: Audit candles and run isolated walk-forward research shard ${{ matrix.shard }}
+        # shards must never persist (sync_book runs against partial shard-local files)
         env:
           BREAKWATER_MODE: readonly
           BREAKWATER_DATA_DIR: localdata
@@ -208,6 +209,17 @@ jobs:
           except Exception as e:
               print(f"Book sync failed: {e}")
               import traceback; traceback.print_exc()
+          # T4: merged horizons must tile the full 1..24 plan - a shard
+          # silently dropping a horizon would otherwise pass its own parity.
+          seen_horizons = set()
+          with open("localdata/hip3/research/validated_slices.csv", newline="") as fh:
+              for row in csv.DictReader(fh):
+                  m = re.search(r":h(\d+)$", row.get("slice_id", ""))
+                  if m:
+                      seen_horizons.add(int(m.group(1)))
+          expected_horizons = set(range(1, 25))
+          union_status = "parity" if seen_horizons == expected_horizons else "mismatch"
+          print(f"horizons_union: {union_status} missing={sorted(expected_horizons - seen_horizons)} extra={sorted(seen_horizons - expected_horizons)}")
           PY
       - name: HIP-3 diagnostics
         if: always()
