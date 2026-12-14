@@ -1,13 +1,5 @@
 [
   {
-    "pair": "ETHUSDC",
-    "pnl_zar": "-2.1354",
-    "reason": "stop",
-    "signal_id": "c3330a748afb830a",
-    "slice_id": "feat_range_expansion:0:LONG:h24",
-    "stopped_at": "2026-09-20T03:00:22+00:00"
-  },
-  {
     "pair": "HYPEUSDC",
     "pnl_zar": "-2.5737",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "71a28100e9381f14",
     "slice_id": "feat_funding_rate@oi_hi:0:SHORT:h20",
     "stopped_at": "2026-12-13T06:01:13+00:00"
+  },
+  {
+    "pair": "TRUMPUSDC",
+    "pnl_zar": "-6.4268",
+    "reason": "stop",
+    "signal_id": "a2a6b2134a5a7745",
+    "slice_id": "feat_squeeze:2:SHORT:h24",
+    "stopped_at": "2026-12-14T11:01:25+00:00"
   }
 ]
