@@ -1,13 +1,5 @@
 [
   {
-    "pair": "HYPEUSDC",
-    "pnl_zar": "-2.5737",
-    "reason": "slice_gap",
-    "signal_id": "a0d658aca775e862",
-    "slice_id": "feat_range_expansion:0:LONG:h24",
-    "stopped_at": "2026-09-20T14:00:25+00:00"
-  },
-  {
     "pair": "BTCUSDC",
     "pnl_zar": "-1.1328",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "a2a6b2134a5a7745",
     "slice_id": "feat_squeeze:2:SHORT:h24",
     "stopped_at": "2026-12-14T11:01:25+00:00"
+  },
+  {
+    "pair": "IO:GPRO",
+    "pnl_zar": "-2.4491",
+    "reason": "stop",
+    "signal_id": "d6fe8c20758d2814",
+    "slice_id": "hip3_io_equity_c0:feat_ret_autocorr:2:SHORT:h17",
+    "stopped_at": "2026-12-14T16:01:25+00:00"
   }
 ]
