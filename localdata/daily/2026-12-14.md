@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-14 09:39 UTC
+# Breakwater daily print — 2026-12-14 10:03 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -70,10 +70,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 4. Open positions & risk
 
-- **NATIVE**: 3 open, stop-risk **10.56 ZAR**
-  - ETHUSDC SELL ntl=123 risk=3.69 bars=0 stop=1515.5999999999999125 peak=1471.5
-  - DOGEUSDC SELL ntl=123 risk=3.45 bars=0 stop=0.048855749999999999545 peak=0.047524
-  - BTCUSDC SELL ntl=123 risk=3.42 bars=0 stop=48339.250000000000040 peak=47034.0
+- **NATIVE**: 6 open, stop-risk **26.27 ZAR**
+  - ENAUSDC SELL ntl=114 risk=6.16 bars=0 stop=0.10901499999999999645 peak=0.10343
+  - TRUMPUSDC SELL ntl=107 risk=6.16 bars=0 stop=0.8549475000000000140 peak=0.80824
+  - ETHUSDC SELL ntl=123 risk=3.69 bars=1 stop=1515.5999999999999125 peak=1471.7
+  - DOGEUSDC SELL ntl=123 risk=3.45 bars=1 stop=0.048855749999999999545 peak=0.047524
+  - BTCUSDC SELL ntl=123 risk=3.42 bars=1 stop=48339.250000000000040 peak=47071.0
+  - XRPUSDC SELL ntl=123 risk=3.39 bars=0 stop=0.7968874999999999175 peak=0.77556
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -81,12 +84,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 5. Aggregate risk leash
 
 - Aggregate: **NOT WIRED FOR LIVE TRADING** - no cap is applied to any live position (there is no live executor); the computed open stop-risk is informational only.
-- Computed open stop-risk (section 4): **10.56 ZAR** (informational only, no cap applied)
-- Paper shadow ledger (gates paper entries only, nothing live): **10.56 / 172.45 ZAR | 6.7% | ok**
-- Remaining: 160.9644 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 100, "sizing_invalid": 0, "skipped": 100, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 8, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 3, "pair_held": 5, "signals": 87, "sizing_invalid": 0, "skipped": 25, "slice_full": 0, "slot_full": 46}}
-- Highest-risk: **ETHUSDC** 3.6916 ZAR
-- positions without bars: 0 | replayed: 0 | invalid: 0
+- Computed open stop-risk (section 4): **26.27 ZAR** (informational only, no cap applied)
+- Paper shadow ledger (gates paper entries only, nothing live): **26.27 / 172.45 ZAR | 16.3% | ok**
+- Remaining: 144.3997 | cap skips: 0 | unknown skips: 0
+- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 110, "sizing_invalid": 0, "skipped": 110, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 1, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 3, "pair_held": 4, "signals": 64, "sizing_invalid": 0, "skipped": 15, "slice_full": 0, "slot_full": 41}}
+- Highest-risk: **TRUMPUSDC** 6.1589 ZAR
+- positions without bars: 0 | replayed: 3 | invalid: 0
 
 ## 6. Monitored books
 
@@ -142,15 +145,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.3333 bull=0.3333 neutral=0.3333 | symbols=15
+- Label: **neutral** | breadth bear=0.2667 bull=0.3333 neutral=0.4 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-14T09:35:31Z
+- as_of: 2026-12-14T10:01:19Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 903 | observations: 4556 | armable: **0**
+- candidates: 1120 | eligible: 903 | observations: 4614 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_premium@oi_mid:2:SHORT:h24` edge=175.4b n=1746 breadth=13 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_premium@oi_mid:2:SHORT:h20` edge=154.7b n=1813 breadth=13 validated=True prov=False armable=False (not_confirmed_bear)
@@ -274,12 +277,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-14T09:05:07: errors=0 signals=187 regime_blocked=1146
-- this cycle: closed=0 new_signals=187 skipped=125 slot_full=46 slice_full=0 pair_held=5
-- Action funnel: regime_blocked=1146 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=5 | cluster_cap=8 | family_vetoed=102 | slot_full=46 | skipped=125
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 8, "family_vetoed": 102, "lane_gate_blocked": 2, "pair_held": 5, "regime_blocked": 1146, "skipped": 125, "slice_full": 0, "slot_full": 46})
+- Latest scan 2026-12-14T10:03:36: errors=0 signals=174 regime_blocked=1181
+- this cycle: closed=0 new_signals=174 skipped=125 slot_full=41 slice_full=0 pair_held=4
+- Action funnel: regime_blocked=1181 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=4 | cluster_cap=1 | family_vetoed=112 | slot_full=41 | skipped=125
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 1, "family_vetoed": 112, "lane_gate_blocked": 2, "pair_held": 4, "regime_blocked": 1181, "skipped": 125, "slice_full": 0, "slot_full": 41})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=36 blocks=64
-- aggregate_risk: ok open=0.0000 cap=172.4500 used=0.0666 remaining=160.9644 replayed=0 no_new_bars=0
+- aggregate_risk: ok open=10.5617 cap=172.4500 used=0.1627 remaining=144.3997 replayed=3 no_new_bars=0
 - pair_errors: []
 
 ---
