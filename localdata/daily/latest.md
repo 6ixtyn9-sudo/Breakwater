@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-14 12:40 UTC
+# Breakwater daily print — 2026-12-14 13:04 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -70,13 +70,14 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 4. Open positions & risk
 
-- **NATIVE**: 6 open, stop-risk **26.25 ZAR**
-  - ENAUSDC SELL ntl=114 risk=6.16 bars=2 stop=0.10901499999999999645 peak=0.10455
-  - TRUMPUSDC SELL ntl=88 risk=6.14 bars=1 stop=0.9100550000000000360 peak=0.85154
-  - ETHUSDC SELL ntl=123 risk=3.69 bars=3 stop=1515.5999999999999125 peak=1471.7
-  - DOGEUSDC SELL ntl=123 risk=3.45 bars=3 stop=0.048855749999999999545 peak=0.04754
-  - BTCUSDC SELL ntl=123 risk=3.42 bars=3 stop=48339.250000000000040 peak=47071.0
-  - XRPUSDC SELL ntl=123 risk=3.39 bars=2 stop=0.7968874999999999175 peak=0.77799
+- **NATIVE**: 7 open, stop-risk **30.18 ZAR**
+  - ENAUSDC SELL ntl=114 risk=6.16 bars=3 stop=0.10901499999999999645 peak=0.10455
+  - TRUMPUSDC SELL ntl=88 risk=6.14 bars=2 stop=0.9100550000000000360 peak=0.85154
+  - SOLUSDC SELL ntl=123 risk=3.93 bars=0 stop=59.0110 peak=57.184
+  - ETHUSDC SELL ntl=123 risk=3.69 bars=4 stop=1515.5999999999999125 peak=1471.7
+  - DOGEUSDC SELL ntl=123 risk=3.45 bars=4 stop=0.048855749999999999545 peak=0.047569
+  - BTCUSDC SELL ntl=123 risk=3.42 bars=4 stop=48339.250000000000040 peak=47071.0
+  - XRPUSDC SELL ntl=123 risk=3.39 bars=3 stop=0.7968874999999999175 peak=0.77799
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -84,10 +85,10 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 5. Aggregate risk leash
 
 - Aggregate: **NOT WIRED FOR LIVE TRADING** - no cap is applied to any live position (there is no live executor); the computed open stop-risk is informational only.
-- Computed open stop-risk (section 4): **26.25 ZAR** (informational only, no cap applied)
-- Paper shadow ledger (gates paper entries only, nothing live): **26.25 / 172.00 ZAR | 16.3% | ok**
-- Remaining: 144.0133 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 81, "sizing_invalid": 0, "skipped": 81, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 7, "signals": 70, "sizing_invalid": 0, "skipped": 18, "slice_full": 0, "slot_full": 45}}
+- Computed open stop-risk (section 4): **30.18 ZAR** (informational only, no cap applied)
+- Paper shadow ledger (gates paper entries only, nothing live): **30.18 / 172.00 ZAR | 18.7% | ok**
+- Remaining: 139.7809 | cap skips: 0 | unknown skips: 0
+- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 57, "sizing_invalid": 0, "skipped": 57, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 1, "pair_held": 1, "signals": 87, "sizing_invalid": 0, "skipped": 44, "slice_full": 0, "slot_full": 41}}
 - Highest-risk: **ENAUSDC** 6.1589 ZAR
 - positions without bars: 0 | replayed: 6 | invalid: 0
 
@@ -147,13 +148,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **neutral** | breadth bear=0.3125 bull=0.375 neutral=0.3125 | symbols=16
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bear | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-14T12:35:36Z
+- as_of: 2026-12-14T13:01:23Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 842 | observations: 4582 | armable: **0**
+- candidates: 1124 | eligible: 842 | observations: 4634 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_premium@oi_mid:2:SHORT:h24` edge=156.9b n=1772 breadth=13 validated=False prov=False armable=False (not_confirmed_bear)
   - `feat_premium@oi_mid:2:SHORT:h20` edge=140.5b n=1879 breadth=13 validated=True prov=False armable=False (not_confirmed_bear)
@@ -277,12 +278,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-14T12:04:51: errors=0 signals=151 regime_blocked=1343
-- this cycle: closed=0 new_signals=151 skipped=99 slot_full=45 slice_full=0 pair_held=7
-- Action funnel: regime_blocked=1343 | lane_gate_blocked=2 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=7 | cluster_cap=0 | family_vetoed=85 | slot_full=45 | skipped=99
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 85, "lane_gate_blocked": 2, "pair_held": 7, "regime_blocked": 1343, "skipped": 99, "slice_full": 0, "slot_full": 45})
+- Latest scan 2026-12-14T13:04:19: errors=0 signals=144 regime_blocked=1333
+- this cycle: closed=0 new_signals=144 skipped=101 slot_full=41 slice_full=0 pair_held=1
+- Action funnel: regime_blocked=1333 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=1 | cluster_cap=0 | family_vetoed=57 | slot_full=41 | skipped=101
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 57, "lane_gate_blocked": 0, "pair_held": 1, "regime_blocked": 1333, "skipped": 101, "slice_full": 0, "slot_full": 41})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=36 blocks=64
-- aggregate_risk: ok open=26.2509 cap=172.0001 used=0.1627 remaining=144.0133 replayed=6 no_new_bars=0
+- aggregate_risk: ok open=26.2509 cap=172.0001 used=0.1873 remaining=139.7809 replayed=6 no_new_bars=0
 - pair_errors: []
 
 ---
