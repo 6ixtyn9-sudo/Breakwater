@@ -1,13 +1,5 @@
 [
   {
-    "pair": "BTCUSDC",
-    "pnl_zar": "-1.1328",
-    "reason": "slice_gap",
-    "signal_id": "b03ac802ea1d61e8",
-    "slice_id": "feat_range_expansion:0:LONG:h24",
-    "stopped_at": "2026-09-20T14:00:25+00:00"
-  },
-  {
     "pair": "ETHUSDC",
     "pnl_zar": "2.3586",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "d6fe8c20758d2814",
     "slice_id": "hip3_io_equity_c0:feat_ret_autocorr:2:SHORT:h17",
     "stopped_at": "2026-12-14T16:01:25+00:00"
+  },
+  {
+    "pair": "XMRUSDC",
+    "pnl_zar": "-6.4486",
+    "reason": "stop",
+    "signal_id": "6a9d4e103437d4fa",
+    "slice_id": "feat_rsi_21:0:SHORT:h20",
+    "stopped_at": "2026-12-14T20:01:20+00:00"
   }
 ]
