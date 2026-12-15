@@ -1,13 +1,5 @@
 [
   {
-    "pair": "ETHUSDC",
-    "pnl_zar": "2.3586",
-    "reason": "slice_gap",
-    "signal_id": "7f31426d01823d2e",
-    "slice_id": "feat_hour_utc:0:LONG:h24",
-    "stopped_at": "2026-09-20T20:00:26+00:00"
-  },
-  {
     "pair": "SOLUSDC",
     "pnl_zar": "2.6035",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "6a9d4e103437d4fa",
     "slice_id": "feat_rsi_21:0:SHORT:h20",
     "stopped_at": "2026-12-14T20:01:20+00:00"
+  },
+  {
+    "pair": "PARA:RDDT",
+    "pnl_zar": "-2.9562",
+    "reason": "stop",
+    "signal_id": "d9492cedd59d9158",
+    "slice_id": "hip3_para_equity_c0:feat_ret_autocorr:2:SHORT:h13",
+    "stopped_at": "2026-12-15T16:01:17+00:00"
   }
 ]
