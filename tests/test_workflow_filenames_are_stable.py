@@ -1,6 +1,6 @@
 """GitHub Actions cron/webhook URLs embed the workflow FILENAME.
 
-The external dispatcher (cron-job.org; HANDOVER section 9) POSTs the
+The external dispatcher (cron-job.org) POSTs the
 ``workflow_dispatch`` URL for each cron-targeted workflow, so renaming or
 moving one of these files makes that POST 404 and silently stops the trading
 cycle. Nothing inside the repo can observe the missed dispatch, so the
@@ -14,8 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
 
-# Files the external cron POSTs. Times are SAST: paper :00/:30, guardian
-# :25/:55, research daily 02:10. See HANDOVER.md section 9.
+# Files the external cron POSTs. The schedule lives in cron-job.org, not in
+# the repo: paper hourly at :00, guardian hourly at :35, research 02:10 & 14:10,
+# hip3-research 02:45 & 14:45 — all SAST. Verify against the cron jobs.
 CRON_TARGETS = {
     "paper.yml",
     "guardian.yml",

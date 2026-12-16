@@ -10,8 +10,22 @@ remains authoritative for its own balances, orders, positions and fills.
 The system is designed for periodic cloud execution through GitHub Actions
 and does not depend on a local computer remaining powered.
 
-`HANDOVER.md` is the living record: current posture, the lessons audit
-against its predecessor system, known placeholders and the process rules.
+## Documentation
+
+`docs/` is the living record — start there:
+
+- `docs/HYPOTHESES-2026-12-15.md` — the active checkpoint questions (H1 exit
+  timing, H2 regime conditionality), baselines, decision rules, and the
+  playbook for running the 2026-12-27 checkpoint review.
+- `docs/POSTMORTEM-2026-11-16.md` — the binding final-read verdict and the
+  measurement lessons (populations, `slice_gap`, timestamp pitfalls).
+- `docs/market_neutral_engine.md` — spec and pre-registered gates for the
+  dormant market-neutral spread lane.
+- `docs/SPOT-VENUE-REMEDIATION.md` — venue cost basis, entry guards, and the
+  two-key procedure for arming live mode.
+
+Older incident snapshots (triage notes, post-merge states) were pruned as
+stale; they remain available in git history.
 
 ## What it does, end to end
 

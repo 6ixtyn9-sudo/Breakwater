@@ -77,7 +77,9 @@ plus every population delta by name (e.g. fills outside `lane_gate.ACTUAL_EXITS`
 so the scorecard can be reconciled against the daily print instead of replacing
 it. It then evaluates the promotion gate per slice.
 
-Current state (2026-09-24 ledger):
+For current numbers, re-run the command above against the latest committed
+ledger (or read section 3 of `localdata/daily/latest.md`) — the table below is
+the snapshot as of the 2026-09-24 ledger and is kept for the record:
 
 | | |
 |---|---|
