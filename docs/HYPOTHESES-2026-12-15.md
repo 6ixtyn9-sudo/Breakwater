@@ -75,3 +75,106 @@ Supporting: best surviving slices are trend-strength features — island
 - `localdata/daily/*.md` — daily digests: equity, lane green-gate windows, breaker, islands
 - Analysis anchors: equity R2,425.89 (726 closed) @2026-12-15 19:41Z; peak R2,438.24;
   cadence 5/5 green research fires; hip3 first Stage-3 close 2026-12-14.
+
+## Checkpoint-day playbook (written for whoever runs this next)
+
+Nothing about this review depends on a particular person or session. On or
+after the trigger, work through these steps in order.
+
+### 1. Is the checkpoint due?
+
+Trigger = **20 Stage-3 hip3 closes OR 2026-12-27, whichever first**.
+Stage-3 closes are `hip3_` rows in the trade log with `closed_at` on or after
+2026-12-14 (the 46 pre-Stage-3 legacy closes do not count):
+
+```bash
+python3 - <<'PY'
+import csv
+rows = list(csv.DictReader(open('localdata/research/paper_trade_log.csv', newline='')))
+n = sum(1 for r in rows
+        if r['closed_at'][:10] >= '2026-12-14' and r.get('slice_id', '').startswith('hip3_'))
+print(f'Stage-3 hip3 closes: {n}/20')
+PY
+```
+
+### 2. Read the existing counterfactual first
+
+The paper engine mirrors every open position into five shadow exit policies
+(`src/breakwater/paper_counterfactual.py`; log:
+`localdata/research/paper_counterfactual_log.csv`): control `target_2r_trail_1r`,
+`target_3r_trail_1r`, `target_4r_trail_1r`, `no_target_trail_1r` (the real
+policy), `no_target_trail_2r`. This is direct H1 evidence — what wider targets
+and a wider trail would have done:
+
+```bash
+PYTHONPATH=src python3 scripts/trail_report.py
+```
+
+Read the surviving-comparisons ranking only: rows where the control policy
+disagrees with the real exit are measurement errors, not results (the script
+classifies them).
+
+### 3. Recompute cuts 1–2 over the checkpoint window
+
+State which window you used (all-time / since 2026-12-01 / last 100 closes):
+
+```bash
+python3 - <<'PY'
+import csv, collections
+rows = [r for r in csv.DictReader(open('localdata/research/paper_trade_log.csv', newline=''))
+        if r.get('exit_reason') != 'slice_gap']   # slice_gap is not in digest PnL
+def net(r):
+    try: return float(r.get('net_r') or 0)
+    except Exception: return 0.0
+def cut(rs, label):
+    ex = collections.defaultdict(lambda: [0, 0.0])
+    for r in rs:
+        ex[r['exit_reason']][0] += 1
+        ex[r['exit_reason']][1] += net(r)
+    w = sum(net(r) for r in rs if net(r) > 0)
+    tax = sum(net(r) for r in rs if r['exit_reason'] == 'stop')
+    print(f'\n## {label}: n={len(rs)} net={sum(net(r) for r in rs):+.2f}R '
+          f'gross_winners={w:+.2f}R stop_tax={tax:+.2f}R')
+    for k, (c, s) in sorted(ex.items(), key=lambda x: -x[1][1]):
+        print(f'  {k:14} n={c:4} {s:+8.2f}R avg={s/c:+.3f}')
+cut(rows, 'all-time (excl slice_gap)')
+cut([r for r in rows if r['closed_at'][:10] >= '2026-12-01'], 'since 2026-12-01')
+cut(rows[-100:], 'last 100 closes')
+PY
+```
+
+Compare against the baseline tables above.
+
+### 4. Cut 3 (post-exit drift) — the direct "too early" test
+
+Needs candles: for the window's `horizon` exits, fetch bars after
+`exit_bar_start` using `breakwater.engine.fetch_recent_candles` (VALR spot) or
+`breakwater.perpdata.fetch_perp_candles` (Hyperliquid perps), and measure the
+max favourable excursion in R after the exit (R unit = `|net_r|`-normalised
+risk distance from the ledger's entry/exit prices). Material positive drift
+beyond ~0.5R on a meaningful share of exits = exits are cutting winners short
+in that window.
+
+### 5. Verdict → action
+
+1. Apply the decision rules above; if the sample is too thin to judge (the
+   20-close trigger can fire before 2026-12-27), extending observation is a
+   valid outcome — no structure changes on thin evidence.
+2. If a structure change is justified: write the **T8b evidence-bar spec**
+   (due at this review) and get z.ai's review of any spec before implementing.
+3. Implement on a branch, open a PR; **the operator merges only on explicit
+   instruction**. `.github/workflows/*` changes are actioned by the operator
+   personally — deliver full file contents in chat, never push them.
+4. Record the verdict as a new dated doc in `docs/`.
+
+### Data-access gotchas
+
+- PnL/equity: read `localdata/daily/YYYY-MM-DD.md` via the GitHub contents
+  API (base64). `localdata/ledger.csv` does not exist.
+- `localdata/status.csv` is >1 MB — the contents API returns empty; fetch the
+  blob by SHA and check `.content` length before base64-decoding.
+- `gh run view --log` / `gh run download` are blocked (Azure redirect);
+  accept runs via state/data diffs, not log lines.
+- `breakwater.db` is gitignored; never rely on it.
+- Research cadence is an external cron-job.org schedule — a missing fire is an
+  external issue, not a repo bug.
