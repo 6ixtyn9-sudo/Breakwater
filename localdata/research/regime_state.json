@@ -1,19 +1,19 @@
 {
-  "as_of": "2026-12-16T18:01:25Z",
-  "bear": 9,
+  "as_of": "2026-12-16T19:01:16Z",
+  "bear": 8,
   "breadth": {
-    "bear": 0.5625,
-    "bull": 0.25,
-    "neutral": 0.1875
+    "bear": 0.4706,
+    "bull": 0.2353,
+    "neutral": 0.2941
   },
   "bull": 4,
-  "confirmed_bear": true,
+  "confirmed_bear": false,
   "confirmed_bull": false,
-  "consecutive_bear": 43,
+  "consecutive_bear": 0,
   "consecutive_bull": 0,
-  "flip": true,
+  "flip": false,
   "flipped_from": "bear",
-  "label": "bear",
-  "neutral": 3,
+  "label": "neutral",
+  "neutral": 5,
   "schema": "breakwater.regime_shift.v1"
 }
