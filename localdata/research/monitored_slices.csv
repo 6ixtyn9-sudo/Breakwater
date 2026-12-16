@@ -1,5 +1,5 @@
 slice_id,kind,feature,state,side,status,validated_at,last_signal_bar,paper_trades,paper_wins,paper_losses,paper_pnl_zar,cooldown_until,fail_streak,mean_ret_costadj,n,p_value,horizon_bars,stop_atr_mult,source,hostile_unproven,edge_is_directional_net,n_green,green_frac
-feat_rsi_21:0:SHORT:h15,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-16T00:31:27.272384+00:00,,5,3,2,3.3536,,,0.005601,9080,0.876114,15,3.500,validated_walk_forward,False,True,15,0.417
+feat_rsi_21:0:SHORT:h15,PERP,feat_rsi_21,0,SHORT,monitored,2026-12-16T00:31:27.272384+00:00,1797400800,6,4,2,5.7584,,,0.005601,9080,0.876114,15,3.500,validated_walk_forward,False,True,15,0.417
 feat_ret_10:0:SHORT:h12,PERP,feat_ret_10,0,SHORT,monitored,2026-12-16T00:31:27.272384+00:00,,0,0,0,0,,,0.004859,10005,0.886958,12,3.500,validated_walk_forward,False,True,11,0.314
 feat_funding_cum_24:1:SHORT:h15,PERP,feat_funding_cum_24,1,SHORT,monitored,2026-12-16T00:31:27.272384+00:00,,0,0,0,0,,,0.006014,9598,0.042244,15,3.500,validated_walk_forward,False,True,18,0.500
 feat_buy_vol_ratio:1:SHORT:h20,PERP,feat_buy_vol_ratio,1,SHORT,monitored,2026-12-16T00:31:27.272384+00:00,,0,0,0,0,,,0.005974,10168,0.605864,20,3.500,validated_walk_forward,False,True,17,0.486
