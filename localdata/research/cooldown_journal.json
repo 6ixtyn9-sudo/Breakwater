@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:IGV",
-    "pnl_zar": "-0.7917",
-    "reason": "slice_gap",
-    "signal_id": "e19b15a48770ddf9",
-    "slice_id": "hip3_para_equity_c0:feat_trend_strength_20:1:SHORT:h20",
-    "stopped_at": "2026-09-23T11:00:29+00:00"
-  },
-  {
     "pair": "PARA:AVGO",
     "pnl_zar": "0.2831",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "ddfc8c5bb855c715",
     "slice_id": "feat_trend_neutral:0:SHORT:h24",
     "stopped_at": "2026-12-17T11:01:23+00:00"
+  },
+  {
+    "pair": "WLDUSDC",
+    "pnl_zar": "-12.9686",
+    "reason": "stop",
+    "signal_id": "18c0f10176e502f8",
+    "slice_id": "feat_kc_width:2:SHORT:h24",
+    "stopped_at": "2026-12-17T15:01:27+00:00"
   }
 ]
