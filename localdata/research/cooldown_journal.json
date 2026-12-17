@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:CIFR",
-    "pnl_zar": "-10.1074",
-    "reason": "stop",
-    "signal_id": "641444ad0ae1fb25",
-    "slice_id": "hip3_para_equity_c0:feat_vol_trend:2:SHORT:h20",
-    "stopped_at": "2026-09-22T04:00:26+00:00"
-  },
-  {
     "pair": "PARA:COHR",
     "pnl_zar": "4.8655",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "20579c196eca3e98",
     "slice_id": "hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h16",
     "stopped_at": "2026-12-17T06:01:12+00:00"
+  },
+  {
+    "pair": "XYZ:ASML",
+    "pnl_zar": "-3.1853",
+    "reason": "stop",
+    "signal_id": "c43fea58797b08ad",
+    "slice_id": "hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h16",
+    "stopped_at": "2026-12-17T09:01:20+00:00"
   }
 ]
