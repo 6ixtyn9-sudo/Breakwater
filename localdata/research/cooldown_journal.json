@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:CRDO",
-    "pnl_zar": "-3.7769",
-    "reason": "stop",
-    "signal_id": "4f2a52c55caab2ad",
-    "slice_id": "hip3_para_equity_c0:feat_vol_regime:2:SHORT:h11",
-    "stopped_at": "2026-09-22T01:00:31+00:00"
-  },
-  {
     "pair": "PARA:CIFR",
     "pnl_zar": "-10.1074",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "8ee5ff9c44fdb1a5",
     "slice_id": "hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h16",
     "stopped_at": "2026-12-17T00:01:15+00:00"
+  },
+  {
+    "pair": "XYZ:AMAT",
+    "pnl_zar": "-3.6914",
+    "reason": "stop",
+    "signal_id": "20579c196eca3e98",
+    "slice_id": "hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h16",
+    "stopped_at": "2026-12-17T06:01:12+00:00"
   }
 ]
