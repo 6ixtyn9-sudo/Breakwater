@@ -1,21 +1,5 @@
 [
   {
-    "pair": "SOLUSDC",
-    "pnl_zar": "2.6035",
-    "reason": "slice_gap",
-    "signal_id": "f3eb1b67b6619fb0",
-    "slice_id": "feat_hour_utc:0:LONG:h24",
-    "stopped_at": "2026-09-20T20:00:26+00:00"
-  },
-  {
-    "pair": "PARA:AVGO",
-    "pnl_zar": "-7.1256",
-    "reason": "stop",
-    "signal_id": "3639dbde09614a13",
-    "slice_id": "hip3_para_equity_c0:feat_vol_trend:2:SHORT:h20",
-    "stopped_at": "2026-09-22T01:00:31+00:00"
-  },
-  {
     "pair": "PARA:CRDO",
     "pnl_zar": "-3.7769",
     "reason": "stop",
@@ -1598,5 +1582,21 @@
     "signal_id": "d9492cedd59d9158",
     "slice_id": "hip3_para_equity_c0:feat_ret_autocorr:2:SHORT:h13",
     "stopped_at": "2026-12-15T16:01:17+00:00"
+  },
+  {
+    "pair": "LITUSDC",
+    "pnl_zar": "-12.8157",
+    "reason": "stop",
+    "signal_id": "1e68df621e1b6e7b",
+    "slice_id": "feat_squeeze:2:SHORT:h24",
+    "stopped_at": "2026-12-17T00:01:15+00:00"
+  },
+  {
+    "pair": "XYZ:ARM",
+    "pnl_zar": "-5.1442",
+    "reason": "stop",
+    "signal_id": "8ee5ff9c44fdb1a5",
+    "slice_id": "hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h16",
+    "stopped_at": "2026-12-17T00:01:15+00:00"
   }
 ]
