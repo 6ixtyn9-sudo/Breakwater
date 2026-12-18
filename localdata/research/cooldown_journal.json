@@ -1,13 +1,5 @@
 [
   {
-    "pair": "BNBUSDC",
-    "pnl_zar": "-2.6210",
-    "reason": "stop",
-    "signal_id": "1d7144eebe2ab305",
-    "slice_id": "feat_cci_20:2:LONG:h15",
-    "stopped_at": "2026-09-23T15:00:33+00:00"
-  },
-  {
     "pair": "HYPEUSDC",
     "pnl_zar": "-4.2440",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "1eb4f8ddd38e41b6",
     "slice_id": "hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h13",
     "stopped_at": "2026-12-18T10:01:25+00:00"
+  },
+  {
+    "pair": "LITUSDC",
+    "pnl_zar": "-4.8411",
+    "reason": "stop",
+    "signal_id": "638fb05457b7d7c4",
+    "slice_id": "feat_oi_ret_div@oi_hi:0:SHORT:h24",
+    "stopped_at": "2026-12-18T23:01:28+00:00"
   }
 ]
