@@ -1,19 +1,19 @@
 {
-  "as_of": "2026-12-19T03:01:15Z",
+  "as_of": "2026-12-19T04:01:22Z",
   "bear": 0,
   "breadth": {
     "bear": 0.0,
-    "bull": 0.6667,
-    "neutral": 0.3333
+    "bull": 0.8,
+    "neutral": 0.2
   },
-  "bull": 10,
+  "bull": 12,
   "confirmed_bear": false,
   "confirmed_bull": true,
   "consecutive_bear": 0,
-  "consecutive_bull": 11,
+  "consecutive_bull": 12,
   "flip": true,
   "flipped_from": "bull",
   "label": "bull",
-  "neutral": 5,
+  "neutral": 3,
   "schema": "breakwater.regime_shift.v1"
 }
