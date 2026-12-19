@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-19 04:38 UTC
+# Breakwater daily print — 2026-12-19 05:03 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -21,7 +21,7 @@
 - Equity: **2389.36 ZAR** (seed 2000) | lifetime: **+389.36 ZAR** | closed: 760
 - All-fills sizing equity: **2440.45 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 2 closed, **-10.53 ZAR**
-- 7d: **-41.84 ZAR** | 30d: **+5.25 ZAR**
+- 7d: **-37.30 ZAR** | 30d: **+5.30 ZAR**
 
 ## 2b. Claimed vs realised
 
@@ -50,7 +50,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ### NATIVE
 
-- Closed: 702 | wins: 356 | win%: 50.7 | P&L: **+432.58 ZAR** | today: -10.53 | 7d: -43.11 | 30d: +3.98
+- Closed: 702 | wins: 356 | win%: 50.7 | P&L: **+432.58 ZAR** | today: -10.53 | 7d: -38.58 | 30d: +4.03
 - By exit: target +516.3, trail_stop +456.6, horizon +100.9, max_bars +2.8, regime_shift -11.9, stop -632.1
 - By entry regime (n/pnl): bull 138/+218.1, neutral 304/+191.8, bear 260/+22.7
 - Top slices: feat_close_pos_ma:1:LONG:h24 37n/32w +283.35; feat_close_pos_ma:2:LONG:h12 29n/19w +121.93; feat_adx_14:1:SHORT:h20 5n/4w +51.31; feat_trend_neutral:0:SHORT:h24 9n/8w +28.47; feat_ret_autocorr:2:SHORT:h20 5n/4w +26.89
@@ -71,7 +71,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 1 open, stop-risk **6.13 ZAR**
-  - ETHUSDC SELL ntl=113 risk=6.13 bars=5 stop=1602.1000000000000430 peak=1574.1
+  - ETHUSDC SELL ntl=113 risk=6.13 bars=6 stop=1602.1000000000000430 peak=1574.1
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -99,6 +99,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `feat_oi_ret_div@oi_hi:0:SHORT:h20` edge=0.0042 n=2720 p=0.5350 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `feat_oi_chg_24@oi_hi:0:SHORT:h20` edge=0.0021 n=2254 p=0.2811 src=validated_walk_forward unproven=False paper=0n/+0.00
 - HIP-3 top (by paper P&L):
+  - `hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h13` edge=0.0047 n=7065 p=0.2108 src=validated_walk_forward unproven=False paper=3n/+2.96
   - `hip3_io_equity_c0:feat_trend_strength_20:2:SHORT:h12` edge=0.0010 n=881 p=0.8294 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_trend_neutral:2:LONG:h16` edge=0.0014 n=716 p=0.8935 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_range_pos_50:1:LONG:h24` edge=0.0035 n=680 p=0.5652 src=validated_walk_forward unproven=False paper=0n/+0.00
@@ -106,7 +107,6 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `hip3_xyz_commodity_c0:feat_donchian_width_20:0:SHORT:h15` edge=0.0033 n=1372 p=0.0000 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_kc_width:2:SHORT:h15` edge=0.0024 n=1259 p=0.7388 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_atr_ratio:2:SHORT:h15` edge=0.0021 n=1212 p=0.2138 src=validated_walk_forward unproven=False paper=0n/+0.00
-  - `hip3_xyz_commodity_c0:feat_bb_squeeze_20:0:SHORT:h15` edge=0.0021 n=1366 p=0.0012 src=validated_walk_forward unproven=False paper=0n/+0.00
 
 ## 7. HIP-3 live gate
 
@@ -142,13 +142,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **bull** | breadth bear=0.0 bull=0.8 neutral=0.2 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **True** | flip: **True** | flipped_from: bull | consecutive_bear: 0 / bull 13
-- as_of: 2026-12-19T04:35:37Z
+- as_of: 2026-12-19T05:01:10Z
 - Defensive gate: ON (wrong-direction entries blocked & opposite exits armed)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 207 | observations: 696 | armable: **0**
+- candidates: 1120 | eligible: 207 | observations: 720 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=101.8b n=1080 breadth=7 validated=False prov=False armable=False (not_confirmed_bear)
   - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=88.5b n=2443 breadth=11 validated=True prov=False armable=False (not_confirmed_bear)
@@ -278,13 +278,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-19T04:05:15: errors=2 signals=96 regime_blocked=1176
+- Latest scan 2026-12-19T05:03:11: errors=1 signals=96 regime_blocked=1271
 - this cycle: closed=0 new_signals=96 skipped=95 slot_full=0 slice_full=0 pair_held=1
-- Action funnel: regime_blocked=1176 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=1 | cluster_cap=0 | family_vetoed=84 | slot_full=0 | skipped=95
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 84, "lane_gate_blocked": 0, "pair_held": 1, "regime_blocked": 1176, "skipped": 95, "slice_full": 0, "slot_full": 0})
+- Action funnel: regime_blocked=1271 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=1 | cluster_cap=0 | family_vetoed=84 | slot_full=0 | skipped=95
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 84, "lane_gate_blocked": 0, "pair_held": 1, "regime_blocked": 1271, "skipped": 95, "slice_full": 0, "slot_full": 0})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=38 blocks=68
 - aggregate_risk: ok open=6.1275 cap=170.8313 used=0.0375 remaining=164.4206 replayed=1 no_new_bars=0
-- pair_errors: [{"error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info", "pair": "XYZ:GEV"}, {"error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info", "pair": "XYZ:RDDT"}]
+- pair_errors: [{"error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info", "pair": "XYZ:NBIS"}]
 
 ---
 _Generated by scripts/daily_print.py. Read-only. Trades are paper observation only._
