@@ -4,136 +4,40 @@
     "actual_exit_price": "",
     "actual_exit_reason": "",
     "actual_pnl_zar": "",
-    "entry_price": "44689.0",
-    "fee_bps": "9",
-    "horizon_bars": 20,
-    "initial_stop_price": "46379.250000000000040",
-    "kind": "PERP",
-    "last_processed_bar_start": "2026-12-19T00:00:00+00:00",
-    "missing_bars": 0,
-    "notional_zar": "123.19642500",
-    "pair": "BTCUSDC",
-    "peak_price": "46374.0",
-    "policies": {
-      "no_target_trail_1r": {
-        "active": true,
-        "bars_held": 16,
-        "stop_price": "46379.250000000000040"
-      },
-      "no_target_trail_2r": {
-        "active": true,
-        "bars_held": 16,
-        "stop_price": "46379.250000000000040"
-      },
-      "target_2r_trail_1r": {
-        "active": true,
-        "bars_held": 16,
-        "stop_price": "46379.250000000000040"
-      },
-      "target_3r_trail_1r": {
-        "active": true,
-        "bars_held": 16,
-        "stop_price": "46379.250000000000040"
-      },
-      "target_4r_trail_1r": {
-        "active": true,
-        "bars_held": 16,
-        "stop_price": "46379.250000000000040"
-      }
-    },
-    "side": "SELL",
-    "signal_id": "9695c3464a9886ca",
-    "slice_id": "feat_realized_vol_20:2:SHORT:h20",
-    "tracked_at": "2026-12-18T09:01:22+00:00",
-    "trough_price": "43804.0"
-  },
-  {
-    "actual_exit_bar_start": "",
-    "actual_exit_price": "",
-    "actual_exit_reason": "",
-    "actual_pnl_zar": "",
-    "entry_price": "0.047577",
-    "fee_bps": "9",
-    "horizon_bars": 20,
-    "initial_stop_price": "0.04961649999999999960",
-    "kind": "PERP",
-    "last_processed_bar_start": "2026-12-19T00:00:00+00:00",
-    "missing_bars": 0,
-    "notional_zar": "122.79109500",
-    "pair": "DOGEUSDC",
-    "peak_price": "0.04896",
-    "policies": {
-      "no_target_trail_1r": {
-        "active": true,
-        "bars_held": 3,
-        "stop_price": "0.04961649999999999960"
-      },
-      "no_target_trail_2r": {
-        "active": true,
-        "bars_held": 3,
-        "stop_price": "0.04961649999999999960"
-      },
-      "target_2r_trail_1r": {
-        "active": true,
-        "bars_held": 3,
-        "stop_price": "0.04961649999999999960"
-      },
-      "target_3r_trail_1r": {
-        "active": true,
-        "bars_held": 3,
-        "stop_price": "0.04961649999999999960"
-      },
-      "target_4r_trail_1r": {
-        "active": true,
-        "bars_held": 3,
-        "stop_price": "0.04961649999999999960"
-      }
-    },
-    "side": "SELL",
-    "signal_id": "5600129ace109d37",
-    "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
-    "tracked_at": "2026-12-18T22:01:20+00:00",
-    "trough_price": "0.047577"
-  },
-  {
-    "actual_exit_bar_start": "",
-    "actual_exit_price": "",
-    "actual_exit_reason": "",
-    "actual_pnl_zar": "",
     "entry_price": "1519.9",
     "fee_bps": "9",
     "horizon_bars": 20,
     "initial_stop_price": "1602.1000000000000430",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-19T00:00:00+00:00",
+    "last_processed_bar_start": "2026-12-19T01:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "113.2982274306568750386401518",
     "pair": "ETHUSDC",
-    "peak_price": "1566.0",
+    "peak_price": "1574.1",
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "1602.1000000000000430"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "1602.1000000000000430"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "1602.1000000000000430"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "1602.1000000000000430"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "1602.1000000000000430"
       }
     },

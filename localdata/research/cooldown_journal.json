@@ -1,21 +1,5 @@
 [
   {
-    "pair": "HYPEUSDC",
-    "pnl_zar": "-4.2440",
-    "reason": "stop",
-    "signal_id": "cb9e6e935aad9547",
-    "slice_id": "feat_vol_sma_ratio:0:LONG:h24",
-    "stopped_at": "2026-09-23T15:00:33+00:00"
-  },
-  {
-    "pair": "BTCUSDC",
-    "pnl_zar": "-2.3600",
-    "reason": "stop",
-    "signal_id": "75a3f9cdddf53947",
-    "slice_id": "feat_buy_vol_ratio:2:LONG:h24",
-    "stopped_at": "2026-09-23T15:00:33+00:00"
-  },
-  {
     "pair": "ETHUSDC",
     "pnl_zar": "-3.1381",
     "reason": "stop",
@@ -1598,5 +1582,21 @@
     "signal_id": "638fb05457b7d7c4",
     "slice_id": "feat_oi_ret_div@oi_hi:0:SHORT:h24",
     "stopped_at": "2026-12-18T23:01:28+00:00"
+  },
+  {
+    "pair": "BTCUSDC",
+    "pnl_zar": "-4.9644",
+    "reason": "stop",
+    "signal_id": "9695c3464a9886ca",
+    "slice_id": "feat_realized_vol_20:2:SHORT:h20",
+    "stopped_at": "2026-12-19T02:01:21+00:00"
+  },
+  {
+    "pair": "DOGEUSDC",
+    "pnl_zar": "-5.5688",
+    "reason": "stop",
+    "signal_id": "5600129ace109d37",
+    "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
+    "stopped_at": "2026-12-19T02:01:21+00:00"
   }
 ]
