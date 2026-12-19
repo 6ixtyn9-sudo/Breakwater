@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-19 09:03 UTC
+# Breakwater daily print — 2026-12-19 09:35 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-19T08:35:38) | Mode: **readonly** | VALR equity: **356.34 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-19T09:35:34) | Mode: **readonly** | VALR equity: **355.38 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -99,7 +99,6 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `feat_oi_ret_div@oi_hi:0:SHORT:h20` edge=0.0042 n=2720 p=0.5350 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `feat_oi_chg_24@oi_hi:0:SHORT:h20` edge=0.0021 n=2254 p=0.2811 src=validated_walk_forward unproven=False paper=0n/+0.00
 - HIP-3 top (by paper P&L):
-  - `hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h13` edge=0.0047 n=7065 p=0.2108 src=validated_walk_forward unproven=False paper=3n/+2.96
   - `hip3_io_equity_c0:feat_trend_strength_20:2:SHORT:h12` edge=0.0010 n=881 p=0.8294 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_trend_neutral:2:LONG:h16` edge=0.0014 n=716 p=0.8935 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_range_pos_50:1:LONG:h24` edge=0.0035 n=680 p=0.5652 src=validated_walk_forward unproven=False paper=0n/+0.00
@@ -107,6 +106,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `hip3_xyz_commodity_c0:feat_donchian_width_20:0:SHORT:h15` edge=0.0033 n=1372 p=0.0000 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_kc_width:2:SHORT:h15` edge=0.0024 n=1259 p=0.7388 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_atr_ratio:2:SHORT:h15` edge=0.0021 n=1212 p=0.2138 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `hip3_xyz_commodity_c0:feat_bb_squeeze_20:0:SHORT:h15` edge=0.0021 n=1366 p=0.0012 src=validated_walk_forward unproven=False paper=0n/+0.00
 
 ## 7. HIP-3 live gate
 
