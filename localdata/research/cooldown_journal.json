@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:CRDO",
-    "pnl_zar": "1.2502",
-    "reason": "slice_gap",
-    "signal_id": "6b17a09cab6cb8fe",
-    "slice_id": "hip3_para_equity_c0:feat_trend_strength_20:1:SHORT:h20",
-    "stopped_at": "2026-09-24T07:00:35+00:00"
-  },
-  {
     "pair": "PARA:COHR",
     "pnl_zar": "-9.2450",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "94a6b9e26b0bfd22",
     "slice_id": "hip3_para_equity_c0:feat_range_pos_20:1:LONG:h18",
     "stopped_at": "2026-12-22T09:01:22+00:00"
+  },
+  {
+    "pair": "DOGEUSDC",
+    "pnl_zar": "-4.4753",
+    "reason": "stop",
+    "signal_id": "b8544ae170255c0b",
+    "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h24",
+    "stopped_at": "2026-12-22T21:01:17+00:00"
   }
 ]
