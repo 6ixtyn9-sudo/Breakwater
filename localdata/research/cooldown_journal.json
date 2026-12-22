@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:CIFR",
-    "pnl_zar": "12.1173",
-    "reason": "slice_gap",
-    "signal_id": "fa8ffc4545b69677",
-    "slice_id": "hip3_para_equity_c0:feat_trend_strength_20:1:SHORT:h20",
-    "stopped_at": "2026-09-24T07:00:35+00:00"
-  },
-  {
     "pair": "PARA:CRDO",
     "pnl_zar": "1.2502",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "d0234b7fc9e07a4b",
     "slice_id": "hip3_io_equity_c0:feat_vwap_upper_dist:2:LONG:h22",
     "stopped_at": "2026-12-22T07:01:17+00:00"
+  },
+  {
+    "pair": "PARA:AVGO",
+    "pnl_zar": "-2.4971",
+    "reason": "stop",
+    "signal_id": "94a6b9e26b0bfd22",
+    "slice_id": "hip3_para_equity_c0:feat_range_pos_20:1:LONG:h18",
+    "stopped_at": "2026-12-22T09:01:22+00:00"
   }
 ]
