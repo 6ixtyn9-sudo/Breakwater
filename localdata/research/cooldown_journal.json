@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:COHR",
-    "pnl_zar": "-9.2450",
-    "reason": "stop",
-    "signal_id": "6efbd0a7e8e01c50",
-    "slice_id": "hip3_para_equity_c0:feat_trend_strength_20:1:SHORT:h20",
-    "stopped_at": "2026-09-25T17:00:36+00:00"
-  },
-  {
     "pair": "PARA:GLW",
     "pnl_zar": "3.0561",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "b8544ae170255c0b",
     "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h24",
     "stopped_at": "2026-12-22T21:01:17+00:00"
+  },
+  {
+    "pair": "DOGEUSDC",
+    "pnl_zar": "-5.6151",
+    "reason": "stop",
+    "signal_id": "954894cf7dc8ce7e",
+    "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h24",
+    "stopped_at": "2026-12-22T23:01:16+00:00"
   }
 ]
