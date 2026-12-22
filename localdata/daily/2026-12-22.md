@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-22 02:05 UTC
+# Breakwater daily print — 2026-12-22 02:39 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-22T00:35:33) | Mode: **readonly** | VALR equity: **341.50 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-22T02:35:37) | Mode: **readonly** | VALR equity: **340.77 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -71,15 +71,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 4 open, stop-risk **6.99 ZAR**
-  - BTCUSDC SELL ntl=122 risk=3.62 bars=8 stop=46508.249999999999960 peak=45468.0
-  - DOGEUSDC SELL ntl=122 risk=3.37 bars=9 stop=0.04914349999999999505 peak=0.048017
-  - TAOUSDC SELL ntl=122 risk=0.00 bars=34 stop=169.499999999999984550 peak=176.01
-  - XRPUSDC SELL ntl=122 risk=0.00 bars=29 stop=0.76598250000000001850 peak=0.79017
+  - BTCUSDC SELL ntl=122 risk=3.62 bars=10 stop=46508.249999999999960 peak=45468.0
+  - DOGEUSDC SELL ntl=122 risk=3.37 bars=11 stop=0.04914349999999999505 peak=0.048017
+  - TAOUSDC SELL ntl=122 risk=0.00 bars=36 stop=169.499999999999984550 peak=176.01
+  - XRPUSDC SELL ntl=122 risk=0.00 bars=31 stop=0.76598250000000001850 peak=0.79017
 
 - **HIP3**: 3 open, stop-risk **13.76 ZAR** | L3/S0
-  - IO:IONQ BUY ntl=122 risk=6.11 bars=9 stop=34.79125000000000010 peak=36.808
-  - IO:GPRO BUY ntl=122 risk=5.44 bars=8 stop=0.4621674999999999945 peak=0.49049
-  - PARA:AVGO BUY ntl=122 risk=2.21 bars=9 stop=386.5224999999999710 peak=399.04
+  - IO:IONQ BUY ntl=122 risk=6.11 bars=11 stop=34.79125000000000010 peak=36.808
+  - IO:GPRO BUY ntl=122 risk=5.44 bars=11 stop=0.4621674999999999945 peak=0.49049
+  - PARA:AVGO BUY ntl=122 risk=2.21 bars=10 stop=386.5224999999999710 peak=399.04
 
 - HIP3 breaker: OK (cum -0.59R / peak +1.90R since 2026-12-13T08:01:11)
 ## 5. Aggregate risk leash
@@ -88,9 +88,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **20.75 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **20.75 / 171.20 ZAR | 13.4% | ok**
 - Remaining: 148.3091 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 89, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 89}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 2, "signals": 83, "sizing_invalid": 0, "skipped": 34, "slice_full": 0, "slot_full": 47}}
+- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 80, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 80}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 3, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 3}}
 - Highest-risk: **IO:IONQ** 6.1142 ZAR
-- positions without bars: 1 | replayed: 7 | invalid: 0
+- positions without bars: 1 | replayed: 8 | invalid: 0
 
 ## 6. Monitored books
 
@@ -146,22 +146,22 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.1765 bull=0.0588 neutral=0.7647 | symbols=17
+- Label: **neutral** | breadth bear=0.1765 bull=0.0 neutral=0.8235 | symbols=17
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-22T00:01:17Z
+- as_of: 2026-12-22T02:35:38Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 103 | observations: 525 | armable: **0**
+- candidates: 1120 | eligible: 120 | observations: 581 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
-  - `feat_gap_fill_ratio:2:SHORT:h24` edge=91.7b n=385 breadth=3 validated=False prov=False armable=False (regime_confounded)
-  - `feat_gap_fill_ratio:2:SHORT:h15` edge=90.4b n=252 breadth=1 validated=False prov=False armable=False (too_few_symbols)
-  - `feat_gap_fill_ratio:2:SHORT:h12` edge=80.8b n=397 breadth=3 validated=False prov=False armable=False (too_few_symbols)
-  - `feat_gap_fill_ratio:2:SHORT:h20` edge=77.2b n=387 breadth=3 validated=False prov=False armable=False (regime_confounded)
-  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=76.3b n=1621 breadth=10 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_premium@oi_mid:2:SHORT:h24` edge=75.9b n=3266 breadth=13 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_gap_fill_ratio:2:SHORT:h24` edge=152.0b n=260 breadth=2 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_gap_fill_ratio:2:SHORT:h20` edge=148.5b n=263 breadth=2 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_gap_fill_ratio:2:SHORT:h15` edge=112.8b n=264 breadth=2 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=87.5b n=1605 breadth=10 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_gap_fill_ratio:2:SHORT:h12` edge=84.7b n=265 breadth=2 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=84.0b n=2673 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
 - HIP-3 short evidence: discovered=29832 validated=29832 passing=480 eligible=483 best=171.4b best_fail=temporal_pass,breadth_ok
 
 ## 12. Green gate
@@ -285,13 +285,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-22T00:04:12: errors=0 signals=172 regime_blocked=1189
-- this cycle: closed=0 new_signals=172 skipped=34 slot_full=136 slice_full=0 pair_held=2
-- Action funnel: regime_blocked=1189 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=2 | cluster_cap=0 | family_vetoed=4 | slot_full=136 | skipped=34
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 4, "lane_gate_blocked": 0, "pair_held": 2, "regime_blocked": 1189, "skipped": 34, "slice_full": 0, "slot_full": 136})
+- Latest scan 2026-12-22T02:04:50: errors=1 signals=83 regime_blocked=1195
+- this cycle: closed=0 new_signals=83 skipped=0 slot_full=83 slice_full=0 pair_held=0
+- Action funnel: regime_blocked=1195 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=83 | skipped=0
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 1195, "skipped": 0, "slice_full": 0, "slot_full": 83})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=39 blocks=68
-- aggregate_risk: ok open=20.7525 cap=171.1982 used=0.1337 remaining=148.3091 replayed=7 no_new_bars=1
-- pair_errors: []
+- aggregate_risk: ok open=20.7525 cap=171.1982 used=0.1337 remaining=148.3091 replayed=8 no_new_bars=1
+- pair_errors: [{"error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.hyperliquid.xyz/info", "pair": "XYZ:MAGS"}]
 
 ---
 _Generated by scripts/daily_print.py. Read-only. Trades are paper observation only._
