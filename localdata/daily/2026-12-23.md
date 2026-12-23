@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-23 14:33 UTC
+# Breakwater daily print — 2026-12-23 14:40 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -6,7 +6,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-23T12:35:44) | Mode: **readonly** | VALR equity: **344.74 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-23T14:35:55) | Mode: **readonly** | VALR equity: **339.45 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -66,7 +66,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 1 open, stop-risk **4.52 ZAR**
-  - XRPUSDC SELL ntl=122 risk=4.52 bars=0 stop=0.7937274999999999710 peak=0.76538
+  - XRPUSDC SELL ntl=122 risk=4.52 bars=2 stop=0.7937274999999999710 peak=0.76958
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -77,9 +77,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **4.52 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **4.52 / 170.79 ZAR | 2.8% | ok**
 - Remaining: 165.9650 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 1, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 80, "sizing_invalid": 0, "skipped": 79, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 1, "pair_held": 6, "signals": 90, "sizing_invalid": 0, "skipped": 83, "slice_full": 0, "slot_full": 0}}
+- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 1, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 96, "sizing_invalid": 0, "skipped": 95, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 11, "signals": 77, "sizing_invalid": 0, "skipped": 66, "slice_full": 0, "slot_full": 0}}
 - Highest-risk: **XRPUSDC** 4.5182 ZAR
-- positions without bars: 0 | replayed: 0 | invalid: 0
+- positions without bars: 0 | replayed: 1 | invalid: 0
 
 ## 6. Monitored books
 
@@ -135,22 +135,22 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **bull** | breadth bear=0.0667 bull=0.6 neutral=0.3333 | symbols=15
-- confirmed_bear: **False** | confirmed_bull: **True** | flip: **True** | flipped_from: bull | consecutive_bear: 0 / bull 3
-- as_of: 2026-12-23T12:01:25Z
+- Label: **bull** | breadth bear=0.2 bull=0.5333 neutral=0.2667 | symbols=15
+- confirmed_bear: **False** | confirmed_bull: **True** | flip: **True** | flipped_from: bull | consecutive_bear: 0 / bull 6
+- as_of: 2026-12-23T14:35:55Z
 - Defensive gate: ON (wrong-direction entries blocked & opposite exits armed)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 105 | observations: 551 | armable: **0**
+- candidates: 1124 | eligible: 81 | observations: 553 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
-  - `feat_gap_fill_ratio:2:SHORT:h20` edge=79.9b n=284 breadth=3 validated=False prov=False armable=False (too_few_symbols)
-  - `feat_gap_fill_ratio:2:SHORT:h24` edge=77.7b n=283 breadth=3 validated=False prov=False armable=False (too_few_symbols)
-  - `feat_atr_ratio:2:SHORT:h24` edge=73.7b n=9053 breadth=40 validated=False prov=False armable=False (not_confirmed_bear)
-  - `feat_atr_ratio:2:SHORT:h20` edge=70.5b n=9064 breadth=40 validated=False prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=69.9b n=3097 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_cum_24@oi_mid:2:SHORT:h20` edge=64.7b n=3145 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_gap_fill_ratio:2:SHORT:h24` edge=97.2b n=270 breadth=3 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_gap_fill_ratio:2:SHORT:h20` edge=92.1b n=271 breadth=3 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_gap_fill_ratio:2:SHORT:h15` edge=81.4b n=258 breadth=2 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=69.0b n=3124 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_gap_fill_ratio:2:SHORT:h12` edge=68.1b n=271 breadth=3 validated=False prov=False armable=False (too_few_symbols)
+  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=66.7b n=1888 breadth=9 validated=False prov=False armable=False (not_confirmed_bear)
 - HIP-3 short evidence: discovered=29856 validated=29856 passing=233 eligible=545 best=208.9b best_fail=temporal_pass,breadth_ok
 
 ## 12. Green gate
@@ -273,12 +273,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-23T12:04:22: errors=0 signals=170 regime_blocked=1509
-- this cycle: closed=0 new_signals=170 skipped=163 slot_full=0 slice_full=0 pair_held=6
-- Action funnel: regime_blocked=1509 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=6 | cluster_cap=0 | family_vetoed=94 | slot_full=0 | skipped=163
-- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 94, "lane_gate_blocked": 0, "pair_held": 6, "regime_blocked": 1509, "skipped": 163, "slice_full": 0, "slot_full": 0})
+- Latest scan 2026-12-23T14:04:47: errors=0 signals=173 regime_blocked=1481
+- this cycle: closed=0 new_signals=173 skipped=162 slot_full=0 slice_full=0 pair_held=11
+- Action funnel: regime_blocked=1481 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=11 | cluster_cap=0 | family_vetoed=100 | slot_full=0 | skipped=162
+- **NO ACTION:** dominant blocker = `regime_blocked` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 100, "lane_gate_blocked": 0, "pair_held": 11, "regime_blocked": 1481, "skipped": 162, "slice_full": 0, "slot_full": 0})
 - green_gate: native_green=False hip3_green=False frozen=hip3,native islands=39 blocks=68
-- aggregate_risk: ok open=0.0000 cap=170.7882 used=0.0282 remaining=165.9650 replayed=0 no_new_bars=0
+- aggregate_risk: ok open=4.5182 cap=170.7882 used=0.0282 remaining=165.9650 replayed=1 no_new_bars=0
 - pair_errors: []
 
 ---
