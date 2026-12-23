@@ -1,10 +1,10 @@
 slice_id,kind,feature,state,side,status,validated_at,last_signal_bar,paper_trades,paper_wins,paper_losses,paper_pnl_zar,cooldown_until,fail_streak,mean_ret_costadj,n,p_value,horizon_bars,stop_atr_mult,source,hostile_unproven,edge_is_directional_net,n_green,green_frac
 feat_atr_ratio:2:SHORT:h15,PERP,feat_atr_ratio,2,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.004649,8458,0.251889,15,3.500,validated_walk_forward,False,True,17,0.472
-feat_squeeze:2:SHORT:h24,PERP,feat_squeeze,2,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,6,4,2,15.3811,,,0.002312,11406,0.570470,24,3.500,validated_walk_forward,False,True,19,0.500
-feat_range_pos_20:0:SHORT:h20,PERP,feat_range_pos_20,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.002738,9450,0.933803,20,3.500,validated_walk_forward,False,True,11,0.297
+feat_squeeze:2:SHORT:h24,PERP,feat_squeeze,2,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,7,4,3,2.5654,,,0.002312,11406,0.570470,24,3.500,validated_walk_forward,False,True,19,0.500
+feat_range_pos_20:0:SHORT:h20,PERP,feat_range_pos_20,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,2,2,0,13.8720,,,0.002738,9450,0.933803,20,3.500,validated_walk_forward,False,True,11,0.297
 feat_ext_strength:0:SHORT:h12,PERP,feat_ext_strength,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.002078,9843,0.707702,12,3.500,validated_walk_forward,False,True,9,0.231
 feat_stoch_d_14:0:SHORT:h20,PERP,feat_stoch_d_14,0,SHORT,decayed,2026-12-23T00:33:38.514659+00:00,,3,1,2,-4.7581,,,0.002706,9374,0.903731,20,3.500,validated_walk_forward,False,True,10,0.270
-feat_stoch_k_14:0:SHORT:h20,PERP,feat_stoch_k_14,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.002593,9516,0.974759,20,3.500,validated_walk_forward,False,True,12,0.324
+feat_stoch_k_14:0:SHORT:h20,PERP,feat_stoch_k_14,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,1,0,1,-2.6107,,,0.002593,9516,0.974759,20,3.500,validated_walk_forward,False,True,12,0.324
 feat_close_pos_ma:0:SHORT:h15,PERP,feat_close_pos_ma,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.002782,11133,0.812127,15,3.500,validated_walk_forward,False,True,17,0.436
 feat_vol_breakout:0:SHORT:h12,PERP,feat_vol_breakout,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.001097,9747,0.832252,12,3.500,validated_walk_forward,False,True,12,0.308
 feat_williams_r_14:2:SHORT:h20,PERP,feat_williams_r_14,2,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.002595,9530,0.959807,20,3.500,validated_walk_forward,False,True,12,0.324
@@ -44,7 +44,7 @@ feat_realized_vol_20:2:SHORT:h20,PERP,feat_realized_vol_20,2,SHORT,monitored,202
 feat_oi_chg_24@oi_lo:0:SHORT:h20,PERP,feat_oi_chg_24,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.001681,2674,0.967885,20,3.500,validated_walk_forward,False,True,3,0.231
 feat_ext_vs_ma_20:0:SHORT:h20,PERP,feat_ext_vs_ma_20,0,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.000752,8684,0.861582,20,3.500,validated_walk_forward,False,True,9,0.237
 feat_bb_width_20:2:SHORT:h24,PERP,feat_bb_width_20,2,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,1,1,0,1.2359,,,0.000447,10196,0.427589,24,3.500,validated_walk_forward,False,True,18,0.474
-feat_funding_cum_24@oi_hi:1:SHORT:h20,PERP,feat_funding_cum_24,1,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,0,0,0,0,,,0.002844,2832,0.243897,20,3.500,validated_walk_forward,False,True,8,0.615
+feat_funding_cum_24@oi_hi:1:SHORT:h20,PERP,feat_funding_cum_24,1,SHORT,monitored,2026-12-23T00:33:38.514659+00:00,,2,1,1,4.3729,,,0.002844,2832,0.243897,20,3.500,validated_walk_forward,False,True,8,0.615
 feat_range_pos_20:0:SHORT:h15,PERP,feat_range_pos_20,0,SHORT,monitored,2026-12-22T12:32:26.160053+00:00,,0,0,0,0,,,0.002383,9540,0.935894,15,3.500,validated_walk_forward,False,True,13,0.351
 feat_funding_cum_24@oi_mid:2:SHORT:h12,PERP,feat_funding_cum_24,2,SHORT,monitored,2026-12-21T01:08:10.407628+00:00,,0,0,0,0,,,0.004349,2658,0.000138,12,3.500,validated_walk_forward,False,True,9,0.692
 feat_premium@oi_mid:2:SHORT:h15,PERP,feat_premium,2,SHORT,monitored,2026-12-20T12:33:21.446948+00:00,,1,0,1,-1.7034,,,0.004455,3158,0.002127,15,3.500,validated_walk_forward,False,True,9,0.643
