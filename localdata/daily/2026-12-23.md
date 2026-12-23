@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-23 07:04 UTC
+# Breakwater daily print — 2026-12-23 07:38 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-23T06:35:44) | Mode: **readonly** | VALR equity: **342.73 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-23T07:35:36) | Mode: **readonly** | VALR equity: **343.15 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -99,10 +99,10 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `feat_squeeze:2:SHORT:h24` edge=0.0023 n=11406 p=0.5705 src=validated_walk_forward unproven=False paper=7n/+2.57
   - `feat_trend_neutral:1:SHORT:h20` edge=0.0021 n=1519 p=0.1251 src=validated_walk_forward unproven=False paper=1n/+1.69
 - HIP-3 top (by paper P&L):
-  - `hip3_io_equity_c0:feat_ext_vs_ma_20:2:LONG:h22` edge=0.0069 n=615 p=0.1195 src=validated_walk_forward unproven=False paper=1n/+0.62
   - `hip3_io_equity_c0:feat_adx_14:0:LONG:h6` edge=0.0030 n=419 p=0.2149 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_cci_20:2:LONG:h24` edge=0.0064 n=567 p=0.1341 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_macd_12_26:2:LONG:h22` edge=0.0040 n=804 p=0.6516 src=validated_walk_forward unproven=True paper=0n/+0.00
+  - `hip3_io_equity_c0:feat_ext_vs_ma_20:2:LONG:h22` edge=0.0069 n=615 p=0.1195 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_vol_breakout:2:LONG:h22` edge=0.0062 n=610 p=0.1557 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_ret_10:2:LONG:h22` edge=0.0060 n=582 p=0.1800 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_rsi_14:2:LONG:h22` edge=0.0041 n=626 p=0.1323 src=validated_walk_forward unproven=False paper=0n/+0.00
@@ -142,13 +142,13 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 - Label: **neutral** | breadth bear=0.25 bull=0.375 neutral=0.375 | symbols=16
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-23T07:01:22Z
+- as_of: 2026-12-23T07:35:37Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 105 | observations: 682 | armable: **0**
+- candidates: 1120 | eligible: 105 | observations: 683 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_gap_fill_ratio:2:SHORT:h20` edge=79.9b n=284 breadth=3 validated=False prov=False armable=False (too_few_symbols)
   - `feat_gap_fill_ratio:2:SHORT:h24` edge=77.7b n=283 breadth=3 validated=False prov=False armable=False (too_few_symbols)
