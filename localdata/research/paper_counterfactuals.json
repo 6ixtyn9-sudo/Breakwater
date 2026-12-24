@@ -1,50 +1,50 @@
 [
   {
-    "actual_exit_bar_start": "2026-12-23T10:00:00+00:00",
-    "actual_exit_price": "165.05",
-    "actual_exit_reason": "trail_stop",
-    "actual_pnl_zar": "2.9993",
-    "entry_price": "169.36",
+    "actual_exit_bar_start": "",
+    "actual_exit_price": "",
+    "actual_exit_reason": "",
+    "actual_pnl_zar": "",
+    "entry_price": "0.16495",
     "fee_bps": "9",
     "horizon_bars": 20,
-    "initial_stop_price": "176.71499999999998905",
+    "initial_stop_price": "0.1732225000000000085",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-23T10:00:00+00:00",
-    "missing_bars": 23,
-    "notional_zar": "122.12236500",
-    "pair": "TAOUSDC",
-    "peak_price": "174.98",
+    "last_processed_bar_start": "2026-12-24T10:00:00+00:00",
+    "missing_bars": 0,
+    "notional_zar": "243.0714465850707686784773680",
+    "pair": "ONDOUSDC",
+    "peak_price": "0.16495",
     "policies": {
       "no_target_trail_1r": {
-        "active": false,
-        "bars_held": 14,
-        "stop_price": "164.93499999999998905"
+        "active": true,
+        "bars_held": 0,
+        "stop_price": "0.1732225000000000085"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 14,
-        "stop_price": "172.28999999999997810"
+        "bars_held": 0,
+        "stop_price": "0.1732225000000000085"
       },
       "target_2r_trail_1r": {
-        "active": false,
-        "bars_held": 14,
-        "stop_price": "164.93499999999998905"
+        "active": true,
+        "bars_held": 0,
+        "stop_price": "0.1732225000000000085"
       },
       "target_3r_trail_1r": {
-        "active": false,
-        "bars_held": 14,
-        "stop_price": "164.93499999999998905"
+        "active": true,
+        "bars_held": 0,
+        "stop_price": "0.1732225000000000085"
       },
       "target_4r_trail_1r": {
-        "active": false,
-        "bars_held": 14,
-        "stop_price": "164.93499999999998905"
+        "active": true,
+        "bars_held": 0,
+        "stop_price": "0.1732225000000000085"
       }
     },
     "side": "SELL",
-    "signal_id": "23154e4f2120fd31",
+    "signal_id": "0f8fd9daea061fd8",
     "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
-    "tracked_at": "2026-12-22T21:01:17+00:00",
-    "trough_price": "157.58"
+    "tracked_at": "2026-12-24T11:01:26+00:00",
+    "trough_price": "0.16495"
   }
 ]
