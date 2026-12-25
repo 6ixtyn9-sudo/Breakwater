@@ -9,35 +9,35 @@
     "horizon_bars": 15,
     "initial_stop_price": "31.297999999999997925",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-25T08:00:00+00:00",
+    "last_processed_bar_start": "2026-12-25T09:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.02145000",
     "pair": "VVVUSDC",
-    "peak_price": "32.855",
+    "peak_price": "33.05",
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 0,
+        "bars_held": 1,
         "stop_price": "31.297999999999997925"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 0,
+        "bars_held": 1,
         "stop_price": "31.297999999999997925"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 0,
+        "bars_held": 1,
         "stop_price": "31.297999999999997925"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 0,
+        "bars_held": 1,
         "stop_price": "31.297999999999997925"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 0,
+        "bars_held": 1,
         "stop_price": "31.297999999999997925"
       }
     },
@@ -45,6 +45,6 @@
     "signal_id": "120bfec9658a9165",
     "slice_id": "feat_time_since_high_20:2:LONG:h15",
     "tracked_at": "2026-12-25T09:01:29+00:00",
-    "trough_price": "32.855"
+    "trough_price": "32.661"
   }
 ]
