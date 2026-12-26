@@ -9,7 +9,7 @@
     "horizon_bars": 22,
     "initial_stop_price": "388.293825",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-25T21:00:00+00:00",
+    "last_processed_bar_start": "2026-12-26T01:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.02145000",
     "pair": "PARA:NET",
@@ -17,27 +17,27 @@
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 11,
         "stop_price": "388.293825"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 11,
         "stop_price": "388.293825"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 11,
         "stop_price": "388.293825"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 11,
         "stop_price": "388.293825"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 11,
         "stop_price": "388.293825"
       }
     },
@@ -45,7 +45,7 @@
     "signal_id": "482539eb01cd0fde",
     "slice_id": "hip3_para_equity_c0:feat_adx_14:0:LONG:h22",
     "tracked_at": "2026-12-25T15:01:20+00:00",
-    "trough_price": "395.16"
+    "trough_price": "394.57"
   },
   {
     "actual_exit_bar_start": "",
@@ -57,7 +57,7 @@
     "horizon_bars": 22,
     "initial_stop_price": "13.3885275",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-26T00:00:00+00:00",
+    "last_processed_bar_start": "2026-12-26T01:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "122.01596000",
     "pair": "PARA:IREN",
@@ -65,27 +65,27 @@
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 6,
+        "bars_held": 7,
         "stop_price": "13.3885275"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 6,
+        "bars_held": 7,
         "stop_price": "13.3885275"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 6,
+        "bars_held": 7,
         "stop_price": "13.3885275"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 6,
+        "bars_held": 7,
         "stop_price": "13.3885275"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 6,
+        "bars_held": 7,
         "stop_price": "13.3885275"
       }
     },
