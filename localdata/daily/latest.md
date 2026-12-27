@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-27 15:03 UTC
+# Breakwater daily print — 2026-12-27 15:38 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-27T14:35:45) | Mode: **readonly** | VALR equity: **349.40 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-27T15:35:36) | Mode: **readonly** | VALR equity: **348.26 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -21,7 +21,7 @@
 - Equity: **2382.64 ZAR** (seed 2000) | lifetime: **+382.64 ZAR** | closed: 784
 - All-fills sizing equity: **2433.73 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 2 closed, **-0.84 ZAR**
-- 7d: **-3.74 ZAR** | 30d: **-4.95 ZAR**
+- 7d: **-5.44 ZAR** | 30d: **-4.95 ZAR**
 
 ## 2b. Claimed vs realised
 
@@ -50,7 +50,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ### NATIVE
 
-- Closed: 721 | wins: 365 | win%: 50.6 | P&L: **+434.35 ZAR** | today: -0.84 | 7d: +4.74 | 30d: +2.26
+- Closed: 721 | wins: 365 | win%: 50.6 | P&L: **+434.35 ZAR** | today: -0.84 | 7d: +3.05 | 30d: +2.26
 - By exit: target +516.3, trail_stop +470.5, horizon +106.3, max_bars +2.8, regime_shift -11.9, stop -649.6
 - By entry regime (n/pnl): bull 149/+223.8, neutral 312/+187.9, bear 260/+22.7
 - Top slices: feat_close_pos_ma:1:LONG:h24 37n/32w +283.35; feat_close_pos_ma:2:LONG:h12 29n/19w +121.93; feat_adx_14:1:SHORT:h20 5n/4w +51.31; feat_trend_neutral:0:SHORT:h24 9n/8w +28.47; feat_ret_autocorr:2:SHORT:h20 5n/4w +26.89
@@ -143,15 +143,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **bull** | breadth bear=0.1333 bull=0.5333 neutral=0.3333 | symbols=15
-- confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 1
-- as_of: 2026-12-27T15:01:08Z
+- Label: **neutral** | breadth bear=0.1333 bull=0.4667 neutral=0.4 | symbols=15
+- confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
+- as_of: 2026-12-27T15:35:36Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 21 | observations: 48 | armable: **0**
+- candidates: 1124 | eligible: 21 | observations: 39 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_gap_fill_ratio:2:SHORT:h20` edge=90.8b n=236 breadth=2 validated=False prov=False armable=False (too_few_symbols)
   - `feat_gap_fill_ratio:2:SHORT:h24` edge=90.7b n=233 breadth=2 validated=False prov=False armable=False (too_few_symbols)
