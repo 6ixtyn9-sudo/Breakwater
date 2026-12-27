@@ -57,35 +57,35 @@
     "horizon_bars": 20,
     "initial_stop_price": "59.018250000000004075",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-27T17:00:00+00:00",
+    "last_processed_bar_start": "2026-12-27T18:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.68645000",
     "pair": "SOLUSDC",
-    "peak_price": "61.214",
+    "peak_price": "61.263",
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 8,
         "stop_price": "59.018250000000004075"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 8,
         "stop_price": "59.018250000000004075"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 8,
         "stop_price": "59.018250000000004075"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 8,
         "stop_price": "59.018250000000004075"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 7,
+        "bars_held": 8,
         "stop_price": "59.018250000000004075"
       }
     },
@@ -105,35 +105,35 @@
     "horizon_bars": 15,
     "initial_stop_price": "0.8227550000000000130",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-27T17:00:00+00:00",
+    "last_processed_bar_start": "2026-12-27T18:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.68645000",
     "pair": "XRPUSDC",
-    "peak_price": "0.80813",
+    "peak_price": "0.8092",
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "0.8227550000000000130"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "0.8227550000000000130"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "0.8227550000000000130"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "0.8227550000000000130"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 2,
+        "bars_held": 3,
         "stop_price": "0.8227550000000000130"
       }
     },
