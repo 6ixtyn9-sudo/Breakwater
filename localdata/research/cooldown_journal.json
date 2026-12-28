@@ -1,13 +1,5 @@
 [
   {
-    "pair": "XRPUSDC",
-    "pnl_zar": "-3.5050",
-    "reason": "stop",
-    "signal_id": "7e4e7e2a424c8dd0",
-    "slice_id": "feat_ret_1:2:LONG:h24",
-    "stopped_at": "2026-09-26T21:00:30+00:00"
-  },
-  {
     "pair": "HYPEUSDC",
     "pnl_zar": "-2.8280",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "56d4e4cd670c282d",
     "slice_id": "feat_atr_ratio:1:LONG:h20",
     "stopped_at": "2026-12-28T04:01:20+00:00"
+  },
+  {
+    "pair": "PARA:NET",
+    "pnl_zar": "-2.4240",
+    "reason": "stop",
+    "signal_id": "482539eb01cd0fde",
+    "slice_id": "hip3_para_equity_c0:feat_adx_14:0:LONG:h22",
+    "stopped_at": "2026-12-28T06:01:18+00:00"
   }
 ]
