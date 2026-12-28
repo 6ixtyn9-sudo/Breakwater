@@ -2,7 +2,7 @@
   "armable": 0,
   "armable_pairs": [],
   "armable_slices": [],
-  "as_of": "2026-12-28T04:01:20+00:00",
+  "as_of": "2026-12-28T05:01:10+00:00",
   "candidates": 1120,
   "candidates_sample": [
     {
@@ -224,9 +224,9 @@
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "421.7857142857143",
+      "atr": "406.5",
       "edge_bps": 35.068920376525966,
-      "entry_price": "48582.0",
+      "entry_price": "48327.0",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -237,14 +237,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "50058.25000000000005"
+      "stop_price": "49749.75"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.7028571428571452",
+      "atr": "0.669785714285717",
       "edge_bps": 35.068920376525966,
-      "entry_price": "68.906",
+      "entry_price": "68.722",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -255,14 +255,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "71.36600000000000820"
+      "stop_price": "71.0662500000000095"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.5829285714285716",
+      "atr": "0.5717857142857145",
       "edge_bps": 35.068920376525966,
-      "entry_price": "59.357",
+      "entry_price": "59.211",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -273,14 +273,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "61.39725000000000060"
+      "stop_price": "61.21225000000000075"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.00008850000000000004",
+      "atr": "0.00008978571428571431",
       "edge_bps": 35.068920376525966,
-      "entry_price": "0.003264",
+      "entry_price": "0.003222",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -291,14 +291,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "0.003573750000000000140"
+      "stop_price": "0.003536250000000000085"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.03235714285714285",
+      "atr": "0.03310714285714288",
       "edge_bps": 35.068920376525966,
-      "entry_price": "2.1834",
+      "entry_price": "2.1615",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -309,14 +309,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "2.296649999999999975"
+      "stop_price": "2.277375000000000080"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.006900000000000017",
+      "atr": "0.006739285714285725",
       "edge_bps": 35.068920376525966,
-      "entry_price": "0.78249",
+      "entry_price": "0.77953",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -327,32 +327,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "0.8066400000000000595"
+      "stop_price": "0.8031175000000000375"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "2.637142857142856",
+      "atr": "0.04535714285714284",
       "edge_bps": 35.068920376525966,
-      "entry_price": "180.42",
-      "feature": "feat_funding_cum_24",
-      "horizon_bars": 15,
-      "kind": "PERP",
-      "pair": "TAOUSDC",
-      "regime": "neutral",
-      "side": "SHORT",
-      "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h15",
-      "state": 2,
-      "state_active": true,
-      "stop_atr_mult": 3.5,
-      "stop_price": "189.6499999999999960"
-    },
-    {
-      "arm_reason": "not_confirmed_bear",
-      "armable": false,
-      "atr": "0.04454285714285712",
-      "edge_bps": 35.068920376525966,
-      "entry_price": "2.5787",
+      "entry_price": "2.5572",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -363,14 +345,32 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "2.734599999999999920"
+      "stop_price": "2.715949999999999940"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.0021771428571428567",
+      "atr": "2.5728571428571416",
       "edge_bps": 35.068920376525966,
-      "entry_price": "0.12477",
+      "entry_price": "179.11",
+      "feature": "feat_funding_cum_24",
+      "horizon_bars": 15,
+      "kind": "PERP",
+      "pair": "TAOUSDC",
+      "regime": "neutral",
+      "side": "SHORT",
+      "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h15",
+      "state": 2,
+      "state_active": true,
+      "stop_atr_mult": 3.5,
+      "stop_price": "188.11499999999999560"
+    },
+    {
+      "arm_reason": "not_confirmed_bear",
+      "armable": false,
+      "atr": "0.0021314285714285697",
+      "edge_bps": 35.068920376525966,
+      "entry_price": "0.12382",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -381,14 +381,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "0.13238999999999999845"
+      "stop_price": "0.13127999999999999395"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "421.7857142857143",
+      "atr": "406.5",
       "edge_bps": 29.60099070364372,
-      "entry_price": "48582.0",
+      "entry_price": "48327.0",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 12,
       "kind": "PERP",
@@ -399,14 +399,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "50058.25000000000005"
+      "stop_price": "49749.75"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.7028571428571452",
+      "atr": "0.669785714285717",
       "edge_bps": 29.60099070364372,
-      "entry_price": "68.906",
+      "entry_price": "68.722",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 12,
       "kind": "PERP",
@@ -417,14 +417,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "71.36600000000000820"
+      "stop_price": "71.0662500000000095"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.5829285714285716",
+      "atr": "0.5717857142857145",
       "edge_bps": 29.60099070364372,
-      "entry_price": "59.357",
+      "entry_price": "59.211",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 12,
       "kind": "PERP",
@@ -435,14 +435,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "61.39725000000000060"
+      "stop_price": "61.21225000000000075"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.00008850000000000004",
+      "atr": "0.00008978571428571431",
       "edge_bps": 29.60099070364372,
-      "entry_price": "0.003264",
+      "entry_price": "0.003222",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 12,
       "kind": "PERP",
@@ -453,14 +453,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "0.003573750000000000140"
+      "stop_price": "0.003536250000000000085"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.03235714285714285",
+      "atr": "0.03310714285714288",
       "edge_bps": 29.60099070364372,
-      "entry_price": "2.1834",
+      "entry_price": "2.1615",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 12,
       "kind": "PERP",
@@ -471,14 +471,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "2.296649999999999975"
+      "stop_price": "2.277375000000000080"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.006900000000000017",
+      "atr": "0.006739285714285725",
       "edge_bps": 29.60099070364372,
-      "entry_price": "0.78249",
+      "entry_price": "0.77953",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 12,
       "kind": "PERP",
@@ -489,7 +489,7 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "0.8066400000000000595"
+      "stop_price": "0.8031175000000000375"
     }
   ],
   "promote_enabled": true
