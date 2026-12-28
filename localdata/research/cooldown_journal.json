@@ -1,13 +1,5 @@
 [
   {
-    "pair": "PARA:IGV",
-    "pnl_zar": "8.0300",
-    "reason": "slice_gap",
-    "signal_id": "9e7d21dc3657d325",
-    "slice_id": "hip3_para_equity_c0:feat_trend_strength_20:1:SHORT:h20",
-    "stopped_at": "2026-09-26T12:00:28+00:00"
-  },
-  {
     "pair": "PARA:COHR",
     "pnl_zar": "7.4227",
     "reason": "slice_gap",
@@ -1598,5 +1590,13 @@
     "signal_id": "305ce124764e4002",
     "slice_id": "feat_close_pos_ma:0:SHORT:h15",
     "stopped_at": "2026-12-26T01:01:23+00:00"
+  },
+  {
+    "pair": "PARA:IREN",
+    "pnl_zar": "-0.0293",
+    "reason": "trail_stop",
+    "signal_id": "77980d6a4619d2c1",
+    "slice_id": "hip3_para_equity_c0:feat_adx_14:0:LONG:h22",
+    "stopped_at": "2026-12-28T01:01:21+00:00"
   }
 ]
