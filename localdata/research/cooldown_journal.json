@@ -1,13 +1,5 @@
 [
   {
-    "pair": "ZECUSDC",
-    "pnl_zar": "-4.3553",
-    "reason": "stop",
-    "signal_id": "2abac604ef5aed30",
-    "slice_id": "feat_bb_width_20:2:LONG:h15",
-    "stopped_at": "2026-09-27T15:00:33+00:00"
-  },
-  {
     "pair": "ETHUSDC",
     "pnl_zar": "-2.3255",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "d73a010269692f1f",
     "slice_id": "engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:LITUSDC",
     "stopped_at": "2026-12-29T12:01:29+00:00"
+  },
+  {
+    "pair": "PUMPUSDC",
+    "pnl_zar": "-4.8514",
+    "reason": "stop",
+    "signal_id": "d76077e04407fd84",
+    "slice_id": "engine_simple_trend:trend_pullback:2:BUY:h20:PUMPUSDC",
+    "stopped_at": "2026-12-29T20:01:14+00:00"
   }
 ]
