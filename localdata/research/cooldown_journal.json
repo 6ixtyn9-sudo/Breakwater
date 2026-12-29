@@ -1,13 +1,5 @@
 [
   {
-    "pair": "HYPEUSDC",
-    "pnl_zar": "-2.8280",
-    "reason": "stop",
-    "signal_id": "114af1942eb677a6",
-    "slice_id": "feat_rsi_divergence:2:LONG:h20",
-    "stopped_at": "2026-09-27T15:00:33+00:00"
-  },
-  {
     "pair": "ZECUSDC",
     "pnl_zar": "-4.3553",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "482539eb01cd0fde",
     "slice_id": "hip3_para_equity_c0:feat_adx_14:0:LONG:h22",
     "stopped_at": "2026-12-28T06:01:18+00:00"
+  },
+  {
+    "pair": "LITUSDC",
+    "pnl_zar": "-2.7444",
+    "reason": "stop",
+    "signal_id": "d73a010269692f1f",
+    "slice_id": "engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:LITUSDC",
+    "stopped_at": "2026-12-29T12:01:29+00:00"
   }
 ]
