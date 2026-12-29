@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-29 12:32 UTC
+# Breakwater daily print — 2026-12-29 12:37 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-29T11:35:34) | Mode: **readonly** | VALR equity: **326.80 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-29T12:35:39) | Mode: **readonly** | VALR equity: **327.30 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -120,9 +120,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 8. Research / honesty checks
 
-- Latest research: 2026-12-29T00:32:31.533959+00:00 | discovered 2240 | validated 58 | reg-confounded 1449 | hostile-unproven 8
-- floors: "" | book: {"rows": 20, "by_status": {"monitored": 20}, "in_validated_pool": 20, "absent_from_pool": 0, "net_edge_floor_enter_bps": ""}
-- Short audit: discovered=1120 validated=1120 passing=57 eligible=12 best=69.4b best_fail=direction_ok
+- Latest research: 2026-12-29T12:32:44.231203+00:00 | discovered 2248 | validated 106 | reg-confounded 1209 | hostile-unproven 4
+- floors: "" | book: {"rows": 35, "by_status": {"monitored": 35}, "in_validated_pool": 35, "absent_from_pool": 0, "net_edge_floor_enter_bps": ""}
+- Short audit: discovered=1124 validated=1124 passing=83 eligible=18 best=90.2b best_fail=direction_ok
 - pair_errors: "not propagated from shards"
 - Spread research (long/short, PERP): rows=576 qualifying=2 (go/no-go gate: >=1 qualifying spread on 3 consecutive runs)
   - feat_bb_squeeze_20:L0S2:h12: mean=+18.3b t_no=2.40 folds=11011 mkt_corr=-0.18 dd=366b legs=14.5/12.2 QUALIFIES
@@ -143,22 +143,22 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.3125 bull=0.25 neutral=0.4375 | symbols=16
+- Label: **neutral** | breadth bear=0.3333 bull=0.2667 neutral=0.4 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-29T12:01:29Z
+- as_of: 2026-12-29T12:35:40Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 31 | observations: 136 | armable: **0**
+- candidates: 1124 | eligible: 30 | observations: 114 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
-  - `feat_funding_rate@oi_hi:2:SHORT:h24` edge=69.4b n=857 breadth=8 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=53.9b n=3310 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_rate@oi_hi:2:SHORT:h20` edge=53.8b n=983 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_rate:2:SHORT:h24` edge=53.7b n=4650 breadth=28 validated=False prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=53.3b n=1849 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_rate@oi_lo:2:SHORT:h24` edge=50.9b n=1818 breadth=10 validated=False prov=False armable=False (not_confirmed_bear)
+  - `feat_funding_rate@oi_lo:2:SHORT:h20` edge=90.2b n=659 breadth=6 validated=False prov=False armable=False (not_confirmed_bear)
+  - `feat_funding_rate@oi_lo:2:SHORT:h24` edge=88.0b n=829 breadth=6 validated=False prov=False armable=False (not_confirmed_bear)
+  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=65.0b n=3257 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_funding_rate@oi_hi:2:SHORT:h24` edge=65.0b n=940 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_funding_rate:2:SHORT:h24` edge=64.9b n=3638 breadth=25 validated=True prov=False armable=False (not_confirmed_bear)
+  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=61.6b n=2121 breadth=10 validated=True prov=False armable=False (not_confirmed_bear)
 - HIP-3 short evidence: discovered=29832 validated=29832 passing=292 eligible=77 best=84.6b best_fail=temporal_pass,breadth_ok
 
 ## 12. Green gate
