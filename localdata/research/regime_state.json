@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-29T22:01:18Z",
-  "bear": 6,
+  "as_of": "2026-12-29T23:01:21Z",
+  "bear": 5,
   "breadth": {
-    "bear": 0.375,
-    "bull": 0.25,
+    "bear": 0.3125,
+    "bull": 0.3125,
     "neutral": 0.375
   },
-  "bull": 4,
+  "bull": 5,
   "confirmed_bear": false,
   "confirmed_bull": false,
   "consecutive_bear": 0,
