@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-29 07:36 UTC
+# Breakwater daily print — 2026-12-29 08:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -21,7 +21,7 @@
 - Equity: **2384.15 ZAR** (seed 2000) | lifetime: **+384.15 ZAR** | closed: 790
 - All-fills sizing equity: **2435.24 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 1 closed, **+4.31 ZAR**
-- 7d: **-4.06 ZAR** | 30d: **-12.55 ZAR**
+- 7d: **-4.06 ZAR** | 30d: **-14.97 ZAR**
 
 ## 2b. Claimed vs realised
 
@@ -50,7 +50,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ### NATIVE
 
-- Closed: 724 | wins: 367 | win%: 50.7 | P&L: **+438.58 ZAR** | today: +4.31 | 7d: +0.75 | 30d: -2.62
+- Closed: 724 | wins: 367 | win%: 50.7 | P&L: **+438.58 ZAR** | today: +4.31 | 7d: +0.75 | 30d: -5.04
 - By exit: target +516.3, trail_stop +477.5, horizon +106.3, max_bars +2.8, regime_shift -11.9, stop -652.4
 - By entry regime (n/pnl): bull 150/+226.5, neutral 314/+189.3, bear 260/+22.7
 - Top slices: feat_close_pos_ma:1:LONG:h24 37n/32w +283.35; feat_close_pos_ma:2:LONG:h12 29n/19w +121.93; feat_adx_14:1:SHORT:h20 5n/4w +51.31; feat_trend_neutral:0:SHORT:h24 9n/8w +28.47; feat_ret_autocorr:2:SHORT:h20 5n/4w +26.89
@@ -71,10 +71,10 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 4 open, stop-risk **15.43 ZAR**
-  - DOGEUSDC SELL ntl=243 risk=5.82 bars=8 stop=0.048295750000000001260 peak=0.047943
-  - PUMPUSDC BUY ntl=122 risk=4.57 bars=2 stop=0.0033754285714285718 peak=0.00352
-  - NEARUSDC BUY ntl=122 risk=2.59 bars=3 stop=2.205907142857143 peak=2.2741
-  - LITUSDC BUY ntl=122 risk=2.46 bars=3 stop=2.472185714285714 peak=2.5364
+  - DOGEUSDC SELL ntl=243 risk=5.82 bars=9 stop=0.048295750000000001260 peak=0.047943
+  - PUMPUSDC BUY ntl=122 risk=4.57 bars=3 stop=0.0033754285714285718 peak=0.00352
+  - NEARUSDC BUY ntl=122 risk=2.59 bars=4 stop=2.205907142857143 peak=2.2741
+  - LITUSDC BUY ntl=122 risk=2.46 bars=4 stop=2.472185714285714 peak=2.5364
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -85,7 +85,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **15.43 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **15.43 / 170.47 ZAR | 9.9% | ok**
 - Remaining: 153.5158 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 2, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 2}}
+- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}}
 - Highest-risk: **DOGEUSDC** 5.8174 ZAR
 - positions without bars: 0 | replayed: 4 | invalid: 0
 
@@ -143,15 +143,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **bull** | breadth bear=0.25 bull=0.5 neutral=0.25 | symbols=16
-- confirmed_bear: **False** | confirmed_bull: **True** | flip: **True** | flipped_from: bull | consecutive_bear: 0 / bull 2
-- as_of: 2026-12-29T07:35:36Z
-- Defensive gate: ON (wrong-direction entries blocked & opposite exits armed)
+- Label: **neutral** | breadth bear=0.25 bull=0.25 neutral=0.5 | symbols=16
+- confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
+- as_of: 2026-12-29T08:01:19Z
+- Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 31 | observations: 81 | armable: **0**
+- candidates: 1120 | eligible: 31 | observations: 160 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_hi:2:SHORT:h24` edge=69.4b n=857 breadth=8 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=53.9b n=3310 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
@@ -247,10 +247,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-29T07:01:54: errors=0 signals=2 regime_blocked=0
-- this cycle: closed=0 new_signals=2 skipped=0 slot_full=2 slice_full=0 pair_held=0
-- Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=2 | skipped=0
-- **NO ACTION:** dominant blocker = `slot_full` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 0, "skipped": 0, "slice_full": 0, "slot_full": 2})
+- Latest scan 2026-12-29T08:02:08: errors=0 signals=0 regime_blocked=0
+- this cycle: closed=0 new_signals=0 skipped=0 slot_full=0 slice_full=0 pair_held=0
+- Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=0 | skipped=0
 - green_gate: native_green=True hip3_green=False frozen=hip3 islands=3 blocks=69
 - aggregate_risk: ok open=15.4300 cap=170.4668 used=0.0994 remaining=153.5158 replayed=4 no_new_bars=0
 - pair_errors: []
