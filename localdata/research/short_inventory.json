@@ -2,8 +2,8 @@
   "armable": 0,
   "armable_pairs": [],
   "armable_slices": [],
-  "as_of": "2026-12-30T12:01:21+00:00",
-  "candidates": 1120,
+  "as_of": "2026-12-30T13:01:24+00:00",
+  "candidates": 1124,
   "candidates_sample": [
     {
       "armable": [
@@ -11,25 +11,10 @@
         "not_confirmed_bear"
       ],
       "breadth": 9,
-      "edge_bps": 77.8,
+      "edge_bps": 79.5,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 1138,
-      "provisional": false,
-      "regime_confounded": false,
-      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h20",
-      "validated": true
-    },
-    {
-      "armable": [
-        false,
-        "not_confirmed_bear"
-      ],
-      "breadth": 10,
-      "edge_bps": 72.6,
-      "fail_reasons": "",
-      "kind": "PERP",
-      "n": 2128,
+      "n": 1824,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h24",
@@ -41,40 +26,10 @@
         "not_confirmed_bear"
       ],
       "breadth": 9,
-      "edge_bps": 66.4,
+      "edge_bps": 61.6,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 923,
-      "provisional": false,
-      "regime_confounded": false,
-      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h24",
-      "validated": true
-    },
-    {
-      "armable": [
-        false,
-        "not_confirmed_bear"
-      ],
-      "breadth": 12,
-      "edge_bps": 64.4,
-      "fail_reasons": "",
-      "kind": "PERP",
-      "n": 3191,
-      "provisional": false,
-      "regime_confounded": false,
-      "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h24",
-      "validated": true
-    },
-    {
-      "armable": [
-        false,
-        "not_confirmed_bear"
-      ],
-      "breadth": 10,
-      "edge_bps": 57.6,
-      "fail_reasons": "",
-      "kind": "PERP",
-      "n": 2143,
+      "n": 1812,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h20",
@@ -85,11 +40,86 @@
         false,
         "not_confirmed_bear"
       ],
-      "breadth": 27,
-      "edge_bps": 56.8,
+      "breadth": 10,
+      "edge_bps": 56.6,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 4448,
+      "n": 858,
+      "provisional": false,
+      "regime_confounded": false,
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h24",
+      "validated": true
+    },
+    {
+      "armable": [
+        false,
+        "not_confirmed_bear"
+      ],
+      "breadth": 10,
+      "edge_bps": 55.8,
+      "fail_reasons": "",
+      "kind": "PERP",
+      "n": 871,
+      "provisional": false,
+      "regime_confounded": false,
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h20",
+      "validated": true
+    },
+    {
+      "armable": [
+        false,
+        "not_confirmed_bear"
+      ],
+      "breadth": 9,
+      "edge_bps": 49.0,
+      "fail_reasons": "",
+      "kind": "PERP",
+      "n": 703,
+      "provisional": false,
+      "regime_confounded": false,
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
+      "validated": true
+    },
+    {
+      "armable": [
+        false,
+        "not_confirmed_bear"
+      ],
+      "breadth": 12,
+      "edge_bps": 43.8,
+      "fail_reasons": "",
+      "kind": "PERP",
+      "n": 3561,
+      "provisional": false,
+      "regime_confounded": false,
+      "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h24",
+      "validated": true
+    },
+    {
+      "armable": [
+        false,
+        "not_confirmed_bear"
+      ],
+      "breadth": 13,
+      "edge_bps": 40.3,
+      "fail_reasons": "",
+      "kind": "PERP",
+      "n": 3966,
+      "provisional": false,
+      "regime_confounded": false,
+      "slice_id": "feat_premium@oi_mid:2:SHORT:h24",
+      "validated": true
+    },
+    {
+      "armable": [
+        false,
+        "not_confirmed_bear"
+      ],
+      "breadth": 26,
+      "edge_bps": 40.3,
+      "fail_reasons": "",
+      "kind": "PERP",
+      "n": 4044,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_funding_rate:2:SHORT:h24",
@@ -101,10 +131,10 @@
         "not_confirmed_bear"
       ],
       "breadth": 12,
-      "edge_bps": 51.2,
+      "edge_bps": 40.2,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 3441,
+      "n": 3593,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
@@ -116,55 +146,10 @@
         "not_confirmed_bear"
       ],
       "breadth": 9,
-      "edge_bps": 50.7,
+      "edge_bps": 38.1,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 926,
-      "provisional": false,
-      "regime_confounded": false,
-      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
-      "validated": true
-    },
-    {
-      "armable": [
-        false,
-        "not_confirmed_bear"
-      ],
-      "breadth": 13,
-      "edge_bps": 49.9,
-      "fail_reasons": "",
-      "kind": "PERP",
-      "n": 3947,
-      "provisional": false,
-      "regime_confounded": false,
-      "slice_id": "feat_premium@oi_mid:2:SHORT:h24",
-      "validated": true
-    },
-    {
-      "armable": [
-        false,
-        "not_confirmed_bear"
-      ],
-      "breadth": 27,
-      "edge_bps": 47.8,
-      "fail_reasons": "",
-      "kind": "PERP",
-      "n": 4465,
-      "provisional": false,
-      "regime_confounded": false,
-      "slice_id": "feat_funding_rate:2:SHORT:h20",
-      "validated": true
-    },
-    {
-      "armable": [
-        false,
-        "not_confirmed_bear"
-      ],
-      "breadth": 10,
-      "edge_bps": 43.5,
-      "fail_reasons": "",
-      "kind": "PERP",
-      "n": 2142,
+      "n": 1948,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h15",
@@ -176,10 +161,10 @@
         "not_confirmed_bear"
       ],
       "breadth": 12,
-      "edge_bps": 42.4,
+      "edge_bps": 36.4,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 3497,
+      "n": 3605,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h15",
@@ -188,17 +173,17 @@
     {
       "armable": [
         false,
-        "regime_confounded"
+        "not_confirmed_bear"
       ],
-      "breadth": 39,
-      "edge_bps": 42.0,
-      "fail_reasons": "regime_confounded",
+      "breadth": 9,
+      "edge_bps": 34.2,
+      "fail_reasons": "",
       "kind": "PERP",
-      "n": 10134,
+      "n": 705,
       "provisional": false,
-      "regime_confounded": true,
-      "slice_id": "feat_close_pos_ma:0:SHORT:h20",
-      "validated": false
+      "regime_confounded": false,
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h12",
+      "validated": true
     },
     {
       "armable": [
@@ -206,10 +191,10 @@
         "not_confirmed_bear"
       ],
       "breadth": 13,
-      "edge_bps": 40.9,
+      "edge_bps": 33.0,
       "fail_reasons": "",
       "kind": "PERP",
-      "n": 4123,
+      "n": 4153,
       "provisional": false,
       "regime_confounded": false,
       "slice_id": "feat_premium@oi_mid:2:SHORT:h20",
@@ -218,48 +203,45 @@
     {
       "armable": [
         false,
+        "not_confirmed_bear"
+      ],
+      "breadth": 9,
+      "edge_bps": 32.0,
+      "fail_reasons": "",
+      "kind": "PERP",
+      "n": 1819,
+      "provisional": false,
+      "regime_confounded": false,
+      "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h12",
+      "validated": true
+    },
+    {
+      "armable": [
+        false,
         "regime_confounded"
       ],
       "breadth": 39,
-      "edge_bps": 37.8,
+      "edge_bps": 31.2,
       "fail_reasons": "regime_confounded",
       "kind": "PERP",
-      "n": 10047,
+      "n": 10367,
       "provisional": false,
       "regime_confounded": true,
-      "slice_id": "feat_close_pos_ma:0:SHORT:h24",
+      "slice_id": "feat_close_pos_ma:0:SHORT:h20",
       "validated": false
     }
   ],
   "confirmed_bear": false,
-  "eligible": 34,
+  "eligible": 21,
   "enabled": true,
-  "observations": 94,
+  "observations": 98,
   "observations_sample": [
-    {
-      "arm_reason": "not_confirmed_bear",
-      "armable": false,
-      "atr": "0.6282857142857138",
-      "edge_bps": 33.83373135079558,
-      "entry_price": "36.188",
-      "feature": "feat_funding_rate",
-      "horizon_bars": 15,
-      "kind": "PERP",
-      "pair": "VVVUSDC",
-      "regime": "neutral",
-      "side": "SHORT",
-      "slice_id": "feat_funding_rate:2:SHORT:h15",
-      "state": 2,
-      "state_active": true,
-      "stop_atr_mult": 3.5,
-      "stop_price": "38.38699999999999830"
-    },
     {
       "arm_reason": "regime_confounded",
       "armable": false,
-      "atr": "5.7585714285714245",
-      "edge_bps": 34.098007785074806,
-      "entry_price": "153.74",
+      "atr": "6.074999999999995",
+      "edge_bps": 24.934904662463577,
+      "entry_price": "154.7",
       "feature": "feat_close_pos_ma",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -270,14 +252,14 @@
       "state": 0,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "173.89499999999998575"
+      "stop_price": "175.9624999999999825"
     },
     {
       "arm_reason": "regime_confounded",
       "armable": false,
-      "atr": "4.58214285714286",
-      "edge_bps": 34.098007785074806,
-      "entry_price": "402.81",
+      "atr": "4.595714285714288",
+      "edge_bps": 24.934904662463577,
+      "entry_price": "401.33",
       "feature": "feat_close_pos_ma",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -288,86 +270,86 @@
       "state": 0,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "418.847500000000010"
+      "stop_price": "417.4150000000000080"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "372.64285714285717",
-      "edge_bps": 21.571356299952484,
-      "entry_price": "48653.0",
-      "feature": "feat_trend_neutral",
-      "horizon_bars": 15,
-      "kind": "PERP",
-      "pair": "BTCUSDC",
-      "regime": "bull",
-      "side": "SHORT",
-      "slice_id": "feat_trend_neutral:1:SHORT:h15",
-      "state": 1,
-      "state_active": true,
-      "stop_atr_mult": 3.5,
-      "stop_price": "49957.250000000000095"
-    },
-    {
-      "arm_reason": "not_confirmed_bear",
-      "armable": false,
-      "atr": "0.005028571428571446",
-      "edge_bps": 21.571356299952484,
-      "entry_price": "0.7558",
-      "feature": "feat_trend_neutral",
-      "horizon_bars": 15,
-      "kind": "PERP",
-      "pair": "XRPUSDC",
-      "regime": "bear",
-      "side": "SHORT",
-      "slice_id": "feat_trend_neutral:1:SHORT:h15",
-      "state": 1,
-      "state_active": true,
-      "stop_atr_mult": 3.5,
-      "stop_price": "0.7734000000000000610"
-    },
-    {
-      "arm_reason": "not_confirmed_bear",
-      "armable": false,
-      "atr": "0.6282857142857138",
-      "edge_bps": 50.65597981936551,
-      "entry_price": "36.188",
+      "atr": "20.226428571428567",
+      "edge_bps": 48.96851942456886,
+      "entry_price": "955.18",
       "feature": "feat_funding_rate",
       "horizon_bars": 15,
       "kind": "PERP",
-      "pair": "VVVUSDC",
-      "regime": "neutral",
+      "pair": "ZECUSDC",
+      "regime": "bull",
       "side": "SHORT",
       "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "38.38699999999999830"
+      "stop_price": "1025.9724999999999845"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.6282857142857138",
-      "edge_bps": 43.48908546464547,
-      "entry_price": "36.188",
+      "atr": "0.05606428571428568",
+      "edge_bps": 48.96851942456886,
+      "entry_price": "2.4576",
+      "feature": "feat_funding_rate",
+      "horizon_bars": 15,
+      "kind": "PERP",
+      "pair": "NEARUSDC",
+      "regime": "bull",
+      "side": "SHORT",
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
+      "state": 2,
+      "state_active": true,
+      "stop_atr_mult": 3.5,
+      "stop_price": "2.653824999999999880"
+    },
+    {
+      "arm_reason": "not_confirmed_bear",
+      "armable": false,
+      "atr": "0.6295714285714281",
+      "edge_bps": 48.96851942456886,
+      "entry_price": "36.617",
       "feature": "feat_funding_rate",
       "horizon_bars": 15,
       "kind": "PERP",
       "pair": "VVVUSDC",
-      "regime": "neutral",
+      "regime": "bull",
       "side": "SHORT",
-      "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h15",
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "38.38699999999999830"
+      "stop_price": "38.82049999999999835"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "372.64285714285717",
-      "edge_bps": 42.36294725576716,
-      "entry_price": "48653.0",
+      "atr": "0.00489428571428574",
+      "edge_bps": 48.96851942456886,
+      "entry_price": "0.75517",
+      "feature": "feat_funding_rate",
+      "horizon_bars": 15,
+      "kind": "PERP",
+      "pair": "XRPUSDC",
+      "regime": "bear",
+      "side": "SHORT",
+      "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
+      "state": 2,
+      "state_active": true,
+      "stop_atr_mult": 3.5,
+      "stop_price": "0.772300000000000090"
+    },
+    {
+      "arm_reason": "not_confirmed_bear",
+      "armable": false,
+      "atr": "366.35714285714283",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "48668.0",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -378,14 +360,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "49957.250000000000095"
+      "stop_price": "49950.249999999999905"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "12.600000000000007",
-      "edge_bps": 42.36294725576716,
-      "entry_price": "1578.9",
+      "atr": "12.47142857142858",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "1577.7",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -396,14 +378,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "1623.0000000000000245"
+      "stop_price": "1621.350000000000030"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.5246428571428561",
-      "edge_bps": 42.36294725576716,
-      "entry_price": "60.357",
+      "atr": "0.5099285714285712",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "60.307",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -414,14 +396,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "62.19324999999999635"
+      "stop_price": "62.09174999999999920"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.0553",
-      "edge_bps": 42.36294725576716,
-      "entry_price": "2.4401",
+      "atr": "0.05606428571428568",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "2.4576",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -432,14 +414,32 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "2.63365"
+      "stop_price": "2.653824999999999880"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.005028571428571446",
-      "edge_bps": 42.36294725576716,
-      "entry_price": "0.7558",
+      "atr": "0.6295714285714281",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "36.617",
+      "feature": "feat_funding_cum_24",
+      "horizon_bars": 15,
+      "kind": "PERP",
+      "pair": "VVVUSDC",
+      "regime": "bull",
+      "side": "SHORT",
+      "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h15",
+      "state": 2,
+      "state_active": true,
+      "stop_atr_mult": 3.5,
+      "stop_price": "38.82049999999999835"
+    },
+    {
+      "arm_reason": "not_confirmed_bear",
+      "armable": false,
+      "atr": "0.00489428571428574",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "0.75517",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -450,14 +450,14 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "0.7734000000000000610"
+      "stop_price": "0.772300000000000090"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "0.055149999999999935",
-      "edge_bps": 42.36294725576716,
-      "entry_price": "4.6604",
+      "atr": "0.05332142857142852",
+      "edge_bps": 36.42130491868961,
+      "entry_price": "4.6633",
       "feature": "feat_funding_cum_24",
       "horizon_bars": 15,
       "kind": "PERP",
@@ -468,43 +468,43 @@
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "4.8534249999999997725"
+      "stop_price": "4.849924999999999820"
     },
     {
       "arm_reason": "not_confirmed_bear",
       "armable": false,
-      "atr": "372.64285714285717",
-      "edge_bps": 32.81865999503064,
-      "entry_price": "48653.0",
-      "feature": "feat_premium",
-      "horizon_bars": 15,
-      "kind": "PERP",
-      "pair": "BTCUSDC",
-      "regime": "bull",
-      "side": "SHORT",
-      "slice_id": "feat_premium@oi_mid:2:SHORT:h15",
-      "state": 2,
-      "state_active": true,
-      "stop_atr_mult": 3.5,
-      "stop_price": "49957.250000000000095"
-    },
-    {
-      "arm_reason": "not_confirmed_bear",
-      "armable": false,
-      "atr": "20.97214285714286",
-      "edge_bps": 32.81865999503064,
-      "entry_price": "946.41",
-      "feature": "feat_premium",
+      "atr": "20.226428571428567",
+      "edge_bps": 38.120995074282234,
+      "entry_price": "955.18",
+      "feature": "feat_funding_rate",
       "horizon_bars": 15,
       "kind": "PERP",
       "pair": "ZECUSDC",
       "regime": "bull",
       "side": "SHORT",
-      "slice_id": "feat_premium@oi_mid:2:SHORT:h15",
+      "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h15",
       "state": 2,
       "state_active": true,
       "stop_atr_mult": 3.5,
-      "stop_price": "1019.812500000000010"
+      "stop_price": "1025.9724999999999845"
+    },
+    {
+      "arm_reason": "not_confirmed_bear",
+      "armable": false,
+      "atr": "0.05606428571428568",
+      "edge_bps": 38.120995074282234,
+      "entry_price": "2.4576",
+      "feature": "feat_funding_rate",
+      "horizon_bars": 15,
+      "kind": "PERP",
+      "pair": "NEARUSDC",
+      "regime": "bull",
+      "side": "SHORT",
+      "slice_id": "feat_funding_rate@oi_mid:2:SHORT:h15",
+      "state": 2,
+      "state_active": true,
+      "stop_atr_mult": 3.5,
+      "stop_price": "2.653824999999999880"
     }
   ],
   "promote_enabled": true
