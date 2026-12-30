@@ -2,14 +2,14 @@
   {
     "asset_status": "green",
     "atr": "0.005322857142857169",
-    "bars_held": "2",
+    "bars_held": "3",
     "entry_guard": "passed",
     "entry_price": "0.75514",
     "exit_policy": "notarget_trail1r",
     "horizon_bars": "15",
     "initial_stop_price": "0.7737700000000000915",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-30T16:00:00+00:00",
+    "last_processed_bar_start": "2026-12-30T17:00:00+00:00",
     "missing_bars": "0",
     "notional_zar": "242.24975000",
     "opened_at": "2026-12-30T15:01:16+00:00",
@@ -24,6 +24,6 @@
     "stop_atr_mult": "3.500000",
     "stop_price": "0.7737700000000000915",
     "trail_active": "0",
-    "trough_price": "0.74599"
+    "trough_price": "0.74185"
   }
 ]
