@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-30 00:02 UTC
+# Breakwater daily print — 2026-12-30 00:33 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -25,7 +25,7 @@
 
 ## 2b. Claimed vs realised
 
-- Book: 160 slices (native 35 | hip3 125); validated pools: native 106 | hip3 806; book slices absent from pools: 26
+- Book: 144 slices (native 19 | hip3 125); validated pools: native 54 | hip3 806; book slices absent from pools: 26
   - absent: `hip3_xyz_commodity_c0:feat_donchian_width_20:0:SHORT:h15` (hip3)
   - absent: `hip3_xyz_commodity_c0:feat_vol_regime:2:SHORT:h15` (hip3)
   - absent: `hip3_xyz_commodity_c0:feat_vol_contraction:2:SHORT:h15` (hip3)
@@ -37,10 +37,10 @@
   - absent: `hip3_xyz_commodity_c0:feat_ext_vs_ma_20:2:SHORT:h19` (hip3)
   - absent: `hip3_xyz_commodity_c0:feat_mean_rev_strength:0:SHORT:h23` (hip3)
   - ... and 16 more
-- Claimed edge (median mean_ret_costadj over 134 book slices present in the validated pools): +0.147% | at 141.86 ZAR mean notional/trade: +0.21 ZAR/trade
+- Claimed edge (median mean_ret_costadj over 118 book slices present in the validated pools): +0.154% | at 141.86 ZAR mean notional/trade: +0.22 ZAR/trade
 - Realised (794 real closes per lane_gate._is_real_close, net of fees): +0.48 ZAR/trade | sd 4.68 | SE 0.17
-- Gap: +0.27 ZAR/trade | t = +1.61 (one-sample t of realised mean vs the claimed constant) | verdict: NOT ESTABLISHED
-- native: claimed median +0.155% over 35/35 slices (pool 106) ~ +0.22 ZAR | realised 728 closes +0.59 ZAR sd 4.69 SE 0.17 | gap +0.37 t +2.15 | EXCEEDS
+- Gap: +0.26 ZAR/trade | t = +1.55 (one-sample t of realised mean vs the claimed constant) | verdict: NOT ESTABLISHED
+- native: claimed median +0.311% over 19/19 slices (pool 54) ~ +0.44 ZAR | realised 728 closes +0.59 ZAR sd 4.69 SE 0.17 | gap +0.16 t +0.90 | NOT ESTABLISHED
 - hip3: claimed median +0.143% over 99/125 slices (pool 806) ~ +0.22 ZAR | realised 66 closes -0.82 ZAR sd 4.36 SE 0.54 | gap -1.04 t -1.95 | NOT ESTABLISHED
 - Ledger: 926 decision rows; 794 real closes (outcome win/loss and exit_reason in lane_gate.ACTUAL_EXITS, 9 exit reasons); 132 excluded fills (slice_gap=132, +51.09 ZAR counted in sizing equity); 0 skipped/guard decisions
 
@@ -91,16 +91,16 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 6. Monitored books
 
-- Native: 35 | HIP-3: 125
+- Native: 19 | HIP-3: 125
 - Native top (by paper P&L):
-  - `feat_range_pos_20:0:SHORT:h20` edge=0.0011 n=9533 p=0.8359 src=validated_walk_forward unproven=False paper=2n/+13.87
-  - `feat_funding_cum_24@oi_mid:2:SHORT:h20` edge=0.0054 n=3481 p=0.0122 src=validated_walk_forward unproven=False paper=6n/+12.02
-  - `feat_funding_rate@oi_hi:2:SHORT:h15` edge=0.0049 n=944 p=0.8551 src=validated_walk_forward unproven=False paper=4n/+6.23
-  - `feat_trend_neutral:1:SHORT:h20` edge=0.0022 n=1101 p=0.0067 src=validated_walk_forward unproven=False paper=1n/+1.69
+  - `feat_funding_cum_24@oi_mid:2:SHORT:h20` edge=0.0051 n=3441 p=0.0094 src=validated_walk_forward unproven=False paper=6n/+12.02
+  - `feat_funding_rate@oi_hi:2:SHORT:h15` edge=0.0051 n=926 p=0.9697 src=validated_walk_forward unproven=False paper=4n/+6.23
+  - `feat_trend_neutral:1:SHORT:h20` edge=0.0025 n=1235 p=0.0335 src=validated_walk_forward unproven=False paper=1n/+1.69
   - `feat_funding_rate@oi_hi:2:SHORT:h12` edge=0.0035 n=1050 p=0.9266 src=validated_walk_forward unproven=False paper=1n/+0.70
-  - `feat_funding_rate:2:SHORT:h20` edge=0.0058 n=3729 p=0.1539 src=validated_walk_forward unproven=False paper=0n/+0.00
-  - `feat_stoch_k_14:0:SHORT:h12` edge=0.0016 n=9586 p=0.9172 src=validated_walk_forward unproven=False paper=0n/+0.00
-  - `feat_williams_r_14:2:SHORT:h12` edge=0.0016 n=9600 p=0.9136 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `feat_funding_rate:2:SHORT:h20` edge=0.0048 n=4465 p=0.4650 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `feat_squeeze:0:SHORT:h20` edge=0.0007 n=8255 p=0.8582 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `feat_funding_rate@oi_hi:0:LONG:h24` edge=0.0009 n=6099 p=0.7867 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `feat_oi_ret_div@oi_mid:2:SHORT:h12` edge=0.0006 n=3152 p=0.2579 src=validated_walk_forward unproven=False paper=0n/+0.00
 - HIP-3 top (by paper P&L):
   - `hip3_io_equity_c0:feat_ret_1:0:LONG:h14` edge=0.0011 n=690 p=0.5014 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_io_equity_c0:feat_vol_of_vol:2:LONG:h14` edge=0.0002 n=488 p=0.0023 src=validated_walk_forward unproven=False paper=0n/+0.00
@@ -124,10 +124,10 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - floors: "" | book: {"rows": 35, "by_status": {"monitored": 35}, "in_validated_pool": 35, "absent_from_pool": 0, "net_edge_floor_enter_bps": ""}
 - Short audit: discovered=1124 validated=1124 passing=83 eligible=18 best=90.2b best_fail=direction_ok
 - pair_errors: "not propagated from shards"
-- Spread research (long/short, PERP): rows=576 qualifying=2 (go/no-go gate: >=1 qualifying spread on 3 consecutive runs)
-  - feat_bb_squeeze_20:L0S2:h12: mean=+18.3b t_no=2.40 folds=11011 mkt_corr=-0.18 dd=366b legs=14.5/12.2 QUALIFIES
-  - feat_donchian_width_20:L0S2:h15: mean=+15.4b t_no=2.03 folds=11011 mkt_corr=-0.10 dd=486b legs=14.7/12.1 QUALIFIES
-  - feat_bb_width_20:L0S2:h20: mean=+22.1b t_no=2.36 folds=11010 mkt_corr=-0.25 dd=183b legs=16.0/9.0 fail=folds
+- Spread research (long/short, PERP): rows=576 qualifying=0 (go/no-go gate: >=1 qualifying spread on 3 consecutive runs)
+  - feat_trend_slope_20:L2S0:h20: mean=+19.1b t_no=2.54 folds=11010 mkt_corr=-0.02 dd=253b legs=10.0/12.0 fail=n_nonoverlap,folds
+  - feat_vwap_lower_dist:L2S0:h20: mean=+21.5b t_no=2.25 folds=11010 mkt_corr=-0.17 dd=171b legs=10.6/11.0 fail=n_nonoverlap,folds
+  - feat_ret_3:L0S2:h20: mean=-9.5b t_no=2.14 folds=00100 mkt_corr=-0.04 dd=314b legs=11.0/11.8 fail=n_nonoverlap,mean<=0,folds
 - Deep audit: candidates=74880 preliminary_passes=0 audit_passes=0 plateaus=0 fetch_errors=25
 
 ## 9. Live readiness checks
@@ -208,7 +208,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `hip3_xyz_commodity_c0:feat_realized_vol_20:1:LONG:h21` pnl=+2.42
   - `hip3_xyz_equity_c0:feat_bb_width_20:2:SHORT:h13` pnl=+2.96
   - `hip3_xyz_equity_c0:feat_trend_slope_20:2:SHORT:h23` pnl=+3.98
-- Tradable slices: native **35/35** | hip3 **125/125**
+- Tradable slices: native **19/19** | hip3 **125/125**
 - **COMA LANES: hip3** — frozen with no tradable slice on an earned green record; auditions may still open.
 - Forced liquidation on freeze: **RETIRED 2026-09-08**. A frozen lane blocks new entries only; open positions run to their own stop/target/horizon.
 - Slice blocks: 69
