@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-30 15:01 UTC
+# Breakwater daily print — 2026-12-30 15:36 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2026-12-30T14:35:35) | Mode: **readonly** | VALR equity: **330.13 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2026-12-30T15:35:34) | Mode: **readonly** | VALR equity: **329.45 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -104,9 +104,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `hip3_xyz_commodity_c0:feat_kc_width:2:SHORT:h15` edge=0.0037 n=630 p=0.5074 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_vol_of_vol:2:SHORT:h15` edge=0.0031 n=894 p=0.0860 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_rsi_divergence:0:SHORT:h15` edge=0.0026 n=1173 p=0.0031 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `hip3_xyz_commodity_c0:feat_atr_ratio:2:SHORT:h15` edge=0.0022 n=1262 p=0.1819 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_macd_12_26:2:SHORT:h19` edge=0.0028 n=900 p=0.0146 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_ema_cross_10_20:2:SHORT:h20` edge=0.0026 n=923 p=0.0402 src=validated_walk_forward unproven=False paper=0n/+0.00
-  - `hip3_xyz_commodity_c0:feat_donchian_width_20:0:SHORT:h15` edge=0.0019 n=1380 p=0.0000 src=validated_walk_forward unproven=False paper=0n/+0.00
 
 ## 7. HIP-3 live gate
 
@@ -140,15 +140,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.1875 bull=0.4375 neutral=0.375 | symbols=16
+- Label: **neutral** | breadth bear=0.2 bull=0.4 neutral=0.4 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-30T15:01:16Z
+- as_of: 2026-12-30T15:35:35Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 21 | observations: 83 | armable: **0**
+- candidates: 1124 | eligible: 21 | observations: 77 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=79.5b n=1824 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=61.6b n=1812 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
