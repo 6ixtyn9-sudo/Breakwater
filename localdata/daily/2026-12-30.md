@@ -1,4 +1,4 @@
-# Breakwater daily print — 2026-12-30 15:36 UTC
+# Breakwater daily print — 2026-12-30 16:02 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -71,7 +71,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 1 open, stop-risk **5.98 ZAR**
-  - XRPUSDC SELL ntl=242 risk=5.98 bars=0 stop=0.7737700000000000915 peak=0.75514
+  - XRPUSDC SELL ntl=242 risk=5.98 bars=1 stop=0.7737700000000000915 peak=0.75581
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -82,9 +82,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 - Computed open stop-risk (section 4): **5.98 ZAR** (informational only, no cap applied)
 - Paper shadow ledger (gates paper entries only, nothing live): **5.98 / 169.57 ZAR | 3.9% | ok**
 - Remaining: 162.9927 | cap skips: 0 | unknown skips: 0
-- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 1, "pair_held": 1, "signals": 52, "sizing_invalid": 0, "skipped": 50, "slice_full": 0, "slot_full": 0}}
+- booked stats: {"hip3": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 0, "opened": 0, "pair_held": 0, "signals": 0, "sizing_invalid": 0, "skipped": 0, "slice_full": 0, "slot_full": 0}, "native": {"cluster_cap": 0, "hip3_breaker": 0, "hip3_out_of_session": 0, "hip3_session_close_window": 0, "lane_gate_blocked": 3, "opened": 0, "pair_held": 5, "signals": 51, "sizing_invalid": 0, "skipped": 43, "slice_full": 0, "slot_full": 0}}
 - Highest-risk: **XRPUSDC** 5.9765 ZAR
-- positions without bars: 0 | replayed: 2 | invalid: 0
+- positions without bars: 0 | replayed: 1 | invalid: 0
 
 ## 6. Monitored books
 
@@ -104,9 +104,9 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
   - `hip3_xyz_commodity_c0:feat_kc_width:2:SHORT:h15` edge=0.0037 n=630 p=0.5074 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_vol_of_vol:2:SHORT:h15` edge=0.0031 n=894 p=0.0860 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_rsi_divergence:0:SHORT:h15` edge=0.0026 n=1173 p=0.0031 src=validated_walk_forward unproven=False paper=0n/+0.00
-  - `hip3_xyz_commodity_c0:feat_atr_ratio:2:SHORT:h15` edge=0.0022 n=1262 p=0.1819 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_macd_12_26:2:SHORT:h19` edge=0.0028 n=900 p=0.0146 src=validated_walk_forward unproven=False paper=0n/+0.00
   - `hip3_xyz_commodity_c0:feat_ema_cross_10_20:2:SHORT:h20` edge=0.0026 n=923 p=0.0402 src=validated_walk_forward unproven=False paper=0n/+0.00
+  - `hip3_xyz_commodity_c0:feat_donchian_width_20:0:SHORT:h15` edge=0.0019 n=1380 p=0.0000 src=validated_walk_forward unproven=False paper=0n/+0.00
 
 ## 7. HIP-3 live gate
 
@@ -140,15 +140,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.2 bull=0.4 neutral=0.4 | symbols=15
+- Label: **neutral** | breadth bear=0.2 bull=0.4667 neutral=0.3333 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2026-12-30T15:35:35Z
+- as_of: 2026-12-30T16:01:20Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 21 | observations: 77 | armable: **0**
+- candidates: 1124 | eligible: 21 | observations: 101 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=79.5b n=1824 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=61.6b n=1812 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
@@ -281,12 +281,12 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2026-12-30T15:01:55: errors=0 signals=52 regime_blocked=49
-- this cycle: closed=2 new_signals=52 skipped=50 slot_full=0 slice_full=0 pair_held=1
-- Action funnel: regime_blocked=49 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=1 | cluster_cap=0 | family_vetoed=10 | slot_full=0 | skipped=50
-- **NO ACTION:** dominant blocker = `skipped` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 10, "lane_gate_blocked": 0, "pair_held": 1, "regime_blocked": 49, "skipped": 50, "slice_full": 0, "slot_full": 0})
-- green_gate: native_green=True hip3_green=False frozen=hip3 islands=3 blocks=69
-- aggregate_risk: ok open=0.0000 cap=169.5748 used=0.0388 remaining=162.9927 replayed=2 no_new_bars=0
+- Latest scan 2026-12-30T16:02:08: errors=0 signals=51 regime_blocked=44
+- this cycle: closed=0 new_signals=51 skipped=46 slot_full=0 slice_full=0 pair_held=5
+- Action funnel: regime_blocked=44 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=5 | cluster_cap=0 | family_vetoed=9 | slot_full=0 | skipped=46
+- **NO ACTION:** dominant blocker = `skipped` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 9, "lane_gate_blocked": 0, "pair_held": 5, "regime_blocked": 44, "skipped": 46, "slice_full": 0, "slot_full": 0})
+- green_gate: native_green=False hip3_green=False frozen=hip3,native islands=40 blocks=69
+- aggregate_risk: ok open=5.9765 cap=169.5748 used=0.0388 remaining=162.9927 replayed=1 no_new_bars=0
 - pair_errors: []
 
 ---
