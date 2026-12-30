@@ -6,8 +6,8 @@ feat_ret_20:2:LONG:h12,PERP,feat_ret_20,2,LONG,monitored,2026-12-30T12:33:31.189
 feat_oi_chg_24:2:LONG:h15,PERP,feat_oi_chg_24,2,LONG,monitored,2026-12-30T12:33:31.189225+00:00,,0,0,0,0,,,0.001166,10107,0.219608,15,3.500,validated_walk_forward,False,True,11,0.324
 feat_close_pos_ma:2:LONG:h15,PERP,feat_close_pos_ma,2,LONG,monitored,2026-12-30T12:33:31.189225+00:00,,7,4,3,4.0616,,,0.001646,9291,0.548237,15,3.500,validated_walk_forward,False,True,10,0.294
 feat_funding_rate@oi_hi:0:LONG:h24,PERP,feat_funding_rate,0,LONG,monitored,2026-12-30T12:33:31.189225+00:00,,0,0,0,0,,,0.001191,6155,0.729574,24,3.500,validated_walk_forward,False,True,6,0.462
-feat_funding_rate@oi_hi:2:SHORT:h15,PERP,feat_funding_rate,2,SHORT,monitored,2026-12-30T12:33:31.189225+00:00,1798498800,4,3,1,6.2252,,,0.004897,703,0.987554,15,3.500,validated_walk_forward,False,True,6,0.600
-feat_funding_cum_24@oi_mid:2:SHORT:h20,PERP,feat_funding_cum_24,2,SHORT,monitored,2026-12-30T12:33:31.189225+00:00,1798621200,8,7,1,17.3622,,,0.004018,3593,0.609625,20,3.500,validated_walk_forward,False,True,9,0.750
+feat_funding_rate@oi_hi:2:SHORT:h15,PERP,feat_funding_rate,2,SHORT,monitored,2026-12-30T12:33:31.189225+00:00,1798639200,5,3,2,5.2686,,,0.004897,703,0.987554,15,3.500,validated_walk_forward,False,True,6,0.600
+feat_funding_cum_24@oi_mid:2:SHORT:h20,PERP,feat_funding_cum_24,2,SHORT,monitored,2026-12-30T12:33:31.189225+00:00,1798639200,9,7,2,6.6920,,,0.004018,3593,0.609625,20,3.500,validated_walk_forward,False,True,9,0.750
 feat_funding_rate@oi_mid:2:SHORT:h24,PERP,feat_funding_rate,2,SHORT,monitored,2026-12-30T12:33:31.189225+00:00,,2,0,2,-10.0904,1798063200,,0.007949,1824,0.325567,24,3.500,validated_walk_forward,False,True,7,0.700
 feat_premium@oi_mid:2:SHORT:h12,PERP,feat_premium,2,SHORT,monitored,2026-12-30T12:33:31.189225+00:00,,0,0,0,0,,,0.002070,3951,0.069464,12,3.500,validated_walk_forward,False,True,9,0.643
 feat_oi_chg_24@oi_lo:2:LONG:h15,PERP,feat_oi_chg_24,2,LONG,monitored,2026-12-30T12:33:31.189225+00:00,,0,0,0,0,,,0.003653,3578,0.522865,15,3.500,validated_walk_forward,False,True,3,0.231

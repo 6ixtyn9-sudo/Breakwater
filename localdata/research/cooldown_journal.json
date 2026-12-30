@@ -1,13 +1,5 @@
 [
   {
-    "pair": "ETHUSDC",
-    "pnl_zar": "-2.3255",
-    "reason": "stop",
-    "signal_id": "4370a0af523c42f8",
-    "slice_id": "feat_price_accel:2:LONG:h24",
-    "stopped_at": "2026-09-28T04:00:30+00:00"
-  },
-  {
     "pair": "HYPEUSDC",
     "pnl_zar": "-3.2972",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "d76077e04407fd84",
     "slice_id": "engine_simple_trend:trend_pullback:2:BUY:h20:PUMPUSDC",
     "stopped_at": "2026-12-29T20:01:14+00:00"
+  },
+  {
+    "pair": "UNIUSDC",
+    "pnl_zar": "-10.6702",
+    "reason": "stop",
+    "signal_id": "76b4d6cfcca6c223",
+    "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
+    "stopped_at": "2026-12-30T15:01:16+00:00"
   }
 ]
