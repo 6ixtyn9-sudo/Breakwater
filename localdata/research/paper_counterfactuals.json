@@ -9,7 +9,7 @@
     "horizon_bars": 15,
     "initial_stop_price": "0.8227550000000000130",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-30T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-30T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.68645000",
     "pair": "XRPUSDC",
@@ -22,7 +22,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 69,
+        "bars_held": 70,
         "stop_price": "0.7813800000000000260"
       },
       "target_2r_trail_1r": {
@@ -57,7 +57,7 @@
     "horizon_bars": 15,
     "initial_stop_price": "416.87249999999999405",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-30T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-30T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.67316500",
     "pair": "XMRUSDC",
@@ -70,7 +70,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 65,
+        "bars_held": 66,
         "stop_price": "406.80499999999998810"
       },
       "target_2r_trail_1r": {
@@ -106,7 +106,7 @@
     "initial_stop_price": "0.048295750000000001260",
     "kind": "PERP",
     "last_processed_bar_start": "2026-12-30T09:00:00+00:00",
-    "missing_bars": 3,
+    "missing_bars": 4,
     "notional_zar": "243.09264000",
     "pair": "DOGEUSDC",
     "peak_price": "0.047943",
@@ -153,35 +153,35 @@
     "horizon_bars": 20,
     "initial_stop_price": "4.722099999999999495",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-30T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-30T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "242.80750000",
     "pair": "UNIUSDC",
-    "peak_price": "4.6865",
+    "peak_price": "4.7067",
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 15,
+        "bars_held": 16,
         "stop_price": "4.722099999999999495"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 15,
+        "bars_held": 16,
         "stop_price": "4.722099999999999495"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 15,
+        "bars_held": 16,
         "stop_price": "4.722099999999999495"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 15,
+        "bars_held": 16,
         "stop_price": "4.722099999999999495"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 15,
+        "bars_held": 16,
         "stop_price": "4.722099999999999495"
       }
     },
@@ -201,7 +201,7 @@
     "horizon_bars": 15,
     "initial_stop_price": "0.7670974999999999660",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-30T12:00:00+00:00",
+    "last_processed_bar_start": "2026-12-30T13:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.43897500",
     "pair": "XRPUSDC",
@@ -209,27 +209,27 @@
     "policies": {
       "no_target_trail_1r": {
         "active": true,
-        "bars_held": 13,
+        "bars_held": 14,
         "stop_price": "0.7670974999999999660"
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 13,
+        "bars_held": 14,
         "stop_price": "0.7670974999999999660"
       },
       "target_2r_trail_1r": {
         "active": true,
-        "bars_held": 13,
+        "bars_held": 14,
         "stop_price": "0.7670974999999999660"
       },
       "target_3r_trail_1r": {
         "active": true,
-        "bars_held": 13,
+        "bars_held": 14,
         "stop_price": "0.7670974999999999660"
       },
       "target_4r_trail_1r": {
         "active": true,
-        "bars_held": 13,
+        "bars_held": 14,
         "stop_price": "0.7670974999999999660"
       }
     },
