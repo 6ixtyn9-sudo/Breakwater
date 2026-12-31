@@ -9,7 +9,7 @@
     "horizon_bars": 15,
     "initial_stop_price": "416.87249999999999405",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-31T03:00:00+00:00",
+    "last_processed_bar_start": "2026-12-31T04:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.67316500",
     "pair": "XMRUSDC",
@@ -22,7 +22,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 80,
+        "bars_held": 81,
         "stop_price": "406.80499999999998810"
       },
       "target_2r_trail_1r": {
@@ -58,7 +58,7 @@
     "initial_stop_price": "0.048295750000000001260",
     "kind": "PERP",
     "last_processed_bar_start": "2026-12-30T09:00:00+00:00",
-    "missing_bars": 18,
+    "missing_bars": 19,
     "notional_zar": "243.09264000",
     "pair": "DOGEUSDC",
     "peak_price": "0.047943",
