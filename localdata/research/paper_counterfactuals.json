@@ -1,53 +1,5 @@
 [
   {
-    "actual_exit_bar_start": "2026-12-28T23:00:00+00:00",
-    "actual_exit_price": "0.77477",
-    "actual_exit_reason": "trail_stop",
-    "actual_pnl_zar": "4.3136",
-    "entry_price": "0.80398",
-    "fee_bps": "9",
-    "horizon_bars": 15,
-    "initial_stop_price": "0.8227550000000000130",
-    "kind": "PERP",
-    "last_processed_bar_start": "2026-12-31T00:00:00+00:00",
-    "missing_bars": 0,
-    "notional_zar": "121.68645000",
-    "pair": "XRPUSDC",
-    "peak_price": "0.8092",
-    "policies": {
-      "no_target_trail_1r": {
-        "active": false,
-        "bars_held": 32,
-        "stop_price": "0.7741850000000000130"
-      },
-      "no_target_trail_2r": {
-        "active": true,
-        "bars_held": 81,
-        "stop_price": "0.7769800000000000260"
-      },
-      "target_2r_trail_1r": {
-        "active": false,
-        "bars_held": 16,
-        "stop_price": "0.7948850000000000130"
-      },
-      "target_3r_trail_1r": {
-        "active": false,
-        "bars_held": 32,
-        "stop_price": "0.7741850000000000130"
-      },
-      "target_4r_trail_1r": {
-        "active": false,
-        "bars_held": 32,
-        "stop_price": "0.7741850000000000130"
-      }
-    },
-    "side": "SELL",
-    "signal_id": "535899846aeb4c39",
-    "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
-    "tracked_at": "2026-12-27T16:01:23+00:00",
-    "trough_price": "0.73943"
-  },
-  {
     "actual_exit_bar_start": "2026-12-28T18:00:00+00:00",
     "actual_exit_price": "393.4818387499999940410750",
     "actual_exit_reason": "trail_stop",
@@ -57,7 +9,7 @@
     "horizon_bars": 15,
     "initial_stop_price": "416.87249999999999405",
     "kind": "PERP",
-    "last_processed_bar_start": "2026-12-31T00:00:00+00:00",
+    "last_processed_bar_start": "2026-12-31T01:00:00+00:00",
     "missing_bars": 0,
     "notional_zar": "121.67316500",
     "pair": "XMRUSDC",
@@ -70,7 +22,7 @@
       },
       "no_target_trail_2r": {
         "active": true,
-        "bars_held": 77,
+        "bars_held": 78,
         "stop_price": "406.80499999999998810"
       },
       "target_2r_trail_1r": {
@@ -106,7 +58,7 @@
     "initial_stop_price": "0.048295750000000001260",
     "kind": "PERP",
     "last_processed_bar_start": "2026-12-30T09:00:00+00:00",
-    "missing_bars": 15,
+    "missing_bars": 16,
     "notional_zar": "243.09264000",
     "pair": "DOGEUSDC",
     "peak_price": "0.047943",
@@ -142,53 +94,5 @@
     "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
     "tracked_at": "2026-12-28T23:01:24+00:00",
     "trough_price": "0.045634"
-  },
-  {
-    "actual_exit_bar_start": "",
-    "actual_exit_price": "",
-    "actual_exit_reason": "",
-    "actual_pnl_zar": "",
-    "entry_price": "0.75514",
-    "fee_bps": "9",
-    "horizon_bars": 15,
-    "initial_stop_price": "0.7737700000000000915",
-    "kind": "PERP",
-    "last_processed_bar_start": "2026-12-31T00:00:00+00:00",
-    "missing_bars": 0,
-    "notional_zar": "242.24975000",
-    "pair": "XRPUSDC",
-    "peak_price": "0.76823",
-    "policies": {
-      "no_target_trail_1r": {
-        "active": true,
-        "bars_held": 10,
-        "stop_price": "0.7737700000000000915"
-      },
-      "no_target_trail_2r": {
-        "active": true,
-        "bars_held": 10,
-        "stop_price": "0.7737700000000000915"
-      },
-      "target_2r_trail_1r": {
-        "active": true,
-        "bars_held": 10,
-        "stop_price": "0.7737700000000000915"
-      },
-      "target_3r_trail_1r": {
-        "active": true,
-        "bars_held": 10,
-        "stop_price": "0.7737700000000000915"
-      },
-      "target_4r_trail_1r": {
-        "active": true,
-        "bars_held": 10,
-        "stop_price": "0.7737700000000000915"
-      }
-    },
-    "side": "SELL",
-    "signal_id": "f037553f5fd52647",
-    "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
-    "tracked_at": "2026-12-30T15:01:16+00:00",
-    "trough_price": "0.73943"
   }
 ]

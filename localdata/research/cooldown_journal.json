@@ -1,13 +1,5 @@
 [
   {
-    "pair": "HYPEUSDC",
-    "pnl_zar": "-3.2972",
-    "reason": "stop",
-    "signal_id": "a6f52fa06cc9cd9f",
-    "slice_id": "feat_ext_vs_ma_50:0:LONG:h24",
-    "stopped_at": "2026-09-28T06:00:28+00:00"
-  },
-  {
     "pair": "XRPUSDC",
     "pnl_zar": "-3.6045",
     "reason": "stop",
@@ -1598,5 +1590,13 @@
     "signal_id": "76b4d6cfcca6c223",
     "slice_id": "feat_funding_cum_24@oi_mid:2:SHORT:h20",
     "stopped_at": "2026-12-30T15:01:16+00:00"
+  },
+  {
+    "pair": "XRPUSDC",
+    "pnl_zar": "-6.5697",
+    "reason": "stop",
+    "signal_id": "f037553f5fd52647",
+    "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h15",
+    "stopped_at": "2026-12-31T02:01:21+00:00"
   }
 ]
