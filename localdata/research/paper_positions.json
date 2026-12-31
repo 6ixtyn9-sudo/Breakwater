@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "asset_status": "green",
+    "atr": "0.007255714285714286",
+    "bars_held": "0",
+    "entry_guard": "passed",
+    "entry_price": "0.75903",
+    "exit_policy": "notarget_trail1r",
+    "horizon_bars": "20",
+    "initial_stop_price": "0.7844250000000000010",
+    "kind": "PERP",
+    "last_processed_bar_start": "2026-12-31T11:00:00+00:00",
+    "missing_bars": "0",
+    "notional_zar": "120.79639000",
+    "opened_at": "2026-12-31T12:01:23+00:00",
+    "pair": "XRPUSDC",
+    "peak_price": "0.75903",
+    "regime": "neutral",
+    "risk_fraction": "0.03345718",
+    "side": "SELL",
+    "signal_id": "ac9c44ca22ce43e9",
+    "slice_gap_bars": "0",
+    "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h20",
+    "stop_atr_mult": "3.500000",
+    "stop_price": "0.7844250000000000010",
+    "trail_active": "0",
+    "trough_price": "0.75903"
+  }
+]
