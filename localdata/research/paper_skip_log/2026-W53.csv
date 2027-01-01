@@ -20757,3 +20757,6 @@ closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,no
 2027-01-01T00:01:19+00:00,,STRKUSDC,PERP,feat_funding_cum_24@oi_mid:2:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bull,,,,,,,,,,,,,,,
 2027-01-01T00:01:19+00:00,,TAOUSDC,PERP,feat_oi_chg_24@oi_mid:2:LONG:h24,BUY,,,,0,0,skipped,0,asset_not_green,asset_not_green,bear,,,,,,,,,,,,,,,
 2027-01-01T00:01:19+00:00,,STRKUSDC,PERP,feat_premium@oi_mid:2:SHORT:h24,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,bull,,,,,,,,,,,,,,,
+2027-01-01T01:01:19+00:00,850f75f42d4dda82,ZECUSDC,PERP,engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:ZECUSDC,BUY,1006.4,,970.9892857142856,0,0,skipped,0,lane_gate_blocked,lane_gate_blocked,neutral,,23.607142857142897,1.5,,,,,,,,,,,,
+2027-01-01T01:01:19+00:00,1b354a877b4c6d79,BTCUSDC,PERP,engine_mean_reversion:range_pos_neutral:2:BUY:h20:BTCUSDC,BUY,49245.0,,48609.642857142855,0,0,skipped,0,lane_gate_blocked,lane_gate_blocked,neutral,,423.57142857142856,1.5,,,,,,,,,,,,
+2027-01-01T01:01:19+00:00,40138ad08d417a15,ENAUSDC,PERP,engine_mean_reversion:range_pos_neutral:2:BUY:h20:ENAUSDC,BUY,0.12192,,0.11873678571428571,0,0,skipped,0,lane_gate_blocked,lane_gate_blocked,neutral,,0.002122142857142858,1.5,,,,,,,,,,,,
