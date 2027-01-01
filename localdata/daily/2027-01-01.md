@@ -1,4 +1,4 @@
-# Breakwater daily print — 2027-01-01 20:02 UTC
+# Breakwater daily print — 2027-01-01 20:36 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2027-01-01T19:35:44) | Mode: **readonly** | VALR equity: **332.96 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2027-01-01T20:35:35) | Mode: **readonly** | VALR equity: **333.97 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -142,15 +142,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **bull** | breadth bear=0.0667 bull=0.6 neutral=0.3333 | symbols=15
-- confirmed_bear: **False** | confirmed_bull: **True** | flip: **True** | flipped_from: bull | consecutive_bear: 0 / bull 9
-- as_of: 2027-01-01T20:01:21Z
+- Label: **bull** | breadth bear=0.1333 bull=0.5333 neutral=0.3333 | symbols=15
+- confirmed_bear: **False** | confirmed_bull: **True** | flip: **True** | flipped_from: bull | consecutive_bear: 0 / bull 10
+- as_of: 2027-01-01T20:35:35Z
 - Defensive gate: ON (wrong-direction entries blocked & opposite exits armed)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1124 | eligible: 29 | observations: 153 | armable: **0**
+- candidates: 1124 | eligible: 29 | observations: 127 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=67.5b n=1850 breadth=8 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=60.3b n=1866 breadth=8 validated=True prov=False armable=False (not_confirmed_bear)
