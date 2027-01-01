@@ -1,4 +1,4 @@
-# Breakwater daily print — 2027-01-01 01:36 UTC
+# Breakwater daily print — 2027-01-01 02:01 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -71,7 +71,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 1 open, stop-risk **0.00 ZAR**
-  - XRPUSDC SELL ntl=121 risk=0.00 bars=13 stop=0.75712500000000000100 peak=0.76236
+  - XRPUSDC SELL ntl=121 risk=0.00 bars=14 stop=0.75712500000000000100 peak=0.76236
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -140,15 +140,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.2667 bull=0.3333 neutral=0.4 | symbols=15
+- Label: **neutral** | breadth bear=0.2667 bull=0.2667 neutral=0.4667 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2027-01-01T01:35:39Z
+- as_of: 2027-01-01T02:01:17Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 22 | observations: 53 | armable: **0**
+- candidates: 1120 | eligible: 22 | observations: 58 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_funding_rate@oi_lo:2:SHORT:h24` edge=61.1b n=1057 breadth=7 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_time_since_high_20:2:SHORT:h24` edge=55.1b n=1569 breadth=19 validated=True prov=False armable=False (not_confirmed_bear)
@@ -281,7 +281,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2027-01-01T01:02:25: errors=0 signals=3 regime_blocked=0
+- Latest scan 2027-01-01T02:01:58: errors=0 signals=3 regime_blocked=0
 - this cycle: closed=0 new_signals=3 skipped=3 slot_full=0 slice_full=0 pair_held=0
 - Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=0 | skipped=3
 - **NO ACTION:** dominant blocker = `skipped` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 0, "skipped": 3, "slice_full": 0, "slot_full": 0})
