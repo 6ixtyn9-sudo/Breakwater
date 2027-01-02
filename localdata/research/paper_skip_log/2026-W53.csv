@@ -23383,3 +23383,6 @@ closed_at,signal_id,pair,kind,slice_id,side,entry_price,exit_price,stop_price,no
 2027-01-02T00:01:18+00:00,,FARTCOINUSDC,PERP,feat_book_imb_5@oi_lo:2:LONG:h20,BUY,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2027-01-02T00:01:18+00:00,,FARTCOINUSDC,PERP,feat_funding_cum_24@oi_lo:2:SHORT:h20,SELL,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
 2027-01-02T00:01:18+00:00,,FARTCOINUSDC,PERP,feat_funding_rate@oi_lo:0:LONG:h15,BUY,,,,0,0,skipped,0,asset_not_green,asset_not_green,neutral,,,,,,,,,,,,,,,
+2027-01-02T03:01:13+00:00,0bcbf32aae112b76,XRPUSDC,PERP,engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:XRPUSDC,BUY,0.72234,,0.7115871428571429,0,0,skipped,0,lane_gate_blocked,lane_gate_blocked,neutral,,0.0071685714285714365,1.5,,,,,,,,,,,,
+2027-01-02T03:01:13+00:00,39e8d32759035343,ETHUSDC,PERP,engine_mean_reversion:bb_pos_squeeze:2:BUY:h20:ETHUSDC,BUY,1543.7,,1517.3107142857143,0,0,skipped,0,lane_gate_blocked,lane_gate_blocked,neutral,,17.592857142857138,1.5,,,,,,,,,,,,
+2027-01-02T03:01:13+00:00,cc5ad570c20e6dcd,NEARUSDC,PERP,engine_mean_reversion:range_pos_neutral:2:BUY:h20:NEARUSDC,BUY,2.5347,,2.4474964285714287,0,0,skipped,0,lane_gate_blocked,lane_gate_blocked,neutral,,0.058135714285714304,1.5,,,,,,,,,,,,
