@@ -1,4 +1,4 @@
-# Breakwater daily print — 2027-01-02 11:02 UTC
+# Breakwater daily print — 2027-01-02 11:36 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -11,7 +11,7 @@
 
 ## 1. Posture
 
-- Stage: **risk_halted** (2027-01-02T10:35:40) | Mode: **readonly** | VALR equity: **316.89 ZAR** | high-water: **560.11 ZAR**
+- Stage: **risk_halted** (2027-01-02T11:35:39) | Mode: **readonly** | VALR equity: **316.71 ZAR** | high-water: **560.11 ZAR**
 - Key perms: trade, view access | **IP restriction: OFF** | VALR perps: **retired** (venue choke, not used; Hyperliquid is the perp venue)
   - last perps probe: ValrAuthenticationError: VALR authentication rejected request with HTTP 401
 - risk_allowed: **False** reasons=['high-water drawdown limit reached']
@@ -142,21 +142,22 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 10. Regime shift
 
 - Label: **bear** | breadth bear=0.5333 bull=0.0 neutral=0.4667 | symbols=15
-- confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 1 / bull 0
-- as_of: 2027-01-02T11:01:21Z
-- Defensive gate: off (no confirmed flip)
+- confirmed_bear: **True** | confirmed_bull: **False** | flip: **True** | flipped_from: bear | consecutive_bear: 2 / bull 0
+- as_of: 2027-01-02T11:35:39Z
+- Defensive gate: ON (wrong-direction entries blocked & opposite exits armed)
 
 ## 11. Short inventory
 
-- confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 39 | observations: 123 | armable: **0**
-- No armable short today (no validated SHORT slice clears the floor).
-  - `feat_time_since_high_20:2:SHORT:h24` edge=92.4b n=1273 breadth=20 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_time_since_high_20:2:SHORT:h20` edge=73.8b n=1281 breadth=20 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=72.1b n=1965 breadth=8 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=59.1b n=3450 breadth=12 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=54.2b n=2084 breadth=9 validated=True prov=False armable=False (not_confirmed_bear)
-  - `feat_funding_cum_24@oi_mid:2:SHORT:h20` edge=53.8b n=3477 breadth=12 validated=False prov=False armable=False (not_confirmed_bear)
+- confirmed_bear: **True** | promote_env: ON
+- candidates: 1120 | eligible: 39 | observations: 119 | armable: **59**
+- Armable slices: feat_atr_ratio:2:SHORT:h15, feat_atr_ratio:2:SHORT:h20, feat_atr_ratio:2:SHORT:h24, feat_funding_cum_24@oi_lo:1:SHORT:h15, feat_funding_cum_24@oi_lo:1:SHORT:h20, feat_funding_cum_24@oi_mid:2:SHORT:h12, feat_funding_cum_24@oi_mid:2:SHORT:h15, feat_funding_cum_24@oi_mid:2:SHORT:h20, feat_funding_cum_24@oi_mid:2:SHORT:h24, feat_premium@oi_mid:2:SHORT:h20, feat_premium@oi_mid:2:SHORT:h24
+- Armable pairs: BTCUSDC, ENAUSDC, ETHUSDC, FARTCOINUSDC, HYPEUSDC, LITUSDC, NEARUSDC, SOLUSDC, STRKUSDC, TAOUSDC, VVVUSDC, XRPUSDC, ZECUSDC
+  - `feat_time_since_high_20:2:SHORT:h24` edge=92.4b n=1273 breadth=20 validated=True prov=False armable=True (ok)
+  - `feat_time_since_high_20:2:SHORT:h20` edge=73.8b n=1281 breadth=20 validated=True prov=False armable=True (ok)
+  - `feat_funding_rate@oi_mid:2:SHORT:h24` edge=72.1b n=1965 breadth=8 validated=True prov=False armable=True (ok)
+  - `feat_funding_cum_24@oi_mid:2:SHORT:h24` edge=59.1b n=3450 breadth=12 validated=True prov=False armable=True (ok)
+  - `feat_funding_rate@oi_mid:2:SHORT:h20` edge=54.2b n=2084 breadth=9 validated=True prov=False armable=True (ok)
+  - `feat_funding_cum_24@oi_mid:2:SHORT:h20` edge=53.8b n=3477 breadth=12 validated=False prov=False armable=True (ok)
 - HIP-3 short evidence: discovered=29593 validated=29593 passing=167 eligible=159 best=106.5b best_fail=temporal_pass,breadth_ok
 
 ## 12. Green gate
