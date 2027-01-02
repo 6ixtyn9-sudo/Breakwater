@@ -1,4 +1,4 @@
-# Breakwater daily print — 2027-01-02 05:36 UTC
+# Breakwater daily print — 2027-01-02 06:01 UTC
 
 > Observation mode. Read-only digest of committed state. Nothing here trades or promotes.
 
@@ -21,7 +21,7 @@
 - Equity: **2370.03 ZAR** (seed 2000) | lifetime: **+370.03 ZAR** | closed: 800
 - All-fills sizing equity: **2421.13 ZAR** (incl. 132 excluded fills: slice_gap=132, +51.09 ZAR)
 - Today: 1 closed, **+5.20 ZAR**
-- 7d: **-13.45 ZAR** | 30d: **-26.70 ZAR**
+- 7d: **-13.45 ZAR** | 30d: **-34.33 ZAR**
 
 ## 2b. Claimed vs realised
 
@@ -50,7 +50,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ### NATIVE
 
-- Closed: 734 | wins: 372 | win%: 50.7 | P&L: **+424.46 ZAR** | today: +5.20 | 7d: -10.73 | 30d: -16.77
+- Closed: 734 | wins: 372 | win%: 50.7 | P&L: **+424.46 ZAR** | today: +5.20 | 7d: -10.73 | 30d: -24.40
 - By exit: target +516.3, trail_stop +484.7, horizon +109.8, max_bars +2.8, regime_shift -11.9, stop -677.3
 - By entry regime (n/pnl): bull 153/+219.4, neutral 315/+178.7, bear 266/+26.4
 - Top slices: feat_close_pos_ma:1:LONG:h24 37n/32w +283.35; feat_close_pos_ma:2:LONG:h12 29n/19w +121.93; feat_adx_14:1:SHORT:h20 5n/4w +51.31; feat_trend_neutral:0:SHORT:h24 9n/8w +28.47; feat_ret_autocorr:2:SHORT:h20 5n/4w +26.89
@@ -71,8 +71,8 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 ## 4. Open positions & risk
 
 - **NATIVE**: 2 open, stop-risk **0.00 ZAR**
-  - XRPUSDC SELL ntl=121 risk=0.00 bars=41 stop=0.74178500000000000100 peak=0.76236
-  - ETHUSDC SELL ntl=121 risk=0.00 bars=20 stop=1556.59999999999990100 peak=1628.0
+  - XRPUSDC SELL ntl=121 risk=0.00 bars=42 stop=0.74067500000000000100 peak=0.76236
+  - ETHUSDC SELL ntl=121 risk=0.00 bars=21 stop=1546.39999999999990100 peak=1628.0
 
 - **HIP3**: 0 open, stop-risk **0.00 ZAR** | L0/S0
 
@@ -141,15 +141,15 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 10. Regime shift
 
-- Label: **neutral** | breadth bear=0.3333 bull=0.0667 neutral=0.6 | symbols=15
+- Label: **neutral** | breadth bear=0.4 bull=0.0 neutral=0.6 | symbols=15
 - confirmed_bear: **False** | confirmed_bull: **False** | flip: **False** | flipped_from: bull | consecutive_bear: 0 / bull 0
-- as_of: 2027-01-02T05:35:37Z
+- as_of: 2027-01-02T06:01:18Z
 - Defensive gate: off (no confirmed flip)
 
 ## 11. Short inventory
 
 - confirmed_bear: **False** | promote_env: ON
-- candidates: 1120 | eligible: 39 | observations: 128 | armable: **0**
+- candidates: 1120 | eligible: 39 | observations: 143 | armable: **0**
 - No armable short today (no validated SHORT slice clears the floor).
   - `feat_time_since_high_20:2:SHORT:h24` edge=92.4b n=1273 breadth=20 validated=True prov=False armable=False (not_confirmed_bear)
   - `feat_time_since_high_20:2:SHORT:h20` edge=73.8b n=1281 breadth=20 validated=True prov=False armable=False (not_confirmed_bear)
@@ -282,7 +282,7 @@ _Read-only and advisory: this section feeds no gate, admission decision or promo
 
 ## 13. Signal activity
 
-- Latest scan 2027-01-02T05:02:29: errors=0 signals=3 regime_blocked=0
+- Latest scan 2027-01-02T06:01:59: errors=0 signals=3 regime_blocked=0
 - this cycle: closed=0 new_signals=3 skipped=3 slot_full=0 slice_full=0 pair_held=0
 - Action funnel: regime_blocked=0 | lane_gate_blocked=0 | aggregate_risk_cap_skips=0 | aggregate_risk_unknown_skips=0 | slice_full=0 | pair_held=0 | cluster_cap=0 | family_vetoed=0 | slot_full=0 | skipped=3
 - **NO ACTION:** dominant blocker = `skipped` (funnel={"aggregate_risk_cap_skips": 0, "aggregate_risk_unknown_skips": 0, "cluster_cap": 0, "family_vetoed": 0, "lane_gate_blocked": 0, "pair_held": 0, "regime_blocked": 0, "skipped": 3, "slice_full": 0, "slot_full": 0})
