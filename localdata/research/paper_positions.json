@@ -2,14 +2,14 @@
   {
     "asset_status": "green",
     "atr": "0.007255714285714286",
-    "bars_held": "50",
+    "bars_held": "51",
     "entry_guard": "passed",
     "entry_price": "0.75903",
     "exit_policy": "notarget_trail1r",
     "horizon_bars": "20",
     "initial_stop_price": "0.7844250000000000010",
     "kind": "PERP",
-    "last_processed_bar_start": "2027-01-02T13:00:00+00:00",
+    "last_processed_bar_start": "2027-01-02T14:00:00+00:00",
     "missing_bars": "0",
     "notional_zar": "120.79639000",
     "opened_at": "2026-12-31T12:01:23+00:00",
@@ -22,21 +22,21 @@
     "slice_gap_bars": "0",
     "slice_id": "feat_funding_rate@oi_hi:2:SHORT:h20",
     "stop_atr_mult": "3.500000",
-    "stop_price": "0.73900500000000000100",
+    "stop_price": "0.73712500000000000100",
     "trail_active": "1",
-    "trough_price": "0.71361"
+    "trough_price": "0.71173"
   },
   {
     "asset_status": "green",
     "atr": "9.514285714285686",
-    "bars_held": "29",
+    "bars_held": "30",
     "entry_guard": "passed",
     "entry_price": "1600.6",
     "exit_policy": "notarget_trail1r",
     "horizon_bars": "24",
     "initial_stop_price": "1633.8999999999999010",
     "kind": "PERP",
-    "last_processed_bar_start": "2027-01-02T13:00:00+00:00",
+    "last_processed_bar_start": "2027-01-02T14:00:00+00:00",
     "missing_bars": "0",
     "notional_zar": "120.79639000",
     "opened_at": "2027-01-01T09:01:14+00:00",
@@ -49,8 +49,8 @@
     "slice_gap_bars": "0",
     "slice_id": "feat_time_since_high_20:2:SHORT:h24",
     "stop_atr_mult": "3.500000",
-    "stop_price": "1546.39999999999990100",
+    "stop_price": "1524.79999999999990100",
     "trail_active": "1",
-    "trough_price": "1513.1"
+    "trough_price": "1491.5"
   }
 ]
